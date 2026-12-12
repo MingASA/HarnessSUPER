@@ -1,0 +1,10 @@
+[
+ {"id":"knowledge","owner":"domain","sources":["forgekernel","simple"],"change":{"preset":"expert"},"hypothesis":"An untried layout or a shared dispatch is more valuable than another neighborhood search.","prior":0.60},
+ {"id":"restart","owner":"search","sources":["simple","teams"],"change":{"preset":"random"},"hypothesis":"The incumbent's neighborhood is too small. Spend one action on an unconstrained restart.","prior":0.43},
+ {"id":"combine","owner":"designer","sources":["aflow","gdesigner","teams"],"change":{"preset":"portfolio"},"hypothesis":"Link an explorer to a recombination worker and let the incumbent compete.","prior":0.52},
+ {"id":"induce","owner":"scientist","sources":["gepa","hyperagents","metaharness"],"change":{"learn":true},"hypothesis":"Observed knob interactions predict latency better than single-coordinate edits.","prior":0.55},
+ {"id":"forget","owner":"critic","sources":["autosaddler","cig"],"change":{"window":5},"hypothesis":"Stale outcomes dominate the ranking function after a phase change.","prior":0.41},
+ {"id":"wire","owner":"designer","sources":["gdesigner","mass"],"change":{"rewire":true},"hypothesis":"Changing just one edge alters the diversity of drafts.","prior":0.46},
+ {"id":"guard","owner":"critic","sources":["autosaddler","boxbox"],"change":{"guard":true},"hypothesis":"Penalizing features associated with invalid candidates restores valid throughput.","prior":0.38},
+ {"id":"density","owner":"search","sources":["aflow","simple"],"change":{"preset":"tpe"},"hypothesis":"Use an external density-based optimizer when the archive has enough valid observations.","prior":0.49}
+]

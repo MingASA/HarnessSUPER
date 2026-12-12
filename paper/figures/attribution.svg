@@ -1,0 +1,118 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="16cm" height="7.6444cm" viewBox="0 0 450 215">
+  <title>Intervention counts by task, aggregated over seeds</title>
+  <text x="3" y="12" fill="#193247" font-family="DejaVu Serif" font-weight="bold" font-size="9.5000" text-anchor="start">Task</text>
+  <text x="96" y="12" fill="#193247" font-family="DejaVu Serif" font-weight="bold" font-size="9.5000" text-anchor="start">Policy</text>
+  <text x="185" y="12" fill="#193247" font-family="DejaVu Serif" font-weight="bold" font-size="9.5000" text-anchor="middle">Probes</text>
+  <text x="259" y="12" fill="#193247" font-family="DejaVu Serif" font-weight="bold" font-size="9.5000" text-anchor="middle">Promotions</text>
+  <text x="333" y="12" fill="#193247" font-family="DejaVu Serif" font-weight="bold" font-size="9.5000" text-anchor="middle">Transfers</text>
+  <text x="407" y="12" fill="#193247" font-family="DejaVu Serif" font-weight="bold" font-size="9.5000" text-anchor="middle">Reversions</text>
+  <line x1="3" y1="19" x2="447" y2="19" stroke="#193247" stroke-width="0.6500" opacity="0.5500" />
+  <text x="3" y="35" fill="#193247" font-family="DejaVu Serif" font-weight="bold" font-size="9.5000" text-anchor="start">CPU GEMM</text>
+  <text x="3" y="50" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="start">3 seeds</text>
+  <text x="96" y="35" fill="#007B71" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="start">Adaptive</text>
+  <rect x="156" y="29" width="40" height="6" fill="#193247" opacity="0.0650" />
+  <rect x="156" y="29" width="13.3333" height="6" fill="#007B71" opacity="1.0000" />
+  <text x="215" y="35" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="end">3</text>
+  <rect x="230" y="29" width="40" height="6" fill="#193247" opacity="0.0650" />
+  <text x="289" y="35" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="end">0</text>
+  <rect x="304" y="29" width="40" height="6" fill="#193247" opacity="0.0650" />
+  <rect x="304" y="29" width="13.3333" height="6" fill="#007B71" opacity="1.0000" />
+  <text x="363" y="35" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="end">3</text>
+  <rect x="378" y="29" width="40" height="6" fill="#193247" opacity="0.0650" />
+  <text x="437" y="35" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="end">0</text>
+  <text x="96" y="51" fill="#B74517" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="start">Pair</text>
+  <rect x="156" y="45" width="40" height="6" fill="#193247" opacity="0.0650" />
+  <rect x="156" y="45" width="13.3333" height="6" fill="#B74517" opacity="1.0000" />
+  <text x="215" y="51" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="end">3</text>
+  <rect x="230" y="45" width="40" height="6" fill="#193247" opacity="0.0650" />
+  <rect x="230" y="45" width="8.8889" height="6" fill="#B74517" opacity="1.0000" />
+  <text x="289" y="51" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="end">2</text>
+  <rect x="304" y="45" width="40" height="6" fill="#193247" opacity="0.0650" />
+  <text x="363" y="51" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="end">0</text>
+  <rect x="378" y="45" width="40" height="6" fill="#193247" opacity="0.0650" />
+  <rect x="378" y="45" width="8.8889" height="6" fill="#B74517" opacity="1.0000" />
+  <text x="437" y="51" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="end">2</text>
+  <line x1="3" y1="60" x2="447" y2="60" stroke="#193247" stroke-width="0.6500" opacity="0.2300" />
+  <text x="3" y="76" fill="#193247" font-family="DejaVu Serif" font-weight="bold" font-size="9.5000" text-anchor="start">Gate-Up W4A8</text>
+  <text x="3" y="91" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="start">5 seeds</text>
+  <text x="96" y="76" fill="#007B71" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="start">Adaptive</text>
+  <rect x="156" y="70" width="40" height="6" fill="#193247" opacity="0.0650" />
+  <rect x="156" y="70" width="22.2222" height="6" fill="#007B71" opacity="1.0000" />
+  <text x="215" y="76" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="end">5</text>
+  <rect x="230" y="70" width="40" height="6" fill="#193247" opacity="0.0650" />
+  <rect x="230" y="70" width="4.4444" height="6" fill="#007B71" opacity="1.0000" />
+  <text x="289" y="76" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="end">1</text>
+  <rect x="304" y="70" width="40" height="6" fill="#193247" opacity="0.0650" />
+  <text x="363" y="76" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="end">0</text>
+  <rect x="378" y="70" width="40" height="6" fill="#193247" opacity="0.0650" />
+  <text x="437" y="76" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="end">0</text>
+  <text x="96" y="92" fill="#B74517" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="start">Pair</text>
+  <rect x="156" y="86" width="40" height="6" fill="#193247" opacity="0.0650" />
+  <rect x="156" y="86" width="40.0000" height="6" fill="#B74517" opacity="1.0000" />
+  <text x="215" y="92" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="end">9</text>
+  <rect x="230" y="86" width="40" height="6" fill="#193247" opacity="0.0650" />
+  <rect x="230" y="86" width="8.8889" height="6" fill="#B74517" opacity="1.0000" />
+  <text x="289" y="92" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="end">2</text>
+  <rect x="304" y="86" width="40" height="6" fill="#193247" opacity="0.0650" />
+  <text x="363" y="92" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="end">0</text>
+  <rect x="378" y="86" width="40" height="6" fill="#193247" opacity="0.0650" />
+  <rect x="378" y="86" width="4.4444" height="6" fill="#B74517" opacity="1.0000" />
+  <text x="437" y="92" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="end">1</text>
+  <line x1="3" y1="101" x2="447" y2="101" stroke="#193247" stroke-width="0.6500" opacity="0.2300" />
+  <text x="3" y="117" fill="#193247" font-family="DejaVu Serif" font-weight="bold" font-size="9.5000" text-anchor="start">Down W4A8</text>
+  <text x="3" y="132" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="start">5 seeds</text>
+  <text x="96" y="117" fill="#007B71" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="start">Adaptive</text>
+  <rect x="156" y="111" width="40" height="6" fill="#193247" opacity="0.0650" />
+  <rect x="156" y="111" width="22.2222" height="6" fill="#007B71" opacity="1.0000" />
+  <text x="215" y="117" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="end">5</text>
+  <rect x="230" y="111" width="40" height="6" fill="#193247" opacity="0.0650" />
+  <text x="289" y="117" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="end">0</text>
+  <rect x="304" y="111" width="40" height="6" fill="#193247" opacity="0.0650" />
+  <text x="363" y="117" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="end">0</text>
+  <rect x="378" y="111" width="40" height="6" fill="#193247" opacity="0.0650" />
+  <text x="437" y="117" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="end">0</text>
+  <text x="96" y="133" fill="#B74517" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="start">Pair</text>
+  <rect x="156" y="127" width="40" height="6" fill="#193247" opacity="0.0650" />
+  <rect x="156" y="127" width="31.1111" height="6" fill="#B74517" opacity="1.0000" />
+  <text x="215" y="133" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="end">7</text>
+  <rect x="230" y="127" width="40" height="6" fill="#193247" opacity="0.0650" />
+  <rect x="230" y="127" width="17.7778" height="6" fill="#B74517" opacity="1.0000" />
+  <text x="289" y="133" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="end">4</text>
+  <rect x="304" y="127" width="40" height="6" fill="#193247" opacity="0.0650" />
+  <text x="363" y="133" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="end">0</text>
+  <rect x="378" y="127" width="40" height="6" fill="#193247" opacity="0.0650" />
+  <rect x="378" y="127" width="17.7778" height="6" fill="#B74517" opacity="1.0000" />
+  <text x="437" y="133" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="end">4</text>
+  <line x1="3" y1="142" x2="447" y2="142" stroke="#193247" stroke-width="0.6500" opacity="0.2300" />
+  <text x="3" y="158" fill="#193247" font-family="DejaVu Serif" font-weight="bold" font-size="9.5000" text-anchor="start">Gate-Up W4A16</text>
+  <text x="3" y="173" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="start">5 seeds</text>
+  <text x="96" y="158" fill="#007B71" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="start">Adaptive</text>
+  <rect x="156" y="152" width="40" height="6" fill="#193247" opacity="0.0650" />
+  <rect x="156" y="152" width="22.2222" height="6" fill="#007B71" opacity="1.0000" />
+  <text x="215" y="158" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="end">5</text>
+  <rect x="230" y="152" width="40" height="6" fill="#193247" opacity="0.0650" />
+  <rect x="230" y="152" width="4.4444" height="6" fill="#007B71" opacity="1.0000" />
+  <text x="289" y="158" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="end">1</text>
+  <rect x="304" y="152" width="40" height="6" fill="#193247" opacity="0.0650" />
+  <rect x="304" y="152" width="4.4444" height="6" fill="#007B71" opacity="1.0000" />
+  <text x="363" y="158" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="end">1</text>
+  <rect x="378" y="152" width="40" height="6" fill="#193247" opacity="0.0650" />
+  <rect x="378" y="152" width="4.4444" height="6" fill="#007B71" opacity="1.0000" />
+  <text x="437" y="158" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="end">1</text>
+  <text x="96" y="174" fill="#B74517" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="start">Pair</text>
+  <rect x="156" y="168" width="40" height="6" fill="#193247" opacity="0.0650" />
+  <rect x="156" y="168" width="35.5556" height="6" fill="#B74517" opacity="1.0000" />
+  <text x="215" y="174" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="end">8</text>
+  <rect x="230" y="168" width="40" height="6" fill="#193247" opacity="0.0650" />
+  <rect x="230" y="168" width="13.3333" height="6" fill="#B74517" opacity="1.0000" />
+  <text x="289" y="174" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="end">3</text>
+  <rect x="304" y="168" width="40" height="6" fill="#193247" opacity="0.0650" />
+  <text x="363" y="174" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="end">0</text>
+  <rect x="378" y="168" width="40" height="6" fill="#193247" opacity="0.0650" />
+  <rect x="378" y="168" width="13.3333" height="6" fill="#B74517" opacity="1.0000" />
+  <text x="437" y="174" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="end">3</text>
+  <line x1="3" y1="183" x2="447" y2="183" stroke="#193247" stroke-width="0.6500" opacity="0.5500" />
+  <text x="3" y="196" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="start">Promotions include decisions later reversed.</text>
+  <text x="3" y="209" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="start">A transfer keeps only the first candidate and leaves the previous policy in place.</text>
+</svg>

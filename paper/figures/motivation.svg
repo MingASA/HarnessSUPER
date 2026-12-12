@@ -1,0 +1,105 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="16cm" height="7.5733cm" viewBox="0 0 450 213">
+  <title>Historical H200 speedups by Gate-Up shape</title>
+  <text x="3" y="13" fill="#193247" font-family="DejaVu Serif" font-weight="bold" font-size="11" text-anchor="start">Speedup over Humming (×)</text>
+  <line x1="193" y1="10" x2="209" y2="10" stroke="#007B71" stroke-width="1.6000" opacity="1.0000" />
+  <circle cx="201" cy="10" r="2.5000" fill="#007B71" />
+  <text x="214" y="13" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="start">W4A8</text>
+  <line x1="265" y1="10" x2="281" y2="10" stroke="#B74517" stroke-width="1.6000" opacity="1.0000" />
+  <rect x="271" y="8" width="4" height="4" fill="#B74517" opacity="1.0000" />
+  <text x="286" y="13" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="start">W4A16</text>
+  <rect x="352" y="4" width="11" height="11" fill="#193247" opacity="0.1200" />
+  <text x="368" y="13" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="start">Tuned M</text>
+  <text x="32.0000" y="147" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9" text-anchor="middle">1</text>
+  <text x="60.5500" y="147" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9" text-anchor="middle">2</text>
+  <text x="89.1000" y="147" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9" text-anchor="middle">4</text>
+  <rect x="109.6500" y="23" width="16" height="111" fill="#193247" opacity="0.1000" />
+  <text x="117.6500" y="147" fill="#193247" font-family="DejaVu Serif" font-weight="bold" font-size="9" text-anchor="middle">8</text>
+  <text x="146.2000" y="147" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9" text-anchor="middle">16</text>
+  <text x="174.7500" y="147" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9" text-anchor="middle">32</text>
+  <text x="203.3000" y="147" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9" text-anchor="middle">64</text>
+  <rect x="223.8500" y="23" width="16" height="111" fill="#193247" opacity="0.1000" />
+  <text x="231.8500" y="147" fill="#193247" font-family="DejaVu Serif" font-weight="bold" font-size="9" text-anchor="middle">128</text>
+  <text x="260.4000" y="147" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9" text-anchor="middle">256</text>
+  <text x="288.9500" y="147" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9" text-anchor="middle">512</text>
+  <rect x="309.5000" y="23" width="16" height="111" fill="#193247" opacity="0.1000" />
+  <text x="317.5000" y="147" fill="#193247" font-family="DejaVu Serif" font-weight="bold" font-size="9" text-anchor="middle">1024</text>
+  <text x="346.0500" y="147" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9" text-anchor="middle">2048</text>
+  <text x="374.6000" y="147" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9" text-anchor="middle">4096</text>
+  <text x="403.1500" y="147" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9" text-anchor="middle">8192</text>
+  <text x="431.7000" y="147" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9" text-anchor="middle">16384</text>
+  <text x="4" y="147" fill="#193247" font-family="DejaVu Serif" font-weight="bold" font-size="9.5000" text-anchor="start">M</text>
+  <line x1="25" y1="125.4000" x2="445" y2="125.4000" stroke="#193247" stroke-width="0.6500" opacity="0.2000" />
+  <text x="20" y="128.4000" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="end">0.5</text>
+  <line x1="25" y1="87.4000" x2="445" y2="87.4000" stroke="#193247" stroke-width="0.6500" opacity="0.8500" />
+  <text x="20" y="90.4000" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="end">1.0</text>
+  <line x1="25" y1="49.4000" x2="445" y2="49.4000" stroke="#193247" stroke-width="0.6500" opacity="0.2000" />
+  <text x="20" y="52.4000" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="end">1.5</text>
+  <circle cx="32.0000" cy="81.6188" r="2.6000" fill="#007B71" />
+  <line x1="32.0000" y1="81.6188" x2="60.5500" y2="74.8128" stroke="#007B71" stroke-width="1.6500" opacity="1.0000" />
+  <circle cx="60.5500" cy="74.8128" r="2.6000" fill="#007B71" />
+  <line x1="60.5500" y1="74.8128" x2="89.1000" y2="45.2503" stroke="#007B71" stroke-width="1.6500" opacity="1.0000" />
+  <circle cx="89.1000" cy="45.2503" r="2.6000" fill="#007B71" />
+  <line x1="89.1000" y1="45.2503" x2="117.6500" y2="39.7788" stroke="#007B71" stroke-width="1.6500" opacity="1.0000" />
+  <circle cx="117.6500" cy="39.7788" r="2.6000" fill="#007B71" />
+  <line x1="117.6500" y1="39.7788" x2="146.2000" y2="42.8596" stroke="#007B71" stroke-width="1.6500" opacity="1.0000" />
+  <circle cx="146.2000" cy="42.8596" r="2.6000" fill="#007B71" />
+  <line x1="146.2000" y1="42.8596" x2="174.7500" y2="40.9307" stroke="#007B71" stroke-width="1.6500" opacity="1.0000" />
+  <circle cx="174.7500" cy="40.9307" r="2.6000" fill="#007B71" />
+  <line x1="174.7500" y1="40.9307" x2="203.3000" y2="41.1750" stroke="#007B71" stroke-width="1.6500" opacity="1.0000" />
+  <circle cx="203.3000" cy="41.1750" r="2.6000" fill="#007B71" />
+  <line x1="203.3000" y1="41.1750" x2="231.8500" y2="38.9483" stroke="#007B71" stroke-width="1.6500" opacity="1.0000" />
+  <circle cx="231.8500" cy="38.9483" r="2.6000" fill="#007B71" />
+  <line x1="231.8500" y1="38.9483" x2="260.4000" y2="38.3048" stroke="#007B71" stroke-width="1.6500" opacity="1.0000" />
+  <circle cx="260.4000" cy="38.3048" r="2.6000" fill="#007B71" />
+  <line x1="260.4000" y1="38.3048" x2="288.9500" y2="37.9699" stroke="#007B71" stroke-width="1.6500" opacity="1.0000" />
+  <circle cx="288.9500" cy="37.9699" r="2.6000" fill="#007B71" />
+  <line x1="288.9500" y1="37.9699" x2="317.5000" y2="78.5469" stroke="#007B71" stroke-width="1.6500" opacity="1.0000" />
+  <circle cx="317.5000" cy="78.5469" r="2.6000" fill="#007B71" />
+  <line x1="317.5000" y1="78.5469" x2="346.0500" y2="112.9515" stroke="#007B71" stroke-width="1.6500" opacity="1.0000" />
+  <circle cx="346.0500" cy="112.9515" r="2.6000" fill="#007B71" />
+  <line x1="346.0500" y1="112.9515" x2="374.6000" y2="117.9594" stroke="#007B71" stroke-width="1.6500" opacity="1.0000" />
+  <circle cx="374.6000" cy="117.9594" r="2.6000" fill="#007B71" />
+  <line x1="374.6000" y1="117.9594" x2="403.1500" y2="116.7419" stroke="#007B71" stroke-width="1.6500" opacity="1.0000" />
+  <circle cx="403.1500" cy="116.7419" r="2.6000" fill="#007B71" />
+  <line x1="403.1500" y1="116.7419" x2="431.7000" y2="126.0487" stroke="#007B71" stroke-width="1.6500" opacity="1.0000" />
+  <circle cx="431.7000" cy="126.0487" r="2.6000" fill="#007B71" />
+  <text x="5" y="187" fill="#007B71" font-family="DejaVu Serif" font-weight="bold" font-size="9.5000" text-anchor="start">W4A8</text>
+  <text x="150" y="187" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="middle">1.438×</text>
+  <text x="252" y="187" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="middle">1.146×</text>
+  <text x="378" y="187" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="middle">4 of 15 valid</text>
+  <rect x="29.8000" y="91.1011" width="4.4000" height="4.4000" fill="#B74517" opacity="1.0000" />
+  <line x1="32.0000" y1="93.3011" x2="60.5500" y2="98.9575" stroke="#B74517" stroke-width="1.6500" opacity="1.0000" />
+  <rect x="58.3500" y="96.7575" width="4.4000" height="4.4000" fill="#B74517" opacity="1.0000" />
+  <line x1="60.5500" y1="98.9575" x2="89.1000" y2="92.6905" stroke="#B74517" stroke-width="1.6500" opacity="1.0000" />
+  <rect x="86.9000" y="90.4905" width="4.4000" height="4.4000" fill="#B74517" opacity="1.0000" />
+  <line x1="89.1000" y1="92.6905" x2="117.6500" y2="83.4589" stroke="#B74517" stroke-width="1.6500" opacity="1.0000" />
+  <rect x="115.4500" y="81.2589" width="4.4000" height="4.4000" fill="#B74517" opacity="1.0000" />
+  <line x1="117.6500" y1="83.4589" x2="146.2000" y2="79.1584" stroke="#B74517" stroke-width="1.6500" opacity="1.0000" />
+  <rect x="144.0000" y="76.9584" width="4.4000" height="4.4000" fill="#B74517" opacity="1.0000" />
+  <line x1="146.2000" y1="79.1584" x2="174.7500" y2="80.2132" stroke="#B74517" stroke-width="1.6500" opacity="1.0000" />
+  <rect x="172.5500" y="78.0132" width="4.4000" height="4.4000" fill="#B74517" opacity="1.0000" />
+  <line x1="174.7500" y1="80.2132" x2="203.3000" y2="78.5969" stroke="#B74517" stroke-width="1.6500" opacity="1.0000" />
+  <rect x="201.1000" y="76.3969" width="4.4000" height="4.4000" fill="#B74517" opacity="1.0000" />
+  <line x1="203.3000" y1="78.5969" x2="231.8500" y2="78.9671" stroke="#B74517" stroke-width="1.6500" opacity="1.0000" />
+  <rect x="229.6500" y="76.7671" width="4.4000" height="4.4000" fill="#B74517" opacity="1.0000" />
+  <line x1="231.8500" y1="78.9671" x2="260.4000" y2="79.5952" stroke="#B74517" stroke-width="1.6500" opacity="1.0000" />
+  <rect x="258.2000" y="77.3952" width="4.4000" height="4.4000" fill="#B74517" opacity="1.0000" />
+  <line x1="260.4000" y1="79.5952" x2="288.9500" y2="72.4691" stroke="#B74517" stroke-width="1.6500" opacity="1.0000" />
+  <rect x="286.7500" y="70.2691" width="4.4000" height="4.4000" fill="#B74517" opacity="1.0000" />
+  <line x1="288.9500" y1="72.4691" x2="317.5000" y2="69.0079" stroke="#B74517" stroke-width="1.6500" opacity="1.0000" />
+  <rect x="315.3000" y="66.8079" width="4.4000" height="4.4000" fill="#B74517" opacity="1.0000" />
+  <text x="5" y="203" fill="#B74517" font-family="DejaVu Serif" font-weight="bold" font-size="9.5000" text-anchor="start">W4A16</text>
+  <text x="150" y="203" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="middle">1.132×</text>
+  <text x="252" y="203" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="middle">Unavailable</text>
+  <text x="378" y="203" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="middle">3 of 11 valid</text>
+  <text x="388" y="58" fill="#B74517" font-family="DejaVu Serif" font-weight="bold" font-size="9.5000" text-anchor="middle">W4A16 blocked</text>
+  <text x="388" y="72" fill="#B74517" font-family="DejaVu Serif" font-weight="normal" font-size="9.5000" text-anchor="middle">M ≥ 2048</text>
+  <line x1="344" y1="78" x2="433" y2="78" stroke="#B74517" stroke-width="0.6500" opacity="1.0000" />
+  <line x1="3" y1="156" x2="447" y2="156" stroke="#193247" stroke-width="0.6500" opacity="0.5500" />
+  <text x="5" y="169" fill="#193247" font-family="DejaVu Serif" font-weight="bold" font-size="9.5000" text-anchor="start">Geometric mean</text>
+  <text x="150" y="169" fill="#193247" font-family="DejaVu Serif" font-weight="bold" font-size="9.5000" text-anchor="middle">Tuned M</text>
+  <text x="252" y="169" fill="#193247" font-family="DejaVu Serif" font-weight="bold" font-size="9.5000" text-anchor="middle">All 15 shapes</text>
+  <text x="378" y="169" fill="#193247" font-family="DejaVu Serif" font-weight="bold" font-size="9.5000" text-anchor="middle">Slower shapes</text>
+  <line x1="3" y1="175" x2="447" y2="175" stroke="#193247" stroke-width="0.6500" opacity="0.2000" />
+</svg>

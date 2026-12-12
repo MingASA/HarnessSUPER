@@ -1,0 +1,184 @@
+[
+  {
+    "id": "aflow",
+    "title": "AFlow: Automating Agentic Workflow Generation",
+    "url": "https://arxiv.org/abs/2410.10762v4",
+    "code": "https://github.com/FoundationAgents/AFlow",
+    "finding": "将常用节点封装为可组合操作，结合历史修改和执行反馈，对代码工作流做树搜索。",
+    "caveat": "论文搜索的是工作流。将树搜索用于算子参数需要单独验证成本和效果。",
+    "uses": [
+      "search",
+      "design",
+      "memory"
+    ]
+  },
+  {
+    "id": "gdesigner",
+    "title": "G-Designer: Architecting Multi-agent Communication Topologies via Graph Neural Networks",
+    "url": "https://arxiv.org/abs/2410.11782v3",
+    "code": null,
+    "finding": "让任务特征参与通信图生成，联合考虑任务质量和通信开销。",
+    "caveat": "图生成器依赖训练和任务分布。先比较同一团队在少量不同连边下的表现。",
+    "uses": [
+      "topology",
+      "budget"
+    ]
+  },
+  {
+    "id": "mass",
+    "title": "Multi-Agent Design: Optimizing Agents with Better Prompts and Topologies",
+    "url": "https://arxiv.org/abs/2502.02533v2",
+    "code": null,
+    "finding": "先调局部提示，再选拓扑，最后按新拓扑调整整体提示。",
+    "caveat": "阶段次序是一种可检验的先验。多处同时改变时，收益难以分摊。",
+    "uses": [
+      "topology",
+      "design",
+      "credit"
+    ]
+  },
+  {
+    "id": "gepa",
+    "title": "GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning",
+    "url": "https://arxiv.org/abs/2507.19457v2",
+    "code": "https://github.com/gepa-ai/gepa",
+    "finding": "让轨迹和工具反馈指导局部提示变异，保留在不同实例上各有优势的候选。",
+    "caveat": "仅有一次总分时无法恢复互补能力。保留逐例得分并复验反思建议。",
+    "uses": [
+      "feedback",
+      "diagnosis",
+      "search"
+    ]
+  },
+  {
+    "id": "metaharness",
+    "title": "Meta-Harness: End-to-End Optimization of Model Harnesses",
+    "url": "https://arxiv.org/abs/2603.28052v1",
+    "code": "https://github.com/stanford-iris-lab/meta-harness",
+    "finding": "提议者按需查看历代源码、得分和轨迹，利用细粒度证据设计新机制。",
+    "caveat": "固定摘要可能隐去关键失败，原始证据需可追溯，最终测试需隔离。",
+    "uses": [
+      "memory",
+      "diagnosis",
+      "design"
+    ]
+  },
+  {
+    "id": "autosaddler",
+    "title": "AutoSaddler: Automatic Harness Optimization with Durable Updates from Agent Execution Traces",
+    "url": "https://arxiv.org/abs/2608.23041v1",
+    "code": "https://github.com/microsoft/AutoSaddler",
+    "finding": "从小批失败轨迹诊断原因，生成针对性的提示、工具或控制逻辑补丁，再按验证表现筛选。",
+    "caveat": "原方法离线优化。修复当前轨迹只支持局部结论，需另测迁移。",
+    "uses": [
+      "diagnosis",
+      "validation",
+      "design"
+    ]
+  },
+  {
+    "id": "hyperagents",
+    "title": "Hyperagents",
+    "url": "https://arxiv.org/abs/2603.19461v2",
+    "code": "https://github.com/facebookresearch/HyperAgents",
+    "finding": "把执行任务和提出改进的机制都纳入可改变的程序，保留版本谱系。",
+    "caveat": "任务收益与改进能力可能分离。后者需在后续独立任务上计量。",
+    "uses": [
+      "design",
+      "credit",
+      "memory"
+    ]
+  },
+  {
+    "id": "teams",
+    "title": "Evolving Agent Teams",
+    "url": "https://arxiv.org/abs/2610.36848v1",
+    "code": "https://github.com/caoshiyi/EAT",
+    "finding": "遇到局部最优时按诊断重组角色与阶段，通过团队产物和历史记录继承经验。",
+    "caveat": "先排除计时波动和任务空间耗尽。重组收益要在同等总预算下比较。",
+    "uses": [
+      "topology",
+      "feedback",
+      "memory"
+    ]
+  },
+  {
+    "id": "forgekernel",
+    "title": "ForgeKernel: Self-Evolving Kernels Catching and Surpassing Experts and Agents",
+    "url": "https://arxiv.org/abs/2611.04998v1",
+    "code": "https://github.com/OpenBMB/ForgeKernel",
+    "finding": "从参考实现的硬件行为提炼知识，将同时通过正确性和性能验证的候选作为下一代参考。",
+    "caveat": "硬件和形状限定经验适用范围。换代要超过噪声，原始验收基准仍需保留。",
+    "uses": [
+      "domain",
+      "memory",
+      "validation"
+    ]
+  },
+  {
+    "id": "simple",
+    "title": "Simple Baselines are Competitive with Code Evolution",
+    "url": "https://arxiv.org/abs/2602.16805v2",
+    "code": "https://github.com/YonatanGideoni/code_evo_simple_baselines",
+    "finding": "在论文考察的任务中，简单搜索具竞争力。领域知识和空间会影响结果，高方差下可逐级扩充验证。",
+    "caveat": "结论有任务边界。比较算法时固定知识、候选空间和预算，另测选择偏差。",
+    "uses": [
+      "search",
+      "domain",
+      "validation",
+      "budget"
+    ]
+  },
+  {
+    "id": "boxbox",
+    "title": "BOXBOX: Recursive Harness Self-Improvement for Long-Running Performance Optimization",
+    "url": "https://arxiv.org/abs/2611.09218v3",
+    "code": null,
+    "finding": "执行者可主动请求修改工作机制，由独立运行时保存上下文并处理启用失败。",
+    "caveat": "能启用的补丁仍可能降低效率。需要单独比较继续执行原机制的结果。",
+    "uses": [
+      "feedback",
+      "design",
+      "budget"
+    ]
+  },
+  {
+    "id": "meta2",
+    "title": "Meta²: Precomputing Reusable Knowledge for Online Harness Evolution in Long-Horizon Agents",
+    "url": "https://arxiv.org/abs/2611.05139v1",
+    "code": null,
+    "finding": "通过离线多条件对照提炼行动、维持与避免干预的知识，在线只做任务内修改。",
+    "caveat": "训练时可用的特权验收信息不能泄漏到在线干预。整程对比难归因到单次修改。",
+    "uses": [
+      "feedback",
+      "memory",
+      "credit"
+    ]
+  },
+  {
+    "id": "cig",
+    "title": "Causal Improvement Graph for Agentic Harness Optimization",
+    "url": "https://arxiv.org/abs/2610.05039v1",
+    "code": null,
+    "finding": "把证据、可反驳假设、干预及结果持久关联，用关联关系安排后续提案。",
+    "caveat": "记录因果解释不保证因果识别。保留替代解释、失败结果及适用条件。",
+    "uses": [
+      "diagnosis",
+      "credit",
+      "memory"
+    ]
+  },
+  {
+    "id": "chill",
+    "title": "CHILL-Harness: Counterfactual Harness Learning for Efficient Reasoning in Long-Horizon Agents",
+    "url": "https://arxiv.org/abs/2607.25825v1",
+    "code": null,
+    "finding": "从相同检查点恢复多种工作流，学习其相对原流程的优势，优势不足时保持原状。",
+    "caveat": "预测优势受覆盖范围与状态可恢复性限制。实际收益还要扣除评估开销。",
+    "uses": [
+      "credit",
+      "validation",
+      "budget"
+    ]
+  }
+]
