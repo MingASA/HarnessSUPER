@@ -1,0 +1,30 @@
+{
+  "original": "e55bd2c58696d7259205",
+  "candidate": "8462b04a1f27eac2c68b",
+  "changed_fields": [
+    "price_weight"
+  ],
+  "first_change": 14,
+  "reviews": [
+    {
+      "review": 14,
+      "checkpoint": 13,
+      "old": {
+        "bid": 0.6985162355217915,
+        "keep": 0.5501374931319838,
+        "decision": "challenge",
+        "action": "knowledge",
+        "program": "bdde81783bdec9f12af6"
+      },
+      "new": {
+        "bid": 0.6985162355217915,
+        "keep": 0.7057165331319838,
+        "decision": "continue",
+        "action": null,
+        "program": null
+      }
+    }
+  ],
+  "new_calls": 0,
+  "outcome": "unmeasured"
+}

@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="16cm" height="3.8044cm" viewBox="0 0 450 107">
+  <title>Replaying the cost of intervening at a recorded review</title>
+  <rect x="4" y="40" width="325.2108" height="27" fill="#007B71" opacity="0.1000" />
+  <rect x="329.2108" y="40" width="114.7892" height="27" fill="#B74517" opacity="0.1000" />
+  <text x="3" y="12" fill="#007B71" font-family="DejaVu Serif" font-weight="bold" font-size="9.5000" text-anchor="start">Current weight  0.24</text>
+  <text x="3" y="26" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9" text-anchor="start">Continue score  0.5501</text>
+  <text x="445" y="12" fill="#B74517" font-family="DejaVu Serif" font-weight="bold" font-size="9.5000" text-anchor="end">Proposed weight  0.456082</text>
+  <text x="445" y="26" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9" text-anchor="end">Continue score  0.7057</text>
+  <line x1="77.3333" y1="31" x2="77.3333" y2="53" stroke="#007B71" stroke-width="1.2000" opacity="1.0000" />
+  <circle cx="77.3333" cy="53" r="3.2000" fill="#007B71" />
+  <line x1="341.4336" y1="31" x2="341.4336" y2="53" stroke="#B74517" stroke-width="1.2000" opacity="1.0000" />
+  <circle cx="341.4336" cy="53" r="3.2000" fill="#B74517" />
+  <line x1="329.2108" y1="38" x2="329.2108" y2="82" stroke="#193247" stroke-width="1.1500" opacity="1.0000" />
+  <text x="200" y="57" fill="#007B71" font-family="DejaVu Serif" font-weight="bold" font-size="10" text-anchor="middle">Run a trial</text>
+  <text x="399" y="57" fill="#B74517" font-family="DejaVu Serif" font-weight="bold" font-size="10" text-anchor="middle">Continue</text>
+  <text x="4" y="81" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="8.9000" text-anchor="start">Increasing intervention cost weight  →</text>
+  <text x="329.2108" y="96" fill="#193247" font-family="DejaVu Serif" font-weight="bold" font-size="9.2000" text-anchor="middle">Decision boundary  0.446082</text>
+</svg>

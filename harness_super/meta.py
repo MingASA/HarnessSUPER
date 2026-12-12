@@ -13,6 +13,7 @@ from statistics import mean
 from . import plugins
 from .council import audit, designer, diagnose, domain, refine, route
 from .edits import SCOPES, apply_edit, authorize
+from .research_policy import ResearchPolicy
 from .working import FEATURES, OPS, best, digest, node, preset, synthesize, validate
 
 ASSETS = Path(__file__).with_name("assets")
@@ -61,18 +62,29 @@ def sources(ids, studies=STUDIES):
     ]
 
 
-def choose_plan(report, experience, bridge, remaining):
+def choose_plan(report, experience, bridge, remaining, *, cross=False, horizon_limit=3):
     """The reviewer precommits to a score, resolution and cost before any arm executes."""
     noisy = report["noise"] > 0.04
     # More independent draws after frequent reversals. Same total accounting.
     reversals = sum(e["result"] == "rollback" for e in experience[-6:])
     repeats = 3 if noisy or reversals >= 2 else 2
     horizon = 3 if not noisy and remaining >= 30 else 2
-    calls = repeats * (2 * horizon + (horizon - 1 if bridge else 0))
+    if cross and not bridge:
+        raise ValueError("cross requires both transfers")
+    horizon = min(horizon, horizon_limit)
+    arms = 2 + int(bridge) + int(cross)
+
+    def price(h):
+        return repeats * (arms * h - (arms - 2))
+
+    if cross and horizon == 3 and price(horizon) + 7 > remaining:
+        horizon = 2
+    calls = price(horizon)
     return dict(
         repeats=repeats,
         horizon=horizon,
         bridge=bridge,
+        cross=cross,
         calls=calls,
         metric="endpoint" if noisy else "area",
         margin=max(0.01, 2 * report["noise"]),
@@ -84,8 +96,19 @@ def choose_plan(report, experience, bridge, remaining):
 class Board:
     """Independent domain, workflow, empirical-design and cost decisions with shared evidence."""
 
-    def __init__(self, recipes=None, allow_tpe=False, grants=SCOPES, panel="council", edits="both"):
-        self.grants, self.panel = grants, panel
+    def __init__(
+        self,
+        recipes=None,
+        allow_tpe=False,
+        grants=SCOPES,
+        panel="council",
+        edits="both",
+        policy=None,
+        cross=False,
+    ):
+        self.policy = ResearchPolicy.load(policy, panel)
+        self.cross = cross
+        self.grants, self.panel = grants, self.policy.panel
         self.edits = edits
         self.studies = STUDIES.copy()
         self.recipes = DEFAULT + (recipes or [])
@@ -139,7 +162,14 @@ class Board:
         problem = request["problem"]
         diagnosis = diagnose(task, history, request, inspect)
         panel, teams = route(self.panel, credit, remaining, seed)
-        plan = choose_plan(request, credit, bridge, remaining)
+        plan = choose_plan(
+            request,
+            credit,
+            bridge,
+            remaining,
+            cross=self.cross,
+            horizon_limit=self.policy.horizon_limit,
+        )
         # Reserve a delayed comparison and at least one ordinary step, even if it might lose.
         price = plan["calls"] + 2 * plan["follow"]
         review = dict(
@@ -149,6 +179,7 @@ class Board:
             plan=plan,
             bids=[],
             meta=digest(credit),
+            policy_version=self.policy.version,
             sources=["meta2", "hyperagents"],
             decision="continue",
         )
@@ -313,8 +344,16 @@ class Board:
                 reward = {"retain": 1, "graft": 0.35, "reject": 0, "rollback": 0}[e["result"]]
                 a += weight * reward
                 b += weight * (1 - reward)
-            cost = 0.012 * (len(program["nodes"]) - 1)
-            utility = 0.7 * a / (a + b) + 0.3 * rng.betavariate(a, b) - cost
+            utility, features = self.policy.utility(
+                a,
+                b,
+                rng.betavariate(a, b),
+                patch,
+                request,
+                action,
+                len(program["nodes"]),
+                price / remaining,
+            )
             review["bids"].append(
                 dict(
                     id=action,
@@ -326,6 +365,7 @@ class Board:
                     sources=r["sources"],
                     posterior=[a, b],
                     utility=utility,
+                    features=features,
                 )
             )
 
@@ -333,7 +373,9 @@ class Board:
         # past negative outcomes and remaining resources, not a fixed iteration interval.
         trend = mean(state["gains"][-3:] or [0])
         losses = sum(e["result"] in ("reject", "rollback") for e in credit[-4:])
-        keep = 0.24 + 0.24 * price / remaining + 0.05 * losses + min(0.18, trend)
+        keep = (
+            0.24 + self.policy.price_weight * price / remaining + 0.05 * losses + min(0.18, trend)
+        )
         review["roster"] = sorted({bid["owner"] for bid in review["bids"]})
         review["keep"] = keep
         # An independent reviewer can veto, but cannot invent new executable actions.

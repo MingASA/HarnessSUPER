@@ -1,0 +1,26 @@
+{
+  "status": "consistent",
+  "journals": 26,
+  "usage": {
+    "calls": 590,
+    "dollars": 0.0,
+    "gpu_s": 0.0,
+    "models": 0,
+    "tokens": 0,
+    "wall_s": 80.010182257
+  },
+  "version": "e55bd2c58696d7259205",
+  "engine_matches": true,
+  "rounds": [
+    {
+      "generation": 1,
+      "finalist": "timing",
+      "verdict": "rollback"
+    },
+    {
+      "generation": 2,
+      "finalist": "timing",
+      "verdict": "rollback"
+    }
+  ]
+}

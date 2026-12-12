@@ -1,0 +1,824 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Research policy history · HarnessSUPER</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f3;color:#143238;font:15px/1.6 system-ui,sans-serif;
+font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+header,main{max-width:1130px;padding:0 24px;margin:auto}
+nav{background:#102d35;color:white}header,.line{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap}
+header{padding-block:16px}header strong{margin-right:auto;font-size:18px}
+header i,header a{color:#9cebd4;font-style:normal}header a{font-size:14px}
+main{padding-block:32px 68px}a,summary{color:#006c59;text-decoration:none;font-weight:600;cursor:pointer}
+a:hover,summary:hover{text-decoration:underline}h1,h2,h3,p{margin:.55em 0}
+h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.035em;line-height:1.1}
+h2{font-size:23px;letter-spacing:-.02em}h3{font-size:17px}
+small,.note,footer{font-size:13px;color:#4e666c}
+.kicker{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#007461}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,222px),1fr));gap:14px;margin:18px 0}
+.card,section,article{background:white;border:1px solid #d7e2df;border-radius:14px;padding:18px 20px}
+.card b{display:block;font-size:26px;letter-spacing:-.03em}.card:first-child{background:#12343a;color:#93eed4}
+.card:first-child small{color:#d2e7e4}section,footer{margin-top:18px}article{background:#f8fbfa;padding:14px 18px}
+.warn,.summary{background:#fef2e5;border-left:4px solid #c97943;padding:10px 16px}
+.summary{background:#e9f6f1;border-left-color:#00826a}
+.scroll{overflow-x:auto;margin:14px 0}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}
+td,th{padding:9px 12px;text-align:right;border-bottom:1px solid #d9e4e1}
+td:first-child,th:first-child{text-align:left}th{font-size:12px;color:#476169;background:#eff5f3}
+tr:hover{background:#f6faf8}.badge{display:inline-block;padding:2px 9px;border-radius:6px;
+font-size:12px;text-transform:uppercase;font-weight:700;letter-spacing:.035em}
+.good{background:#dbf6ec;color:#006553}.bad{background:#fce5d9;color:#914019}.tie{background:#ebebf9;color:#494681}
+summary{padding:6px 0}details{margin:4px 0}code,pre{font:13px/1.5 ui-monospace,Consolas,monospace}
+pre{background:#102b32;color:#d9efe8;border-radius:9px;padding:16px;white-space:pre-wrap;max-height:480px;overflow:auto}
+pre span{display:block}.del{color:#ffc5ab}.add{color:#97f1d1}
+.bar{display:flex;overflow:hidden;border-radius:10px;height:13px;margin:15px 0 8px}
+.bar span{background:#00816c}.bar span:first-child{background:#b77d2c}.bar span:last-child{background:#5b5eb4}
+:target{scroll-margin-top:20px}section:target{border-color:#79b9ab}
+@media(max-width:650px){main,header,section,.card,article{padding-inline:13px}header strong{width:100%}}
+</style><body><nav><header><strong>Harness<i>SUPER</i></strong><a href="#history">History</a>
+<a href="#costs">Costs</a><a href="#policies">Final policy</a></header></nav><main id="top">
+<div class="kicker">Private research · Policy evolution</div><h1>Should the research policy change?</h1><p>Master seed 17　·　Working start <b>local</b>　·　Intervention protocol <b>cross</b></p><p class="warn"><b>Offline H200 archive replay.</b> Each lookup combines historical shape timings. Held-out seeds vary search decisions over the same archive. No new GPU measurements were made.</p><div class="grid"><div class="card"><small>Policy changes</small><b>0 / 2</b><small>Generations adopted</small></div><div class="card"><small>Validation seeds</small><b>4</b><small>Paired against two controls</small></div><div class="card"><small>Evaluation calls</small><b>590 / 590</b><small>Including shared prefixes</small></div><div class="card"><small>Final policy</small><b>e55bd2c586</b><small>Version prefix</small></div></div><section id="history"><h2>Policy history</h2><p>The incumbent runs the current research policy. The fixed control continues the same working search without research interventions. Each finalist must clear both controls on the same held-out seeds.</p><div class="scroll"><table><thead><tr><th>Round</th><th>Incumbent</th><th>Finalist</th><th>vs&nbsp;incumbent</th><th>vs&nbsp;fixed</th><th>Verdict</th><th>Active&nbsp;policy</th></tr></thead><tbody><tr><td><a href="#g1">Generation 1 ↘</a></td><td><code>e55bd2c586</code></td><td>timing · <code>519df9fdd3</code></td><td>1.1426×</td><td>1.0000×</td><td><span class="badge bad">rollback</span></td><td><code>e55bd2c586</code></td></tr><tr><td><a href="#g2">Generation 2 ↘</a></td><td><code>e55bd2c586</code></td><td>timing · <code>8462b04a1f</code></td><td>1.0058×</td><td>1.0628×</td><td><span class="badge bad">rollback</span></td><td><code>e55bd2c586</code></td></tr></tbody></table></div><p class="note">Ratios compare reference and finalist endpoint latencies on held-out seeds. Above 1× favors the finalist.</p><details><summary>Starting evidence and precommitted design</summary><pre>{
+  &quot;design&quot;: {
+    &quot;seed&quot;: 17,
+    &quot;calls&quot;: 28,
+    &quot;prefix&quot;: 5,
+    &quot;screen&quot;: 1,
+    &quot;holdout&quot;: 2,
+    &quot;generations&quot;: 2,
+    &quot;budget&quot;: 590,
+    &quot;mode&quot;: &quot;cross&quot;,
+    &quot;start&quot;: &quot;local&quot;,
+    &quot;margin&quot;: 0.01,
+    &quot;grants&quot;: null,
+    &quot;edits&quot;: &quot;both&quot;
+  },
+  &quot;task&quot;: &quot;forge-humming-h200-dispatch-v1/gate-up-w4a8/dd79c51bfd7ba41f00eb0c98cc00b77b66ee5c000976c2a01da1288afabc2a04&quot;,
+  &quot;engine&quot;: &quot;b7f49fdeae10b9364384&quot;,
+  &quot;controller&quot;: &quot;7d3bf33e046c8f47d09a&quot;,
+  &quot;plugins&quot;: {},
+  &quot;initial&quot;: {
+    &quot;schema&quot;: 1,
+    &quot;panel&quot;: &quot;council&quot;,
+    &quot;stall&quot;: 2,
+    &quot;coverage&quot;: true,
+    &quot;cooldown&quot;: 2,
+    &quot;price_weight&quot;: 0.24,
+    &quot;horizon_limit&quot;: 3,
+    &quot;rank&quot;: &quot;def score(f, x):\n    return 0.7 * f[\&quot;support\&quot;] + 0.3 * f[\&quot;sample\&quot;] - f[\&quot;complexity\&quot;]\n&quot;
+  },
+  &quot;seeds&quot;: [
+    {
+      &quot;screen&quot;: [
+        2249031713
+      ],
+      &quot;holdout&quot;: [
+        2766468365,
+        706670131
+      ]
+    },
+    {
+      &quot;screen&quot;: [
+        1161024273
+      ],
+      &quot;holdout&quot;: [
+        3438793526,
+        2841553086
+      ]
+    }
+  ],
+  &quot;required&quot;: 590,
+  &quot;evidence&quot;: [
+    {
+      &quot;id&quot;: &quot;knowledge&quot;,
+      &quot;result&quot;: &quot;retain&quot;
+    }
+  ]
+}</pre></details></section><section id="g1"><div class="kicker">Generation 1</div><h2>What changed in the research policy?</h2><p>These proposals change how the research team reviews the working policy. Each diff uses the incumbent at the start of this generation.</p><div class="grid"><article><h3>timing　<span class="badge good">Finalist</span></h3><code>519df9fdd33fd49211f4</code><p>Adjust the review interval and price of intervention to match past outcomes.</p><div class="scroll"><table><thead><tr><th>Field</th><th>Previous</th><th>Proposed</th></tr></thead><tbody><tr><td>cooldown</td><td>2</td><td><b>3</b></td></tr><tr><td>price_weight</td><td>0.24</td><td><b>0.3833</b></td></tr><tr><td>stall</td><td>2</td><td><b>4</b></td></tr></tbody></table></div><p class="note">Ranking code unchanged.</p><p class="note">Prior outcomes · retain 1</p><details><summary>Proposal rationale and evidence</summary><pre>{
+  &quot;outcomes&quot;: {
+    &quot;retain&quot;: 1
+  },
+  &quot;failed_gates&quot;: {},
+  &quot;hypothesis&quot;: &quot;Adjust the review interval and price of intervention to match past outcomes.&quot;
+}</pre></details></article><article><h3>allocation　<span class="badge tie">Screened out</span></h3><code>3b74717a4b78998ff0d3</code><p>Rank cheaper, more localized proposals higher when evidence or budget is scarce.</p><div class="scroll"><table><thead><tr><th>Field</th><th>Previous</th><th>Proposed</th></tr></thead><tbody><tr><td>panel</td><td>council</td><td><b>auto</b></td></tr></tbody></table></div><details open><summary>Ranking code changes</summary><pre><span class="del">--- incumbent</span><span class="add">+++ allocation</span><span class="">@@ -1,2 +1,6 @@</span><span class=""> def score(f, x):</span><span class="del">-    return 0.7 * f[&quot;support&quot;] + 0.3 * f[&quot;sample&quot;] - f[&quot;complexity&quot;]</span><span class="add">+    scarcity = f[&quot;budget_fraction&quot;] * 0.2533</span><span class="add">+    evidence = 0.85 * f[&quot;support&quot;] + 0.15 * f[&quot;sample&quot;]</span><span class="add">+    if f[&quot;noise&quot;] &gt; 0.04:</span><span class="add">+        evidence = evidence - 0.1 * f[&quot;uncertainty&quot;]</span><span class="add">+    return evidence - f[&quot;complexity&quot;] - scarcity * f[&quot;failures&quot;] + 0.04 * f[&quot;is_point&quot;]</span></pre></details><p class="note">Prior outcomes · retain 1</p><details><summary>Proposal rationale and evidence</summary><pre>{
+  &quot;outcomes&quot;: {
+    &quot;retain&quot;: 1
+  },
+  &quot;failed_gates&quot;: {},
+  &quot;hypothesis&quot;: &quot;Rank cheaper, more localized proposals higher when evidence or budget is scarce.&quot;
+}</pre></details></article></div><h3>Screening · discovery seeds only</h3><div class="scroll"><table><thead><tr><th>Proposal</th><th>Mean&nbsp;log&nbsp;gap&nbsp;vs&nbsp;incumbent</th><th>Geomean</th></tr></thead><tbody><tr><td>timing</td><td>+0.00000</td><td>1.0000×</td></tr><tr><td>allocation</td><td>+0.00000</td><td>1.0000×</td></tr></tbody></table></div><p>The top screening scores tied. The first proposal among the tied leaders advanced. Screening selected <b>timing</b>. Only fresh validation seeds can authorize adoption.</p><details><summary>Endpoints, artifact IDs and working-policy outcomes</summary><div class="scroll"><table><thead><tr><th>Seed</th><th>Arm</th><th>µs</th><th>SHA-256</th><th>Calls</th><th>Outcomes</th></tr></thead><tbody><tr><td>2249031713</td><td>shared prefix</td><td>273.661</td><td><code>db5bb47c2df3</code></td><td>5</td><td>—</td></tr><tr><td>2249031713</td><td>fixed</td><td>137.670</td><td><code>cdbe24e46e36</code></td><td>28</td><td>—</td></tr><tr><td>2249031713</td><td>incumbent</td><td>154.814</td><td><code>0bd41fa68d2b</code></td><td>28</td><td>knowledge → reject</td></tr><tr><td>2249031713</td><td>allocation</td><td>154.814</td><td><code>0bd41fa68d2b</code></td><td>28</td><td>knowledge → reject</td></tr><tr><td>2249031713</td><td>timing</td><td>154.814</td><td><code>0bd41fa68d2b</code></td><td>28</td><td>knowledge → reject</td></tr></tbody></table></div><details><summary>Full evidence, execution order and resource use</summary><pre>[
+  {
+    &quot;seed&quot;: 2249031713,
+    &quot;order&quot;: [
+      &quot;fixed&quot;,
+      &quot;incumbent&quot;,
+      &quot;allocation&quot;,
+      &quot;timing&quot;
+    ],
+    &quot;prefix&quot;: {
+      &quot;final_us&quot;: 273.6611969718329,
+      &quot;artifact&quot;: &quot;db5bb47c2df358fb871aad7aa39cf9ab2ca7336bb6152cff13a3c6ad1c3363dc&quot;,
+      &quot;usage&quot;: {
+        &quot;calls&quot;: 5,
+        &quot;models&quot;: 0,
+        &quot;tokens&quot;: 0,
+        &quot;dollars&quot;: 0.0,
+        &quot;gpu_s&quot;: 0.0,
+        &quot;wall_s&quot;: 0.11983687500014639
+      },
+      &quot;checkpoint&quot;: 10,
+      &quot;outcomes&quot;: [],
+      &quot;bids&quot;: [],
+      &quot;policy&quot;: &quot;fixed&quot;
+    },
+    &quot;arms&quot;: {
+      &quot;fixed&quot;: {
+        &quot;final_us&quot;: 137.67038251188737,
+        &quot;artifact&quot;: &quot;cdbe24e46e364e8185023aed79c1772d0a651582f8f53e6b226c45fd53abbbf9&quot;,
+        &quot;usage&quot;: {
+          &quot;calls&quot;: 28,
+          &quot;models&quot;: 0,
+          &quot;tokens&quot;: 0,
+          &quot;dollars&quot;: 0.0,
+          &quot;gpu_s&quot;: 0.0,
+          &quot;wall_s&quot;: 0.8232981539999855
+        },
+        &quot;checkpoint&quot;: 88,
+        &quot;outcomes&quot;: [],
+        &quot;bids&quot;: [],
+        &quot;policy&quot;: &quot;fixed&quot;
+      },
+      &quot;incumbent&quot;: {
+        &quot;final_us&quot;: 154.81385655896986,
+        &quot;artifact&quot;: &quot;0bd41fa68d2b541db3ff2f524aaf303fc9310db719a5e16fea79cde21d475de7&quot;,
+        &quot;usage&quot;: {
+          &quot;calls&quot;: 28,
+          &quot;models&quot;: 0,
+          &quot;tokens&quot;: 0,
+          &quot;dollars&quot;: 0.0,
+          &quot;gpu_s&quot;: 0.0,
+          &quot;wall_s&quot;: 0.814905897999779
+        },
+        &quot;checkpoint&quot;: 86,
+        &quot;outcomes&quot;: [
+          {
+            &quot;id&quot;: &quot;knowledge&quot;,
+            &quot;result&quot;: &quot;reject&quot;
+          }
+        ],
+        &quot;bids&quot;: [
+          {
+            &quot;review&quot;: 14,
+            &quot;bid&quot;: 0.6985162355217915,
+            &quot;action&quot;: &quot;knowledge&quot;,
+            &quot;fraction&quot;: 0.72,
+            &quot;keep&quot;: 0.5501374931319838,
+            &quot;decision&quot;: &quot;challenge&quot;
+          }
+        ],
+        &quot;policy&quot;: &quot;e55bd2c58696d7259205&quot;
+      },
+      &quot;allocation&quot;: {
+        &quot;final_us&quot;: 154.81385655896986,
+        &quot;artifact&quot;: &quot;0bd41fa68d2b541db3ff2f524aaf303fc9310db719a5e16fea79cde21d475de7&quot;,
+        &quot;usage&quot;: {
+          &quot;calls&quot;: 28,
+          &quot;models&quot;: 0,
+          &quot;tokens&quot;: 0,
+          &quot;dollars&quot;: 0.0,
+          &quot;gpu_s&quot;: 0.0,
+          &quot;wall_s&quot;: 1.0841982790002476
+        },
+        &quot;checkpoint&quot;: 86,
+        &quot;outcomes&quot;: [
+          {
+            &quot;id&quot;: &quot;knowledge&quot;,
+            &quot;result&quot;: &quot;reject&quot;
+          }
+        ],
+        &quot;bids&quot;: [
+          {
+            &quot;review&quot;: 14,
+            &quot;bid&quot;: 0.5763077177608958,
+            &quot;action&quot;: &quot;knowledge&quot;,
+            &quot;fraction&quot;: 0.72,
+            &quot;keep&quot;: 0.5501374931319838,
+            &quot;decision&quot;: &quot;challenge&quot;
+          }
+        ],
+        &quot;policy&quot;: &quot;3b74717a4b78998ff0d3&quot;
+      },
+      &quot;timing&quot;: {
+        &quot;final_us&quot;: 154.81385655896986,
+        &quot;artifact&quot;: &quot;0bd41fa68d2b541db3ff2f524aaf303fc9310db719a5e16fea79cde21d475de7&quot;,
+        &quot;usage&quot;: {
+          &quot;calls&quot;: 28,
+          &quot;models&quot;: 0,
+          &quot;tokens&quot;: 0,
+          &quot;dollars&quot;: 0.0,
+          &quot;gpu_s&quot;: 0.0,
+          &quot;wall_s&quot;: 0.9120695810001962
+        },
+        &quot;checkpoint&quot;: 83,
+        &quot;outcomes&quot;: [
+          {
+            &quot;id&quot;: &quot;knowledge&quot;,
+            &quot;result&quot;: &quot;reject&quot;
+          }
+        ],
+        &quot;bids&quot;: [
+          {
+            &quot;review&quot;: 14,
+            &quot;bid&quot;: 0.6985162355217915,
+            &quot;action&quot;: &quot;knowledge&quot;,
+            &quot;fraction&quot;: 0.72,
+            &quot;keep&quot;: 0.6533134931319837,
+            &quot;decision&quot;: &quot;challenge&quot;
+          }
+        ],
+        &quot;policy&quot;: &quot;519df9fdd33fd49211f4&quot;
+      }
+    }
+  }
+]</pre></details></details><h3>Held-out validation · timing</h3><p class="summary">The incumbent stays. The finalist returned the same artifact as fixed search on every validation seed, leaving no evidence of an advantage in that comparison.</p><div class="scroll"><table><thead><tr><th>Reference</th><th>Geomean</th><th>Mean&nbsp;log</th><th>Median&nbsp;log</th><th>Worst&nbsp;log</th><th>Wins</th><th>Ties</th><th>Decision</th></tr></thead><tbody><tr><td>incumbent</td><td>1.1426×</td><td>+0.13335</td><td>+0.13335</td><td>+0.12176</td><td>2/2</td><td>0</td><td><span class="badge good">Pass</span></td></tr><tr><td>fixed</td><td>1.0000×</td><td>+0.00000</td><td>+0.00000</td><td>+0.00000</td><td>0/2</td><td>2</td><td><span class="badge bad">Fail</span></td></tr></tbody></table></div><p>Both comparisons must pass. For a 1.00% margin, the mean and median log gaps must exceed 0.00995. Over half of cases must improve and no gap may fall below -0.00995.</p><div class="scroll"><table><thead><tr><th>Seed</th><th>Reference</th><th>Finalist&nbsp;(µs)</th><th>Reference&nbsp;(µs)</th><th>Log&nbsp;gap</th><th>Identity</th></tr></thead><tbody><tr><td>2766468365</td><td>incumbent</td><td>138.086</td><td>159.623</td><td>+0.14494</td><td><span class="badge good">Different</span></td></tr><tr><td>706670131</td><td>incumbent</td><td>133.936</td><td>151.279</td><td>+0.12176</td><td><span class="badge good">Different</span></td></tr><tr><td>2766468365</td><td>fixed</td><td>138.086</td><td>138.086</td><td>+0.00000</td><td><span class="badge tie">Same artifact</span></td></tr><tr><td>706670131</td><td>fixed</td><td>133.936</td><td>133.936</td><td>+0.00000</td><td><span class="badge tie">Same artifact</span></td></tr></tbody></table></div><p class="note">Gap = ln(reference latency / finalist latency). A positive gap favors the finalist. Identical selected artifacts score zero even if timing differs. Geomean is exp(mean log gap). The adoption rule does not establish statistical significance.</p><details><summary>Endpoints, artifact IDs and working-policy outcomes</summary><div class="scroll"><table><thead><tr><th>Seed</th><th>Arm</th><th>µs</th><th>SHA-256</th><th>Calls</th><th>Outcomes</th></tr></thead><tbody><tr><td>2766468365</td><td>shared prefix</td><td>305.577</td><td><code>06a1e49b6f2e</code></td><td>5</td><td>—</td></tr><tr><td>2766468365</td><td>timing</td><td>138.086</td><td><code>334614f722c8</code></td><td>28</td><td>—</td></tr><tr><td>2766468365</td><td>fixed</td><td>138.086</td><td><code>334614f722c8</code></td><td>28</td><td>—</td></tr><tr><td>2766468365</td><td>incumbent</td><td>159.623</td><td><code>ab34865e575d</code></td><td>28</td><td>knowledge → rollback</td></tr><tr><td>706670131</td><td>shared prefix</td><td>342.142</td><td><code>8dc617295474</code></td><td>5</td><td>—</td></tr><tr><td>706670131</td><td>incumbent</td><td>151.279</td><td><code>07fe194ab0bf</code></td><td>28</td><td>induce → reject</td></tr><tr><td>706670131</td><td>fixed</td><td>133.936</td><td><code>2932aa354ba8</code></td><td>28</td><td>—</td></tr><tr><td>706670131</td><td>timing</td><td>133.936</td><td><code>2932aa354ba8</code></td><td>28</td><td>—</td></tr></tbody></table></div><details><summary>Full evidence, execution order and resource use</summary><pre>[
+  {
+    &quot;seed&quot;: 2766468365,
+    &quot;order&quot;: [
+      &quot;timing&quot;,
+      &quot;fixed&quot;,
+      &quot;incumbent&quot;
+    ],
+    &quot;prefix&quot;: {
+      &quot;final_us&quot;: 305.57686122911576,
+      &quot;artifact&quot;: &quot;06a1e49b6f2ef4f2a31c221b1311730f686e395f2f0ac8eca76136ce63869aec&quot;,
+      &quot;usage&quot;: {
+        &quot;calls&quot;: 5,
+        &quot;models&quot;: 0,
+        &quot;tokens&quot;: 0,
+        &quot;dollars&quot;: 0.0,
+        &quot;gpu_s&quot;: 0.0,
+        &quot;wall_s&quot;: 0.1365317579998191
+      },
+      &quot;checkpoint&quot;: 10,
+      &quot;outcomes&quot;: [],
+      &quot;bids&quot;: [],
+      &quot;policy&quot;: &quot;fixed&quot;
+    },
+    &quot;arms&quot;: {
+      &quot;timing&quot;: {
+        &quot;final_us&quot;: 138.08589768786877,
+        &quot;artifact&quot;: &quot;334614f722c8aecd3a211f183675b8368ad30165f2022bdbb8043512ab16085c&quot;,
+        &quot;usage&quot;: {
+          &quot;calls&quot;: 28,
+          &quot;models&quot;: 0,
+          &quot;tokens&quot;: 0,
+          &quot;dollars&quot;: 0.0,
+          &quot;gpu_s&quot;: 0.0,
+          &quot;wall_s&quot;: 1.1106683030002387
+        },
+        &quot;checkpoint&quot;: 95,
+        &quot;outcomes&quot;: [],
+        &quot;bids&quot;: [
+          {
+            &quot;review&quot;: 14,
+            &quot;bid&quot;: 0.6743317335008546,
+            &quot;action&quot;: &quot;knowledge&quot;,
+            &quot;fraction&quot;: 0.72,
+            &quot;keep&quot;: 0.6959759999999999,
+            &quot;decision&quot;: &quot;continue&quot;
+          },
+          {
+            &quot;review&quot;: 33,
+            &quot;bid&quot;: 0.5780919287552146,
+            &quot;action&quot;: &quot;knowledge&quot;,
+            &quot;fraction&quot;: 0.9473684210526315,
+            &quot;keep&quot;: 0.6031263157894737,
+            &quot;decision&quot;: &quot;continue&quot;
+          }
+        ],
+        &quot;policy&quot;: &quot;519df9fdd33fd49211f4&quot;
+      },
+      &quot;fixed&quot;: {
+        &quot;final_us&quot;: 138.08589768786877,
+        &quot;artifact&quot;: &quot;334614f722c8aecd3a211f183675b8368ad30165f2022bdbb8043512ab16085c&quot;,
+        &quot;usage&quot;: {
+          &quot;calls&quot;: 28,
+          &quot;models&quot;: 0,
+          &quot;tokens&quot;: 0,
+          &quot;dollars&quot;: 0.0,
+          &quot;gpu_s&quot;: 0.0,
+          &quot;wall_s&quot;: 56.86541141999987
+        },
+        &quot;checkpoint&quot;: 88,
+        &quot;outcomes&quot;: [],
+        &quot;bids&quot;: [],
+        &quot;policy&quot;: &quot;fixed&quot;
+      },
+      &quot;incumbent&quot;: {
+        &quot;final_us&quot;: 159.62260972013038,
+        &quot;artifact&quot;: &quot;ab34865e575d3106026dbdc8f2c84c5874bad615c8faccd28277c50b2ae10069&quot;,
+        &quot;usage&quot;: {
+          &quot;calls&quot;: 28,
+          &quot;models&quot;: 0,
+          &quot;tokens&quot;: 0,
+          &quot;dollars&quot;: 0.0,
+          &quot;gpu_s&quot;: 0.0,
+          &quot;wall_s&quot;: 1.4379611960002876
+        },
+        &quot;checkpoint&quot;: 80,
+        &quot;outcomes&quot;: [
+          {
+            &quot;id&quot;: &quot;knowledge&quot;,
+            &quot;result&quot;: &quot;rollback&quot;
+          }
+        ],
+        &quot;bids&quot;: [
+          {
+            &quot;review&quot;: 14,
+            &quot;bid&quot;: 0.6743317335008546,
+            &quot;action&quot;: &quot;knowledge&quot;,
+            &quot;fraction&quot;: 0.72,
+            &quot;keep&quot;: 0.5928,
+            &quot;decision&quot;: &quot;challenge&quot;
+          }
+        ],
+        &quot;policy&quot;: &quot;e55bd2c58696d7259205&quot;
+      }
+    }
+  },
+  {
+    &quot;seed&quot;: 706670131,
+    &quot;order&quot;: [
+      &quot;incumbent&quot;,
+      &quot;fixed&quot;,
+      &quot;timing&quot;
+    ],
+    &quot;prefix&quot;: {
+      &quot;final_us&quot;: 342.1415042323828,
+      &quot;artifact&quot;: &quot;8dc6172954748ccfe71e902123f3cf791dfd51e4ece62c9a84c64cb6b7e8454a&quot;,
+      &quot;usage&quot;: {
+        &quot;calls&quot;: 5,
+        &quot;models&quot;: 0,
+        &quot;tokens&quot;: 0,
+        &quot;dollars&quot;: 0.0,
+        &quot;gpu_s&quot;: 0.0,
+        &quot;wall_s&quot;: 0.15805053999974916
+      },
+      &quot;checkpoint&quot;: 10,
+      &quot;outcomes&quot;: [],
+      &quot;bids&quot;: [],
+      &quot;policy&quot;: &quot;fixed&quot;
+    },
+    &quot;arms&quot;: {
+      &quot;incumbent&quot;: {
+        &quot;final_us&quot;: 151.2785234096053,
+        &quot;artifact&quot;: &quot;07fe194ab0bf488d49d4ddd467ac07849cb5602c0bcccf782832105aceec777d&quot;,
+        &quot;usage&quot;: {
+          &quot;calls&quot;: 28,
+          &quot;models&quot;: 0,
+          &quot;tokens&quot;: 0,
+          &quot;dollars&quot;: 0.0,
+          &quot;gpu_s&quot;: 0.0,
+          &quot;wall_s&quot;: 1.4512192119996143
+        },
+        &quot;checkpoint&quot;: 83,
+        &quot;outcomes&quot;: [
+          {
+            &quot;id&quot;: &quot;induce&quot;,
+            &quot;result&quot;: &quot;reject&quot;
+          }
+        ],
+        &quot;bids&quot;: [
+          {
+            &quot;review&quot;: 26,
+            &quot;bid&quot;: 0.6054220472414967,
+            &quot;action&quot;: &quot;induce&quot;,
+            &quot;fraction&quot;: 0.8571428571428571,
+            &quot;keep&quot;: 0.5378358620302857,
+            &quot;decision&quot;: &quot;challenge&quot;
+          }
+        ],
+        &quot;policy&quot;: &quot;e55bd2c58696d7259205&quot;
+      },
+      &quot;fixed&quot;: {
+        &quot;final_us&quot;: 133.9359308329623,
+        &quot;artifact&quot;: &quot;2932aa354ba8dd1ae8a8e952ddc3b3b0febff4087eca0f9b300e29fc1e33f06a&quot;,
+        &quot;usage&quot;: {
+          &quot;calls&quot;: 28,
+          &quot;models&quot;: 0,
+          &quot;tokens&quot;: 0,
+          &quot;dollars&quot;: 0.0,
+          &quot;gpu_s&quot;: 0.0,
+          &quot;wall_s&quot;: 1.753102060999936
+        },
+        &quot;checkpoint&quot;: 88,
+        &quot;outcomes&quot;: [],
+        &quot;bids&quot;: [],
+        &quot;policy&quot;: &quot;fixed&quot;
+      },
+      &quot;timing&quot;: {
+        &quot;final_us&quot;: 133.9359308329623,
+        &quot;artifact&quot;: &quot;2932aa354ba8dd1ae8a8e952ddc3b3b0febff4087eca0f9b300e29fc1e33f06a&quot;,
+        &quot;usage&quot;: {
+          &quot;calls&quot;: 28,
+          &quot;models&quot;: 0,
+          &quot;tokens&quot;: 0,
+          &quot;dollars&quot;: 0.0,
+          &quot;gpu_s&quot;: 0.0,
+          &quot;wall_s&quot;: 2.7218195880000167
+        },
+        &quot;checkpoint&quot;: 92,
+        &quot;outcomes&quot;: [],
+        &quot;bids&quot;: [],
+        &quot;policy&quot;: &quot;519df9fdd33fd49211f4&quot;
+      }
+    }
+  }
+]</pre></details></details></section><section id="g2"><div class="kicker">Generation 2</div><h2>What changed in the research policy?</h2><p>These proposals change how the research team reviews the working policy. Each diff uses the incumbent at the start of this generation.</p><div class="grid"><article><h3>timing　<span class="badge good">Finalist</span></h3><code>8462b04a1f27eac2c68b</code><p>Test a single change in intervention cost that reverses a recorded decision.</p><div class="scroll"><table><thead><tr><th>Field</th><th>Previous</th><th>Proposed</th></tr></thead><tbody><tr><td>price_weight</td><td>0.24</td><td><b>0.456082</b></td></tr></tbody></table></div><p class="note">Ranking code unchanged.</p><p class="note">Prior outcomes · reject 1</p><details><summary>Proposal rationale and evidence</summary><pre>{
+  &quot;outcomes&quot;: {
+    &quot;reject&quot;: 1
+  },
+  &quot;failed_gates&quot;: {
+    &quot;fixed&quot;: 1
+  },
+  &quot;hypothesis&quot;: &quot;Test a single change in intervention cost that reverses a recorded decision.&quot;,
+  &quot;replay&quot;: {
+    &quot;review&quot;: 14,
+    &quot;bid&quot;: 0.6985162355217915,
+    &quot;action&quot;: &quot;knowledge&quot;,
+    &quot;fraction&quot;: 0.72,
+    &quot;keep&quot;: 0.5501374931319838,
+    &quot;decision&quot;: &quot;challenge&quot;,
+    &quot;generation&quot;: 1,
+    &quot;seed&quot;: 2249031713,
+    &quot;arm&quot;: &quot;incumbent&quot;,
+    &quot;threshold&quot;: 0.44608158665251074,
+    &quot;predicted_keep&quot;: 0.7057165331319838,
+    &quot;weight&quot;: 0.456082
+  }
+}</pre></details></article><article><h3>allocation　<span class="badge tie">Screened out</span></h3><code>9c8bc4beadca81fc1164</code><p>Rank cheaper, more localized proposals higher when evidence or budget is scarce.</p><div class="scroll"><table><thead><tr><th>Field</th><th>Previous</th><th>Proposed</th></tr></thead><tbody><tr><td>horizon_limit</td><td>3</td><td><b>2</b></td></tr><tr><td>panel</td><td>council</td><td><b>auto</b></td></tr></tbody></table></div><details open><summary>Ranking code changes</summary><pre><span class="del">--- incumbent</span><span class="add">+++ allocation</span><span class="">@@ -1,2 +1,6 @@</span><span class=""> def score(f, x):</span><span class="del">-    return 0.7 * f[&quot;support&quot;] + 0.3 * f[&quot;sample&quot;] - f[&quot;complexity&quot;]</span><span class="add">+    scarcity = f[&quot;budget_fraction&quot;] * 0.4311</span><span class="add">+    evidence = 0.85 * f[&quot;support&quot;] + 0.15 * f[&quot;sample&quot;]</span><span class="add">+    if f[&quot;noise&quot;] &gt; 0.04:</span><span class="add">+        evidence = evidence - 0.1 * f[&quot;uncertainty&quot;]</span><span class="add">+    return evidence - f[&quot;complexity&quot;] - scarcity * f[&quot;failures&quot;] + 0.04 * f[&quot;is_point&quot;]</span></pre></details><p class="note">Prior outcomes · reject 1</p><details><summary>Proposal rationale and evidence</summary><pre>{
+  &quot;outcomes&quot;: {
+    &quot;reject&quot;: 1
+  },
+  &quot;failed_gates&quot;: {
+    &quot;fixed&quot;: 1
+  },
+  &quot;hypothesis&quot;: &quot;Rank cheaper, more localized proposals higher when evidence or budget is scarce.&quot;
+}</pre></details></article></div><h3>Screening · discovery seeds only</h3><div class="scroll"><table><thead><tr><th>Proposal</th><th>Mean&nbsp;log&nbsp;gap&nbsp;vs&nbsp;incumbent</th><th>Geomean</th></tr></thead><tbody><tr><td>timing</td><td>+0.14992</td><td>1.1617×</td></tr><tr><td>allocation</td><td>+0.14992</td><td>1.1617×</td></tr></tbody></table></div><p>The top screening scores tied. The first proposal among the tied leaders advanced. Screening selected <b>timing</b>. Only fresh validation seeds can authorize adoption.</p><details><summary>Endpoints, artifact IDs and working-policy outcomes</summary><div class="scroll"><table><thead><tr><th>Seed</th><th>Arm</th><th>µs</th><th>SHA-256</th><th>Calls</th><th>Outcomes</th></tr></thead><tbody><tr><td>1161024273</td><td>shared prefix</td><td>281.297</td><td><code>fdd54cf0b4e4</code></td><td>5</td><td>—</td></tr><tr><td>1161024273</td><td>incumbent</td><td>181.245</td><td><code>8a35f319e9af</code></td><td>28</td><td>knowledge → reject</td></tr><tr><td>1161024273</td><td>timing</td><td>156.012</td><td><code>a6d5f98cb2a0</code></td><td>28</td><td>—</td></tr><tr><td>1161024273</td><td>fixed</td><td>156.012</td><td><code>a6d5f98cb2a0</code></td><td>28</td><td>—</td></tr><tr><td>1161024273</td><td>allocation</td><td>156.012</td><td><code>a6d5f98cb2a0</code></td><td>28</td><td>—</td></tr></tbody></table></div><details><summary>Full evidence, execution order and resource use</summary><pre>[
+  {
+    &quot;seed&quot;: 1161024273,
+    &quot;order&quot;: [
+      &quot;incumbent&quot;,
+      &quot;timing&quot;,
+      &quot;fixed&quot;,
+      &quot;allocation&quot;
+    ],
+    &quot;prefix&quot;: {
+      &quot;final_us&quot;: 281.29705478301844,
+      &quot;artifact&quot;: &quot;fdd54cf0b4e4ca0819f45ed19bdb111c0444a0e21a207845a1cdccfec6514fd3&quot;,
+      &quot;usage&quot;: {
+        &quot;calls&quot;: 5,
+        &quot;models&quot;: 0,
+        &quot;tokens&quot;: 0,
+        &quot;dollars&quot;: 0.0,
+        &quot;gpu_s&quot;: 0.0,
+        &quot;wall_s&quot;: 0.15752485900020474
+      },
+      &quot;checkpoint&quot;: 10,
+      &quot;outcomes&quot;: [],
+      &quot;bids&quot;: [],
+      &quot;policy&quot;: &quot;fixed&quot;
+    },
+    &quot;arms&quot;: {
+      &quot;incumbent&quot;: {
+        &quot;final_us&quot;: 181.24519617295846,
+        &quot;artifact&quot;: &quot;8a35f319e9af6154e2c1dba2f0dcc3bf6fa273ecfebbc639182da9bf30b7cf65&quot;,
+        &quot;usage&quot;: {
+          &quot;calls&quot;: 28,
+          &quot;models&quot;: 0,
+          &quot;tokens&quot;: 0,
+          &quot;dollars&quot;: 0.0,
+          &quot;gpu_s&quot;: 0.0,
+          &quot;wall_s&quot;: 1.4995391510001355
+        },
+        &quot;checkpoint&quot;: 85,
+        &quot;outcomes&quot;: [
+          {
+            &quot;id&quot;: &quot;knowledge&quot;,
+            &quot;result&quot;: &quot;reject&quot;
+          }
+        ],
+        &quot;bids&quot;: [
+          {
+            &quot;review&quot;: 14,
+            &quot;bid&quot;: 0.605546203406051,
+            &quot;action&quot;: &quot;knowledge&quot;,
+            &quot;fraction&quot;: 0.72,
+            &quot;keep&quot;: 0.5354973904802198,
+            &quot;decision&quot;: &quot;challenge&quot;
+          }
+        ],
+        &quot;policy&quot;: &quot;e55bd2c58696d7259205&quot;
+      },
+      &quot;timing&quot;: {
+        &quot;final_us&quot;: 156.01227048451992,
+        &quot;artifact&quot;: &quot;a6d5f98cb2a09e276d25bed78a10b958dfb570ddad0daaaf8a0b3359ee4cf67a&quot;,
+        &quot;usage&quot;: {
+          &quot;calls&quot;: 28,
+          &quot;models&quot;: 0,
+          &quot;tokens&quot;: 0,
+          &quot;dollars&quot;: 0.0,
+          &quot;gpu_s&quot;: 0.0,
+          &quot;wall_s&quot;: 1.2356178579998414
+        },
+        &quot;checkpoint&quot;: 97,
+        &quot;outcomes&quot;: [],
+        &quot;bids&quot;: [
+          {
+            &quot;review&quot;: 14,
+            &quot;bid&quot;: 0.605546203406051,
+            &quot;action&quot;: &quot;knowledge&quot;,
+            &quot;fraction&quot;: 0.72,
+            &quot;keep&quot;: 0.6910764304802198,
+            &quot;decision&quot;: &quot;continue&quot;
+          },
+          {
+            &quot;review&quot;: 33,
+            &quot;bid&quot;: 0.678727172475519,
+            &quot;action&quot;: &quot;knowledge&quot;,
+            &quot;fraction&quot;: 0.9473684210526315,
+            &quot;keep&quot;: 0.692411332330285,
+            &quot;decision&quot;: &quot;continue&quot;
+          }
+        ],
+        &quot;policy&quot;: &quot;8462b04a1f27eac2c68b&quot;
+      },
+      &quot;fixed&quot;: {
+        &quot;final_us&quot;: 156.01227048451992,
+        &quot;artifact&quot;: &quot;a6d5f98cb2a09e276d25bed78a10b958dfb570ddad0daaaf8a0b3359ee4cf67a&quot;,
+        &quot;usage&quot;: {
+          &quot;calls&quot;: 28,
+          &quot;models&quot;: 0,
+          &quot;tokens&quot;: 0,
+          &quot;dollars&quot;: 0.0,
+          &quot;gpu_s&quot;: 0.0,
+          &quot;wall_s&quot;: 0.7734932829998797
+        },
+        &quot;checkpoint&quot;: 88,
+        &quot;outcomes&quot;: [],
+        &quot;bids&quot;: [],
+        &quot;policy&quot;: &quot;fixed&quot;
+      },
+      &quot;allocation&quot;: {
+        &quot;final_us&quot;: 156.01227048451992,
+        &quot;artifact&quot;: &quot;a6d5f98cb2a09e276d25bed78a10b958dfb570ddad0daaaf8a0b3359ee4cf67a&quot;,
+        &quot;usage&quot;: {
+          &quot;calls&quot;: 28,
+          &quot;models&quot;: 0,
+          &quot;tokens&quot;: 0,
+          &quot;dollars&quot;: 0.0,
+          &quot;gpu_s&quot;: 0.0,
+          &quot;wall_s&quot;: 0.906946901000083
+        },
+        &quot;checkpoint&quot;: 97,
+        &quot;outcomes&quot;: [],
+        &quot;bids&quot;: [
+          {
+            &quot;review&quot;: 14,
+            &quot;bid&quot;: 0.47861630170302555,
+            &quot;action&quot;: &quot;knowledge&quot;,
+            &quot;fraction&quot;: 0.72,
+            &quot;keep&quot;: 0.5354973904802198,
+            &quot;decision&quot;: &quot;continue&quot;
+          },
+          {
+            &quot;review&quot;: 33,
+            &quot;bid&quot;: 0.4759993757114437,
+            &quot;action&quot;: &quot;knowledge&quot;,
+            &quot;fraction&quot;: 0.9473684210526315,
+            &quot;keep&quot;: 0.48770206917239023,
+            &quot;decision&quot;: &quot;continue&quot;
+          }
+        ],
+        &quot;policy&quot;: &quot;9c8bc4beadca81fc1164&quot;
+      }
+    }
+  }
+]</pre></details></details><h3>Held-out validation · timing</h3><p class="summary">The incumbent stays. The finalist missed the adoption threshold against incumbent and fixed.</p><div class="scroll"><table><thead><tr><th>Reference</th><th>Geomean</th><th>Mean&nbsp;log</th><th>Median&nbsp;log</th><th>Worst&nbsp;log</th><th>Wins</th><th>Ties</th><th>Decision</th></tr></thead><tbody><tr><td>incumbent</td><td>1.0058×</td><td>+0.00576</td><td>+0.00576</td><td>+0.00000</td><td>1/2</td><td>1</td><td><span class="badge bad">Fail</span></td></tr><tr><td>fixed</td><td>1.0628×</td><td>+0.06088</td><td>+0.06088</td><td>+0.00000</td><td>1/2</td><td>1</td><td><span class="badge bad">Fail</span></td></tr></tbody></table></div><p>Both comparisons must pass. For a 1.00% margin, the mean and median log gaps must exceed 0.00995. Over half of cases must improve and no gap may fall below -0.00995.</p><div class="scroll"><table><thead><tr><th>Seed</th><th>Reference</th><th>Finalist&nbsp;(µs)</th><th>Reference&nbsp;(µs)</th><th>Log&nbsp;gap</th><th>Identity</th></tr></thead><tbody><tr><td>3438793526</td><td>incumbent</td><td>132.862</td><td>132.862</td><td>+0.00000</td><td><span class="badge tie">Same artifact</span></td></tr><tr><td>2841553086</td><td>incumbent</td><td>161.965</td><td>163.841</td><td>+0.01152</td><td><span class="badge good">Different</span></td></tr><tr><td>3438793526</td><td>fixed</td><td>132.862</td><td>150.066</td><td>+0.12176</td><td><span class="badge good">Different</span></td></tr><tr><td>2841553086</td><td>fixed</td><td>161.965</td><td>161.965</td><td>+0.00000</td><td><span class="badge tie">Same artifact</span></td></tr></tbody></table></div><p class="note">Gap = ln(reference latency / finalist latency). A positive gap favors the finalist. Identical selected artifacts score zero even if timing differs. Geomean is exp(mean log gap). The adoption rule does not establish statistical significance.</p><details><summary>Endpoints, artifact IDs and working-policy outcomes</summary><div class="scroll"><table><thead><tr><th>Seed</th><th>Arm</th><th>µs</th><th>SHA-256</th><th>Calls</th><th>Outcomes</th></tr></thead><tbody><tr><td>3438793526</td><td>shared prefix</td><td>233.484</td><td><code>0d96598e542a</code></td><td>5</td><td>—</td></tr><tr><td>3438793526</td><td>timing</td><td>132.862</td><td><code>ec4194aa4598</code></td><td>28</td><td>knowledge → rollback</td></tr><tr><td>3438793526</td><td>fixed</td><td>150.066</td><td><code>c484d79789cd</code></td><td>28</td><td>—</td></tr><tr><td>3438793526</td><td>incumbent</td><td>132.862</td><td><code>ec4194aa4598</code></td><td>28</td><td>knowledge → rollback</td></tr><tr><td>2841553086</td><td>shared prefix</td><td>312.808</td><td><code>103b8bc71576</code></td><td>5</td><td>—</td></tr><tr><td>2841553086</td><td>incumbent</td><td>163.841</td><td><code>b8286d2df41f</code></td><td>28</td><td>knowledge → reject</td></tr><tr><td>2841553086</td><td>fixed</td><td>161.965</td><td><code>84d255d76d54</code></td><td>28</td><td>—</td></tr><tr><td>2841553086</td><td>timing</td><td>161.965</td><td><code>84d255d76d54</code></td><td>28</td><td>—</td></tr></tbody></table></div><details><summary>Full evidence, execution order and resource use</summary><pre>[
+  {
+    &quot;seed&quot;: 3438793526,
+    &quot;order&quot;: [
+      &quot;timing&quot;,
+      &quot;fixed&quot;,
+      &quot;incumbent&quot;
+    ],
+    &quot;prefix&quot;: {
+      &quot;final_us&quot;: 233.48382276154086,
+      &quot;artifact&quot;: &quot;0d96598e542af13c13d13de72c52b4f7936cc1a6bb530ea095335d31ddb86345&quot;,
+      &quot;usage&quot;: {
+        &quot;calls&quot;: 5,
+        &quot;models&quot;: 0,
+        &quot;tokens&quot;: 0,
+        &quot;dollars&quot;: 0.0,
+        &quot;gpu_s&quot;: 0.0,
+        &quot;wall_s&quot;: 0.14130793499998617
+      },
+      &quot;checkpoint&quot;: 10,
+      &quot;outcomes&quot;: [],
+      &quot;bids&quot;: [],
+      &quot;policy&quot;: &quot;fixed&quot;
+    },
+    &quot;arms&quot;: {
+      &quot;timing&quot;: {
+        &quot;final_us&quot;: 132.8620317630114,
+        &quot;artifact&quot;: &quot;ec4194aa459862fed6ff1ec5eee5934b7d7276033f99a0ca9e934ff86e0fc16d&quot;,
+        &quot;usage&quot;: {
+          &quot;calls&quot;: 28,
+          &quot;models&quot;: 0,
+          &quot;tokens&quot;: 0,
+          &quot;dollars&quot;: 0.0,
+          &quot;gpu_s&quot;: 0.0,
+          &quot;wall_s&quot;: 0.6245990300003541
+        },
+        &quot;checkpoint&quot;: 79,
+        &quot;outcomes&quot;: [
+          {
+            &quot;id&quot;: &quot;knowledge&quot;,
+            &quot;result&quot;: &quot;rollback&quot;
+          }
+        ],
+        &quot;bids&quot;: [
+          {
+            &quot;review&quot;: 23,
+            &quot;bid&quot;: 0.6546067562590334,
+            &quot;action&quot;: &quot;knowledge&quot;,
+            &quot;fraction&quot;: 0.8181818181818182,
+            &quot;keep&quot;: 0.6498860555029127,
+            &quot;decision&quot;: &quot;challenge&quot;
+          }
+        ],
+        &quot;policy&quot;: &quot;8462b04a1f27eac2c68b&quot;
+      },
+      &quot;fixed&quot;: {
+        &quot;final_us&quot;: 150.0655713318262,
+        &quot;artifact&quot;: &quot;c484d79789cd590a163485d593ee694061612df59e3169e43d1f2658850bdb05&quot;,
+        &quot;usage&quot;: {
+          &quot;calls&quot;: 28,
+          &quot;models&quot;: 0,
+          &quot;tokens&quot;: 0,
+          &quot;dollars&quot;: 0.0,
+          &quot;gpu_s&quot;: 0.0,
+          &quot;wall_s&quot;: 0.9402323989997967
+        },
+        &quot;checkpoint&quot;: 88,
+        &quot;outcomes&quot;: [],
+        &quot;bids&quot;: [],
+        &quot;policy&quot;: &quot;fixed&quot;
+      },
+      &quot;incumbent&quot;: {
+        &quot;final_us&quot;: 132.8620317630114,
+        &quot;artifact&quot;: &quot;ec4194aa459862fed6ff1ec5eee5934b7d7276033f99a0ca9e934ff86e0fc16d&quot;,
+        &quot;usage&quot;: {
+          &quot;calls&quot;: 28,
+          &quot;models&quot;: 0,
+          &quot;tokens&quot;: 0,
+          &quot;dollars&quot;: 0.0,
+          &quot;gpu_s&quot;: 0.0,
+          &quot;wall_s&quot;: 0.5869836939996276
+        },
+        &quot;checkpoint&quot;: 79,
+        &quot;outcomes&quot;: [
+          {
+            &quot;id&quot;: &quot;knowledge&quot;,
+            &quot;result&quot;: &quot;rollback&quot;
+          }
+        ],
+        &quot;bids&quot;: [
+          {
+            &quot;review&quot;: 23,
+            &quot;bid&quot;: 0.6546067562590334,
+            &quot;action&quot;: &quot;knowledge&quot;,
+            &quot;fraction&quot;: 0.8181818181818182,
+            &quot;keep&quot;: 0.473091691866549,
+            &quot;decision&quot;: &quot;challenge&quot;
+          }
+        ],
+        &quot;policy&quot;: &quot;e55bd2c58696d7259205&quot;
+      }
+    }
+  },
+  {
+    &quot;seed&quot;: 2841553086,
+    &quot;order&quot;: [
+      &quot;incumbent&quot;,
+      &quot;fixed&quot;,
+      &quot;timing&quot;
+    ],
+    &quot;prefix&quot;: {
+      &quot;final_us&quot;: 312.8081597217218,
+      &quot;artifact&quot;: &quot;103b8bc71576417c3be99439f079f54ba8d6f77f4efab8e62a76734be00b2605&quot;,
+      &quot;usage&quot;: {
+        &quot;calls&quot;: 5,
+        &quot;models&quot;: 0,
+        &quot;tokens&quot;: 0,
+        &quot;dollars&quot;: 0.0,
+        &quot;gpu_s&quot;: 0.0,
+        &quot;wall_s&quot;: 0.10218693600018014
+      },
+      &quot;checkpoint&quot;: 10,
+      &quot;outcomes&quot;: [],
+      &quot;bids&quot;: [],
+      &quot;policy&quot;: &quot;fixed&quot;
+    },
+    &quot;arms&quot;: {
+      &quot;incumbent&quot;: {
+        &quot;final_us&quot;: 163.8408849490567,
+        &quot;artifact&quot;: &quot;b8286d2df41f42025ea8e651d9f5150f0b579875df0821d6752a0f5ebf918e69&quot;,
+        &quot;usage&quot;: {
+          &quot;calls&quot;: 28,
+          &quot;models&quot;: 0,
+          &quot;tokens&quot;: 0,
+          &quot;dollars&quot;: 0.0,
+          &quot;gpu_s&quot;: 0.0,
+          &quot;wall_s&quot;: 0.6602475210002012
+        },
+        &quot;checkpoint&quot;: 85,
+        &quot;outcomes&quot;: [
+          {
+            &quot;id&quot;: &quot;knowledge&quot;,
+            &quot;result&quot;: &quot;reject&quot;
+          }
+        ],
+        &quot;bids&quot;: [
+          {
+            &quot;review&quot;: 14,
+            &quot;bid&quot;: 0.660446171159053,
+            &quot;action&quot;: &quot;knowledge&quot;,
+            &quot;fraction&quot;: 0.72,
+            &quot;keep&quot;: 0.5683223790877195,
+            &quot;decision&quot;: &quot;challenge&quot;
+          }
+        ],
+        &quot;policy&quot;: &quot;e55bd2c58696d7259205&quot;
+      },
+      &quot;fixed&quot;: {
+        &quot;final_us&quot;: 161.9650373795116,
+        &quot;artifact&quot;: &quot;84d255d76d547cf8e195f5e0ed288b86d3747f3d1dcc1518c865810e1e2d3c42&quot;,
+        &quot;usage&quot;: {
+          &quot;calls&quot;: 28,
+          &quot;models&quot;: 0,
+          &quot;tokens&quot;: 0,
+          &quot;dollars&quot;: 0.0,
+          &quot;gpu_s&quot;: 0.0,
+          &quot;wall_s&quot;: 0.7301165879998734
+        },
+        &quot;checkpoint&quot;: 88,
+        &quot;outcomes&quot;: [],
+        &quot;bids&quot;: [],
+        &quot;policy&quot;: &quot;fixed&quot;
+      },
+      &quot;timing&quot;: {
+        &quot;final_us&quot;: 161.9650373795116,
+        &quot;artifact&quot;: &quot;84d255d76d547cf8e195f5e0ed288b86d3747f3d1dcc1518c865810e1e2d3c42&quot;,
+        &quot;usage&quot;: {
+          &quot;calls&quot;: 28,
+          &quot;models&quot;: 0,
+          &quot;tokens&quot;: 0,
+          &quot;dollars&quot;: 0.0,
+          &quot;gpu_s&quot;: 0.0,
+          &quot;wall_s&quot;: 2.262313236999944
+        },
+        &quot;checkpoint&quot;: 99,
+        &quot;outcomes&quot;: [],
+        &quot;bids&quot;: [
+          {
+            &quot;review&quot;: 14,
+            &quot;bid&quot;: 0.660446171159053,
+            &quot;action&quot;: &quot;knowledge&quot;,
+            &quot;fraction&quot;: 0.72,
+            &quot;keep&quot;: 0.7239014190877194,
+            &quot;decision&quot;: &quot;continue&quot;
+          },
+          {
+            &quot;review&quot;: 30,
+            &quot;bid&quot;: 0.6021266510395082,
+            &quot;action&quot;: &quot;knowledge&quot;,
+            &quot;fraction&quot;: 0.9,
+            &quot;keep&quot;: 0.67064033889361,
+            &quot;decision&quot;: &quot;continue&quot;
+          }
+        ],
+        &quot;policy&quot;: &quot;8462b04a1f27eac2c68b&quot;
+      }
+    }
+  }
+]</pre></details></details></section><section id="costs"><h2>Where the budget went</h2><p>Each seed pays for a shared prefix once (5 calls), then 28 calls per fork. Branches reuse the settled checkpoint. Their internal comparisons and endpoint checks count toward the fork allowance.</p><div class="bar"><span style="flex:30"></span><span style="flex:224"></span><span style="flex:336"></span></div><p class="note">Shared prefixes 30　·　Screening forks 224　·　Validation forks 336</p><div class="scroll"><table><thead><tr><th>Stage</th><th>Seeds</th><th>Prefix&nbsp;calls</th><th>Fork&nbsp;calls</th><th>Total&nbsp;calls</th><th>Wall&nbsp;(s)</th></tr></thead><tbody><tr><td>Screening</td><td>2</td><td>10</td><td>224</td><td>234</td><td>8.327</td></tr><tr><td>Validation</td><td>4</td><td>20</td><td>336</td><td>356</td><td>71.683</td></tr></tbody></table></div><p><b>590 calls</b> across all stages. The design reserved 590 calls under a cap of 590.</p><p class="note">Summed run time 80.010 s　·　GPU 0.000 s　·　Model calls 0　·　Tokens 0　·　USD 0.000000</p></section><section id="policies"><h2>Active research policy</h2><code>e55bd2c58696d7259205</code><pre>def score(f, x):
+    return 0.7 * f[&quot;support&quot;] + 0.3 * f[&quot;sample&quot;] - f[&quot;complexity&quot;]
+</pre><details><summary>All active policy fields</summary><pre>{
+  &quot;schema&quot;: 1,
+  &quot;panel&quot;: &quot;council&quot;,
+  &quot;stall&quot;: 2,
+  &quot;coverage&quot;: true,
+  &quot;cooldown&quot;: 2,
+  &quot;price_weight&quot;: 0.24,
+  &quot;horizon_limit&quot;: 3,
+  &quot;rank&quot;: &quot;def score(f, x):\n    return 0.7 * f[\&quot;support\&quot;] + 0.3 * f[\&quot;sample\&quot;] - f[\&quot;complexity\&quot;]\n&quot;
+}</pre></details><p class="note">Task fingerprint　<code>forge-humming-h200-dispatch-v1/gate-up-w4a8/dd79c51bfd7ba41f00eb0c98cc00b77b66ee5c000976c2a01da1288afabc2a04</code></p></section><footer>Private experiment · Contains recorded policy code and evaluation data.　<a href="#top">Back to top ↑</a></footer></main></body></html>

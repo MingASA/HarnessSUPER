@@ -4,13 +4,16 @@ import argparse
 import json
 import sqlite3
 from contextlib import closing
+from dataclasses import asdict
 from pathlib import Path
 
 from .archive import make_archive
 from .edits import SCOPES
+from .evolution import Design, evolve
 from .journal import events, manifest, read, snapshot
 from .kernels import make_task
 from .meta import STUDIES
+from .research_policy import ResearchPolicy
 from .runtime import Options, run
 from .working import best, digest, encode, preset
 
@@ -59,7 +62,9 @@ def main():
             q.add_argument("--archive", help="private Humming experiment directory")
             if action == "run":
                 q.add_argument("--task", choices=["cpu", "triton", "archive", "sql"], default="cpu")
-                q.add_argument("--mode", choices=["fixed", "pair", "adaptive"], default="adaptive")
+                q.add_argument(
+                    "--mode", choices=["fixed", "pair", "adaptive", "cross"], default="adaptive"
+                )
                 q.add_argument(
                     "--start",
                     default="local",
@@ -79,7 +84,13 @@ def main():
                     type=Path,
                     help="optional distinct loopback model for meta design",
                 )
-                q.add_argument("--panel", choices=["council", "solo", "auto"], default="council")
+                governance = q.add_mutually_exclusive_group()
+                governance.add_argument(
+                    "--panel", choices=["council", "solo", "auto"], default="council"
+                )
+                governance.add_argument(
+                    "--policy", type=Path, help="versioned research policy JSON"
+                )
                 q.add_argument(
                     "--agenda", type=Path, help="test explicit edits at ordinary-step boundaries"
                 )
@@ -97,10 +108,31 @@ def main():
                 q.add_argument(
                     "--checkpoint", type=int, help="fork or learn from this checkpoint ID"
                 )
+    sub.add_parser("research-policy", help="print the default outer research policy")
+    ev = sub.add_parser(
+        "evolve-meta", help="compare research policies on separate screening and holdout forks"
+    )
+    ev.add_argument("directory", type=Path)
+    ev.add_argument("--task", choices=["cpu", "triton", "sql", "archive"], default="sql")
+    ev.add_argument("--archive")
+    ev.add_argument("--policy", type=Path)
+    ev.add_argument("--experience", type=Path, help="use past intervention outcomes for proposals")
+    ev.add_argument("--mode", choices=["pair", "adaptive", "cross"], default="adaptive")
+    ev.add_argument("--start", default="local")
+    ev.add_argument("--edits", choices=["point", "swap", "both"], default="both")
+    ev.add_argument("--grants", nargs="*", choices=sorted(SCOPES))
+    ev.add_argument(
+        "--margin", type=float, default=Design.margin, help="minimum relative improvement"
+    )
+    for field in ("seed", "calls", "prefix", "screen", "holdout", "budget", "generations"):
+        ev.add_argument("--" + field, type=int, default=getattr(Design, field))
     sub.add_parser("studies")
     sub.add_parser("preset").add_argument("name")
     a = p.parse_args()
     try:
+        if a.command == "research-policy":
+            print(json.dumps(asdict(ResearchPolicy()), indent=2))
+            return
         if a.command == "studies":
             for s in STUDIES.values():
                 print(s["id"], s["finding"], s["caveat"], s["url"])
@@ -125,14 +157,32 @@ def main():
             task = make_sql()
         else:
             task = make_task(name)
+
+        def load(path):
+            return json.loads(path.read_text()) if path else None
+
+        if a.command == "evolve-meta":
+            design = Design(**{k: getattr(a, k) for k in asdict(Design())})
+            print(f"Reserved {design.required} / {design.budget} task calls")
+            result = evolve(task, a.directory, design, load(a.policy), experience=a.experience)
+            for g in result["generations"]:
+                print(
+                    "Round",
+                    g["generation"],
+                    g["finalist"],
+                    g["verdict"],
+                    g["before"],
+                    "→",
+                    g["after"],
+                )
+            print("Usage", encode(result["usage"]))
+            print(a.directory / "policy.json")
+            return
         if a.command == "resume":
             result = run(task, a.directory, resume=True)
         else:
             if a.checkpoint and not (a.learn or a.fork):
                 p.error("--checkpoint needs --learn or --fork")
-
-            def load(path):
-                return json.loads(path.read_text()) if path else None
 
             options = Options(
                 seed=a.seed,
@@ -149,6 +199,7 @@ def main():
                 recipes=load(a.recipes),
                 grants=a.grants,
                 panel=a.panel,
+                policy=load(a.policy),
                 edits=a.edits,
                 agenda=load(a.agenda),
                 designer_model=load(a.designer_model),

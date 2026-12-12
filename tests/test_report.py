@@ -2,9 +2,11 @@ import re
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from harness_super import Observation, Options, run
-from harness_super.report import generate
+from harness_super.journal import events
+from harness_super.report import generate, trial
 
 
 class Flat:
@@ -52,3 +54,55 @@ class ReportTests(unittest.TestCase):
         self.assertIn("未完成", document)
         self.assertIn("没有触发研究层评议", document)
         self.assertIn("暂无有效计时", document)
+
+    def test_cross_shows_four_paths_and_two_conditioned_effects(self):
+        plan = dict(horizon=2, margin=0.01, metric="endpoint", bridge=True, cross=True)
+        pair = dict(
+            repeat=0,
+            ids={"old": [2, 5], "new": [3, 6], "transfer": [3, 7], "reverse": [2, 8]},
+            scores={"old": 0, "new": 0.6, "transfer": 0.4, "reverse": 0.3},
+            total=0.6,
+            first=0.4,
+            residual=0.2,
+            after_new=0.2,
+            after_old=0.3,
+            first_if_new=0.3,
+            interaction=-0.1,
+        )
+        doc = trial(4, plan, [pair], "new")
+        self.assertEqual(doc.count('href="#e2"'), 2)
+        self.assertEqual(doc.count('href="#e3"'), 2)
+        self.assertIn('href="#e8"', doc)
+        self.assertIn("反向移交臂", doc)
+        self.assertIn("交互项", doc)
+        self.assertIn(
+            "<td>+0.4000</td><td>+0.3000</td><td>+0.3000</td><td>+0.2000</td><td>-0.1000</td>", doc
+        )
+        self.assertIn("三项分别过关", doc)
+        # Legacy three-arm journals have no cross flag or reverse outcomes.
+        del plan["cross"]
+        for k in ("interaction", "first_if_new", "after_new", "after_old"):
+            del pair[k]
+        for k in ("scores", "ids"):
+            del pair[k]["reverse"]
+        doc = trial(4, plan, [pair], "transfer")
+        self.assertNotIn("反向移交", doc)
+        self.assertIn("剩余项", doc)
+
+    def test_policy_configuration_and_version_are_escaped(self):
+        run(Flat(), self.path, Options(calls=36))
+
+        def versioned(db):
+            for e in events(db):
+                if e["type"] == "start":
+                    e["data"]["options"]["policy"] = {"name": "<active>"}
+                elif e["type"] == "review":
+                    e["data"]["policy_version"] = "<version>"
+                yield e
+
+        with patch("harness_super.report.events", versioned):
+            doc = generate(self.path).read_text()
+        self.assertIn("研究策略配置", doc)
+        self.assertIn("本次评议的研究策略版本", doc)
+        self.assertIn("&lt;active&gt;", doc)
+        self.assertIn("&lt;version&gt;", doc)

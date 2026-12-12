@@ -1,4 +1,38 @@
 {
+  "actions": {
+    "adaptive": {
+      "combine": {
+        "reject": 1
+      },
+      "knowledge": {
+        "graft": 4,
+        "reject": 10,
+        "retain": 1,
+        "rollback": 1
+      },
+      "probe": {
+        "reject": 1
+      }
+    },
+    "pair": {
+      "combine": {
+        "reject": 1,
+        "rollback": 1
+      },
+      "induce": {
+        "reject": 1
+      },
+      "knowledge": {
+        "reject": 8,
+        "retain": 1,
+        "rollback": 2
+      },
+      "probe": {
+        "reject": 6,
+        "rollback": 7
+      }
+    }
+  },
   "calls": {
     "adaptive": {
       "branch": 257,

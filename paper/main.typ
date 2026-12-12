@@ -1,26 +1,26 @@
-#set document(title: "HarnessSUPER · 长程代码优化中的在线机制选择与收益归因")
+#set document(title: "HarnessSUPER. When Should a Code Optimizer Change Its Search Policy?")
 #let ink = rgb("#193247")
 #let accent = rgb("#007B71")
 #let rust = rgb("#B74517")
 #let rule = rgb("#b6c9ce")
 #let pale = rgb("#eef6f5")
-#let sans = ("DejaVu Sans", "Microsoft YaHei")
-#let body = ("DejaVu Serif", "SimSun")
+#let sans = "DejaVu Sans"
+#let body = "DejaVu Serif"
 #let ui(content, size: 9pt, fill: ink, weight: "regular") = text(font: sans, size: size, weight: weight, fill: fill, content)
 #set page(paper: "a4", margin: (left: 25mm, right: 25mm, top: 24mm, bottom: 22mm),
   header: [
-    #ui([HarnessSUPER], fill: accent, weight: "bold") #h(1fr) #ui([长程代码优化与智能体系统研究], size: 8.2pt)
+    #ui([HarnessSUPER], fill: accent, weight: "bold") #h(1fr) #ui([Adaptive agents for long-horizon code optimization], size: 8.2pt)
     #v(-3pt)
     #line(length: 100%, stroke: 0.5pt + rule)
   ],
   footer: [
     #line(length: 100%, stroke: 0.5pt + rule)
     #v(-3pt)
-    #ui([内部研究初稿　·　2026 年 12 月], size: 8pt) #h(1fr) #context ui([#counter(page).display("1") / #counter(page).final().first()], size: 8pt)
+    #ui([Private research draft   ·   December 2026], size: 8pt) #h(1fr) #context ui([#counter(page).display("1") / #counter(page).final().first()], size: 8pt)
   ])
-#set text(lang: "zh", font: body, size: 10.6pt, fill: rgb("#162b38"))
-#set par(leading: 0.62em, spacing: 0.76em, justify: true, first-line-indent: 0pt)
-#show strong: it => ui(it.body, size: 10.2pt, weight: "bold")
+#set text(lang: "en", font: body, size: 10.4pt, fill: rgb("#162b38"))
+#set par(leading: 0.54em, spacing: 0.82em, justify: true, first-line-indent: 0pt)
+#show strong: it => ui(it.body, size: 10pt, weight: "bold")
 #show raw: set text(font: "DejaVu Sans Mono", size: 9pt)
 #show heading: set text(font: sans, fill: ink, weight: "bold")
 #show heading.where(level: 1): set text(size: 16pt)
@@ -28,14 +28,16 @@
 #show heading.where(level: 1): set block(above: 1.25em, below: 0.85em)
 #show heading.where(level: 2): set block(above: 1.05em, below: 0.72em)
 #set heading(numbering: "1.1")
+#let legend(n, txt) = block(above: 0.55em, below: 1em)[#set par(leading: 0.48em)
+ #ui([Table #n. ], fill: accent, weight: "bold")#text(size: 9.1pt, fill: ink, txt)]
 #let chart(id, num, caption, wide: 100%, height: 7cm) = block(breakable: false, above: 1.2em, below: 1.1em)[
   #align(center, if id in sys.inputs {box(width: wide, height: height, fill: pale)} else {image("figures/" + id + ".svg", width: wide)})
   #v(2pt)
   #set par(leading: 0.6em)
-  #ui([图 #num　], fill: accent, weight: "bold")#text(size: 9.2pt, fill: ink, caption)
+  #ui([Figure #num.  ], fill: accent, weight: "bold")#text(size: 9.1pt, fill: ink, caption)
 ]
 #let gridtable(cols, ..items) = block(breakable: false, above: 1em, below: 1em)[
-  #set text(size: 9.45pt)
+  #set text(size: 9.2pt)
   #set par(leading: 0.54em, justify: false)
   #table(columns: cols, stroke: (x, y) => (bottom: 0.45pt + rule),
     fill: (x, y) => if y == 0 {pale},
@@ -47,180 +49,230 @@
   #set par(leading: 0.6em)
   #text(size: 10pt, t)
 ]
-#ui([HarnessSUPER], size: 24pt, fill: accent, weight: "bold")
-#v(3pt)
-#ui([长程代码优化中的在线机制选择与收益归因], size: 18pt, weight: "bold")
-#v(7pt)
-#note([*摘要*　优化团队更换搜索策略后找到更快的代码，是否值得继续使用新策略？如果旧团队拿到同一份代码也能取得相近的效果，保留成果或许已经足够。本文提出 HarnessSUPER 原型，使执行团队在任务中请求调整，由研究团队提出机制变更并从同一检查点安排对照。除原策略和新策略外，第三条分支只接收新策略的首个候选及其测量结果，后续仍按原策略运行。我们在 CPU 矩阵乘法与三项历史 GPU 分派任务上完成 90 次冷启动试验。三分支方法在 18 次局部比较中有 4 次仅移交候选、2 次试用新策略。固定策略在多项任务上更强。结果支持把代码继承和机制采用分开研究，尚未证明额外评估开销能够收回。])
+#ui([HarnessSUPER], size: 22pt, fill: accent, weight: "bold")
+#v(1pt)
+#ui([When Should a Code Optimizer Change Its Search Policy?], size: 14.3pt, weight: "bold")
+#v(4pt)
+#note([*Abstract.* A new search policy can earn credit for a single good proposal even when the incumbent could exploit that proposal equally well. We introduce HarnessSUPER, a prototype that lets code optimization agents request changes to their own workflow. A research team evaluates a proposed change from a shared checkpoint. A third branch gives the incumbent the challenger’s first candidate and measurement, isolating the value of continuing with the challenger conditional on that first step. We compare five methods over 90 cold starts on CPU matrix multiplication and three offline GPU dispatch tasks, with 36 evaluations per run. In 18 trials the three-branch method transferred four candidates and provisionally adopted two policies. A fixed strategy achieved the highest median speedup on each replay task. The pilot demonstrates how to separate two deployment decisions and exposes the cost of obtaining that evidence.])
 
-= 好代码能否为新机制作证？
-一项长期优化实验通常留下一个最快的版本。真正需要决定的是下一轮由谁接着做、从哪里继续，以及是否值得付出重组成本。即使没有更换机制，原团队也可能在下一轮找到更好的实现。只看干预前后的时延，无法排除这种自然进展。
+= Introduction
 
-#chart("motivation", 1, [历史 H200 实验中，横轴为 Gate-Up 的输入规模 $M$，阴影标出三个调优点。纵轴为 Humming 时延与候选时延之比，越高越好。每点取三次配对加速比的中位数。W4A16 在四个大形状上因越界风险被拦截，未填补缺测。], wide: 97%)
+Suppose a kernel optimizer stalls. A specialist suggests changing the loop order, finds a faster kernel, and recommends taking over the search. The code is easy to test. The recommendation is harder to assess. What would the original optimizer do with the same kernel and the same remaining budget?
 
-图 1 展示了另一个容易混淆的层次。历史 ForgeKernel 实验中的同一份 W4A8 实现，在三个调优点上相对 Humming 的几何平均加速为 1.438 倍，覆盖全部 15 个形状时降至 1.146 倍，且在 $M >= 2048$ 时全部变慢。可移交的代码有自己的适用范围。若要进一步主张产生这份代码的工作机制可复用，就需要另外的对照。
+#chart("motivation", 1, [An earlier private H200 study compared Gate-Up kernels against Humming. Each point is the median of three paired speedups at input size $M$. Shading marks the tuned sizes. Four W4A16 cases were blocked by an out-of-bounds risk and have no measurement.],wide: 92%)
 
-本文考察三个问题。第一，工作团队如何用紧凑证据说明需要何种支持？第二，当特定候选和新机制同时进入搜索时，怎样分别估计两者的价值？第三，研究团队能否从干预失败中学会推迟或放弃修改？前两个问题已有可执行的验证路径，第三个仍需独立的长程实验。
+Even the value of a kernel depends on where it runs. In this earlier ForgeKernel experiment, the W4A8 implementation achieved a geometric mean speedup of 1.438× on three tuned sizes and 1.146× over all 15 sizes. It lost on every size at or above 2,048. Adopting the process that produced it requires a separate test.
 
-#pagebreak()
-#set par(leading: 0.74em,spacing: 0.96em)
-= 将工作机制表示成可修改的程序
-
-我们用 *工作机制*（working harness）表示从已验证历史生成下一次行动的程序。工作层执行这段程序，研究层决定何时提出替代程序，并设计足以改变当前决策的比较。两层按职责划分，同一模型、传统优化器或确定性程序都可以参与。独立运行时掌管准入、账本和最终验收。
-
-#chart("overview", 2, [系统中的提案与证据流。工作层能提出需求，研究层能改变获准的机制。任何变更先作为独立候选进入比较，运行时保留执行原机制的能力。],height: 7.5cm)
-
-== 从一个节点到一组相互依赖的提议者
-每个节点有搜索算子、上游节点编号及草案数量。节点从当前最优解或上游的一份草案出发，提交若干候选。共享的排序函数根据历史表现、稀有度、失败风险、与最优解的距离等特征选出送测对象。上游可以传递尚未测量的草案，只有调用任务评测器才能获得真实得分。当前实现允许 1 至 6 个节点，每个节点至多接收一条来自更早节点的边。
-
-例如，局部变异只能在一次提议中改变一个参数。研究层可以增加随机探索节点，再让重组节点接收其草案并与历史优解交换参数。若问题出在排序，系统可以从已测记录提取两个参数取值共同出现时的对数收益，向零收缩后取绝对权重最大的五项，生成包含交互项的打分表达式。它能发现新组合，但不能创造任务接口尚未暴露的参数。
-
-== 两种改动粒度与八类权限
-当前版本把团队组成、通信拓扑、调度、搜索、记忆、反馈、排序规则演进和内部评估分别授权。点修改要求匹配原版本与原字段值，也可以逐行修改受限的 Python 评分函数。整体替换可换掉一名提议者的搜索算法，或换掉整支团队。系统核对实际差异涉及的所有权限，再走同一条验证路径。
-
-#note([*边界实例*　把评分中的稀有度系数从 0.3 调高，改变的是哪些草案获得测量机会。更保守的内部时延估计可以改变搜索顺序。两种修改都无法改写原始样本、正确性判据或最终验收。])
-
-评分函数仅能访问获准特征和参数。解释器检查所有分支是否返回数值，拒绝导入、循环及文件访问。新增通用搜索组件则须通过带版本号的受信注册接口引入。受限函数和受信扩展有不同的权限，后者需要人工审阅。
+We study how workers can request help, how to credit a change during an ongoing search, and whether a team can learn when to decline a request. Our pilot addresses the first two questions. Learning when to intervene remains an open empirical problem.
 
 #pagebreak()
-= 研究团队何时值得介入？
+= A working harness as an editable program
 
-== 让诊断保留不同解释
-连续两步未改进，可能是搜索陷入局部最优，也可能是最有价值的区域已经测完。执行端会报告近五条记录的事件编号、停滞长度、测量波动、未变化的参数轴和主动请求。没有异常且仍在进步时，原工作流继续运行。遇到失败、提议枯竭、停滞或覆盖不足时，系统才考虑启动诊断。冷却期内继续积累工作证据。
+A *working harness* maps a history of evaluated programs to the next action. Its workers can be optimizers, deterministic procedures, or language models. A research team proposes changes to the harness and chooses a local comparison. The runtime controls admission, records costs, and checks final outputs independently of both teams.
+
+#chart("overview", 2, [A worker can request help at a checkpoint. The research layer proposes a change, and the runtime tests the resulting policy before adopting it. The journal links measured outcomes to policy versions and the decisions that used them.])
+
+== From a single worker to a team
+
+A worker specifies a search operator, an optional upstream worker, and a draft count. It starts from the incumbent solution or a draft supplied by its parent. Workers may share unmeasured drafts. A common ranking function selects the next candidate to evaluate using features such as historical gain, rarity, failure risk, and distance from the incumbent. The prototype permits one to six workers, each with at most one incoming edge from an earlier worker.
+
+Consider a worker that mutates one parameter at a time. The research team can add a random explorer, then pass its draft to a worker that recombines it with a past solution. It can also synthesize a new ranking expression. The synthesizer estimates log gains for pairs of parameter values, shrinks sparse estimates toward zero, and adds up to five interactions with the largest absolute weights. This expands the space of rankings while leaving the task’s parameterization fixed.
+
+== Point edits and replacements
+
+After the pilot, we introduced eight permissions covering team membership, topology, scheduling, search, memory, feedback, ranking, and internal evaluation. A point edit must match a prior field value or a complete line of a restricted Python scoring function. A replacement can change a search operator or an entire team. The runtime checks every resulting difference against the permissions and applies the same experimental gate to both forms of change.
+
+#note([A change to the rarity coefficient can redirect measurement toward unusual drafts. An internal noise penalty can change which solution guides the next step. Neither edit can alter raw observations, correctness checks, or the final acceptance rule.])
+
+#pagebreak()
+= Studying the search while it runs
+
+== Requests and competing explanations
+
+Two steps without progress could indicate a local optimum, noisy measurements, or an exhausted search space. Workers report their requests, the length of the stall, recent measurement noise, unchanged parameters, and up to five event identifiers. The runtime considers a review on failure, proposal exhaustion, a worker request, a stall, or a coverage gap. Ordinary work continues during a cooldown. The research team can decline to run an experiment.
 
 #gridtable((22%, 39%, 39%),
-  th([研究角色]), th([所见证据与判断]), th([影响的决定]),
-  [诊断者], [根据最近八条记录估计覆盖率。遇到无效结果才调取失败详情。], [把搜索缺陷与工具故障、任务饱和等竞争解释一起保留。],
-  [领域专家], [检查尚未试验的访存顺序、分块参数或跨形状共用实现。], [先测试是否能用一份现成候选解决问题。],
-  [机制设计者], [联合读取覆盖缺口、领域建议和过去失败的提案。], [组织一组搜索节点，调整传递关系或改写排序函数。],
-  [审计与评估者], [检查重复失败、预算、噪声及近期回滚。], [否决近期屡次失败的方案，或增加重复次数并预留复核预算。],
+ th([Role]), th([Evidence]), th([Decision]),
+ [Diagnostician], [Coverage over eight recent events. Failure details fetched on demand.], [Record a diagnosis and an alternative, such as tool failure.],
+ [Domain expert], [Untested loop orders, tiles, or shared dispatch choices.], [Propose a concrete solution the incumbent could reuse.],
+ [Designer], [Coverage gaps, domain advice, and prior failed interventions.], [Compose workers, redirect a draft, or change a ranker.],
+ [Reviewer], [Remaining budget, recent reversals, and measurement noise.], [Veto repeated failures or require more comparisons.],
 )
-#text(size:9.2pt,fill:ink)[#th([表 1])　原型的分工与读写边界。角色可以是程序化决策模块。本次先导实验没有调用语言模型。]
+#legend(1,[The research team shares a case record. The pilot implemented these roles as decision procedures and made no language model calls.])
 
-== 将已有研究转成可测试的提案
-研究库收录了 14 项工作。每条记录包含出处、可迁移结论和风险。配方再把来源绑定到一个假设、提出者、初始权重和可执行变更。例如，ForgeKernel 的硬件机制提炼 @forgekernel 与简单基线关于知识先验的观察 @simple 共同支持先试一个领域建议。AFlow 的组合设计 @aflow、G-Designer 的任务相关通信 @gdesigner 与 MASS 的分阶段调节 @mass 则给出改变节点与连边的理由。配方只决定哪些对照值得尝试，能否采用由实际观测决定。
+== From evidence to interventions
 
-== 用失败改变下一次选择
-原型对每种提案维护带先验的 Beta 分布。延迟保留、仅移交、拒绝或撤销分别记为 1、0.35、0、0。最近一百条经验中，同症状按全权重计入，异症状按 0.4 计入。提案得分混合后验均值与随机抽样，并扣除新增节点代价。继续工作的得分随近期进展、失败次数和试验占剩余预算的比例上升。若最优提案不及继续工作，就保留现状。
+Each of 14 research records links a finding to its source and scope. A recipe ties records to a hypothesis, a proposer, a prior weight, and an executable change. For example, ForgeKernel’s use of hardware knowledge @forgekernel and evidence for simple baselines @simple motivate testing a domain hint. Work on workflow search @aflow, communication graphs @gdesigner, and staged prompt and topology optimization @mass motivates changing how workers exchange drafts. These mappings encode our interpretations of prior work. Each still needs a test on the current task.
 
-对提案 $a$，令 $p_a$ 为配方先验，$w_i$ 为第 $i$ 条同类经验的相关性权重，$r_i$ 为相应记分。选择过程使用以下参数。节点数的惩罚是复杂度的代理量，并不代表已测得的模型费用。
+== Learning from unsuccessful changes
+
+For action $a$, the team sets a prior $p_a$ using the recipe and domain advice. Among the last 100 interventions, a matching action receives weight $w_i = 1$ for the same symptom and $0.4$ otherwise. The pilot assigns reward $r_i$ of 1 for retention, 0.35 for transfer, and 0 for rejection or reversal. It updates a Beta distribution with fractional counts.
 $ alpha_a = 5p_a + sum_i w_i r_i, quad beta_a = 5(1-p_a) + sum_i w_i (1-r_i). $
-系统将版本指纹、提案假设、原始观测和最终处置写入本地账本。恢复运行要求任务、引擎和选项一致。相同任务和引擎指纹的新运行可单独载入历史决策记录，无须拷贝前一次的任务最优解。这样就能分开研究复用现成代码和复用研究经验的效果。
 
-当前研究层可以配置单一提议者或多角色评审，也能按近期结果在两者间抽样选择。组织方式开始成为可学习对象，但上述先验、记分与冷却规则仍由人给定。由于只观测被选提案的结果，所学权重反映有选择的反馈，不能解释为干预成功的校准概率。
+The team mixes the distribution’s mean with one random draw in a 70:30 ratio and subtracts 0.012 per extra worker. It challenges the incumbent only if the highest bid exceeds the score for continuing,
+$ C = 0.24 + 0.24f + 0.05d + min(0.18, g). $
+Here $f$ is the fraction of remaining calls required for a trial and confirmation, $d$ counts rejections and reversals in the last four decisions, and $g$ is the mean log gain of up to three recent ordinary steps. These weights are design choices. Only selected proposals yield outcomes, so the resulting scores have no calibrated probability interpretation.
+
+The journal records hypotheses, versions, measurements and decisions. A compatible run can reuse decision records without importing the previous best solution. This separates learning about interventions from starting with better code.
 
 #pagebreak()
-= 同一检查点上的三条优化轨迹
+= A transfer control for online changes
 
-令 $H_0$ 为当前机制、$H_1$ 为候选机制。在比较前固定检查点、预算、每次重复的种子、步数 $h$、评分规则和继承编号。控制分支 $A$ 沿用 $H_0$，修改分支 $B$ 使用 $H_1$，移交分支 $T$ 共享 $B$ 的第一份候选及测量反馈，然后由 $H_0$ 继续。各分支只读取自己的历史。同一步使用匹配的种子，分支执行次序随机化。
+Before comparing an incumbent $H_0$ and challenger $H_1$, the runtime records the checkpoint, budget, horizon $h$, seed streams, scoring rule, and which repeat to inherit. Control $A$ runs $H_0$. Treatment $B$ runs $H_1$. Transfer $T$ takes the first observation from $B$ and continues with $H_0$. Branches use matched seeds within each step, execute in randomized order, and read only their own histories thereafter.
 
-#chart("branches", 3, [修改与移交分支共享首步观测。每次重复实际需要 $3h - 1$ 次任务调用。移交的是一次提议及其观测，研究层不将新策略的内部决策规则交给原策略。],height:6.4cm)
+#chart("branches", 3, [The treatment and transfer branches share one physical measurement of the challenger’s first candidate. A repeat of length $h$ costs $3h-1$ calls. The transfer includes the candidate and its feedback. The challenger’s decision rules stay in the treatment branch.],wide: 97%)
 
-== 分离首个候选与后续策略的贡献
-以 $L_0$ 表示检查点上最佳有效时延，$L_(j,t)$ 表示分支 $j$ 到第 $t$ 步为止的最佳有效时延。按下式衡量一个分支在短窗口内取得的进展。若测量噪声较大，改用末步的对数收益。
+== Two quantities for two decisions
+
+Let $L_0$ be the best valid latency at the checkpoint and $L_(j,t)$ the best valid latency seen by branch $j$ through step $t$, including the checkpoint. We score mean log progress or, under high noise, use the final log gain alone.
 $ S_j = 1/h sum_(t=1)^h ln(L_0 / L_(j,t)), quad
-  S_B - S_A = underbrace(S_T - S_A, "首步移交") + underbrace(S_B - S_T, "持续采用") . $
-该式是同一计分规则下的差值恒等式。第一项包含原策略利用首步成果所产生的后续收益。第二项以新策略首步为条件。若改用原策略的第一步，后续比较可能反转。需要第四个分支才能估计两种起点与两种后续策略的交互。三分支无法识别跨任务的普遍因果效应。
+ S_B - S_A = underbrace(S_T - S_A, "transfer") + underbrace(S_B - S_T, "continuation") . $
 
-== 试用、复核与回滚
-局部评审要求候选相对比较对象的收益差均值和中位数超过预设阈值，严格多数重复为正，且每次终点的退化不超过容许幅度。完全相同的候选序列或含无效结果的挑战分支不能胜出。$B$ 同时胜过 $A$ 和 $T$ 才进入试用，否则若 $T$ 胜过 $A$，沿用原机制并继承移交分支。继承轨迹固定为第一个重复，避免挑选最好的一次。
+This identity holds for either score. Transfer includes any gains the incumbent subsequently extracts from the first candidate. Continuation measures the value of keeping the challenger given its own first action. Their sum quantifies the local difference. Neither term estimates performance across tasks or under a different first action.
 
-先导版本以单次测量的中位绝对偏差除以中位时延估计噪声，再对最近五条记录中的有效结果取中位数 $q$。容许幅度取 $max(0.01, 2q)$。若 $q > 0.04$，计划采用两步、三次重复和终点评分。低噪声时一般重复两次，近六次处置中若至少两次回滚则增加到三次。比较开始前还要留出六次复核调用与一次正常优化的余量。
+== Promotion and reversal
 
-试用后，从继承状态再比较新旧机制各三步，只看终点。未确认的机制被撤销，先前继承的有效代码仍可保留。该复核只有一次重复，检查的是较晚状态上的短期表现。它不提供长期有效性保证，局部阈值也不构成显著性检验。
-#pagebreak()
-= 先导实验
+A challenger must beat both comparators. Otherwise the runtime chooses transfer if it beats control, and control in all other cases. A win requires mean and median score gaps above the margin, a strict majority of positive gaps, no invalid candidate in the winning arm, and no endpoint regression beyond tolerance. Identical proposal paths across all repeats cannot win.
 
-== 四个任务和五种控制方式
-先导实验固定在提交 `aa9a975`。CPU 任务为 $80 times 128 times 96$ 的单精度矩阵乘法，改变循环顺序与三个维度的分块参数，生成 C 源码并以 GCC 编译。使用双精度参考值检查主形状及两个非整齐形状。计时取九组样本的中位数，每组重复四次。单元测试还注入了尾块错误和非有限值，均被校验器拒绝。
+For each valid observation, divide the median absolute deviation by median latency. Let $q$ be the median ratio among the last five events. The pilot sets the margin to $max(0.01, 2q)$. For $q > 0.04$, it uses three two-step repeats and endpoint scores. Otherwise $h = 3$ if at least 30 calls remain and $h = 2$ below that. Two reversals in six decisions increase the default two repeats to three.
 
-其余三项任务查询既有 H200 记录。Gate-Up W4A8、Down W4A8、Gate-Up W4A16 各有 53、32、21 份同时满足三种形状准入条件的实现。每次为 $M in \{8,128,1024\}$ 各选一份，返回三个归档时延中位数的几何均值。基线为最早合格实现。回放不产生新 GPU 计时，也未运行实际分派器。
-
-#chart("outcomes", 4, [冷启动运行的全部种子。横轴为本次运行最终复核时的初始时延除以入选时延，各面板刻度独立。点代表种子，短竖线及右侧数字表示中位数。前三种策略固定。Adaptive 引入移交对照，Pair 仅比较新旧机制。],wide: 98%)
-
-固定策略为单参数局部变异（Local）、全空间抽样（Random）和带领域先验的搜索（Expert）。Expert 在 CPU 上先试预设的循环顺序和分块，在回放中交替尝试共用实现与分形状选择。两种自适应方法均从 Local 开始。CPU 使用 3 个种子，三个归档任务各使用 5 个种子。每个种子下随机排列五种方法，每次均从空经验开始，共 90 次运行。
-
-每次预算为 36 次任务调用，其中 1 次初始测量和 2 次独立于搜索的最终复核，其余 33 次由正常优化、局部比较和延迟复核共用。CPU 复核使用新输入。归档复核只会再次查到同一数字。该设计对齐调用数，无法同时对齐时间、模型开销和真机成本。
-
-#note([*重复的含义*　CPU 种子为 7、11、19，归档任务增加 23 和 29。改变 CPU 种子会改变搜索轨迹与输入数据，运行环境还会引入计时波动。归档中的不同种子只改变搜索过程，无法增加独立计时样本。])
+Only the winning branch’s first repeat enters the working history. From this updated checkpoint a promoted policy faces a three-step endpoint comparison against the incumbent. A loss restores the old policy with the inherited progress. The rule offers no statistical guarantee.
 
 #pagebreak()
-== 固定策略依然有竞争力
-图 4 中，三分支方法在三个历史任务上的中位加速比分别为 2.645、5.219 和 3.912 倍，均低于相应最强固定策略的 3.129、5.391 和 4.010 倍。这些比值从最早合格实现起算，与图 1 相对 Humming 的加速比没有直接可比性。它们衡量的是给定预算下找到的分派质量。
+= Pilot study
 
-CPU 上，Adaptive 与 Expert 的中位加速比分别为 9.841 和 9.757 倍，但三个配对种子中，Adaptive 的最终时延都更长。两者的最终时延中位数为 44.19 和 43.24 微秒。原因在于每次运行都重测了初始程序，计算加速比所用的分子也在变化。样本量与计时环境均不足以支持细微排名。
+At commit `aa9a975` we froze the engine to measure policy adoption, candidate transfer and how much of the search budget these decisions consume.
 
-#chart("attribution", 5, [试验次数、进入试用次数、仅移交次数与回滚次数，按任务跨种子求和。条长按同一计数尺度编码，试用包括后来撤销的决策。每行种子数与图 4 一致。],wide: 96%)
+*CPU matrix multiplication.* We generate single-threaded FP32 C kernels for $(M, N, K) = (80, 128, 96)$ using two loop orders and five tile sizes per axis. GCC compiles each candidate with `-O3 -march=native`. We compare its output with an FP64 reference on the target and two irregular shapes. We report the median of nine samples of four repetitions each. Tests inject nonfinite values and errors in partial tiles. The checker rejects both.
+
+*Offline GPU dispatch.* We query an H200 archive with 53 eligible implementations for Gate-Up W4A8, 32 for Down W4A8 and 21 for Gate-Up W4A16. A dispatch plan selects one implementation per $M in \{8,128,1024\}$. Its latency is the geometric mean of the three recorded median latencies. The earliest eligible implementation supplies the baseline. Eligibility requires passing accuracy and timing checks on all three shapes. Replay omits dispatch overhead and any new GPU measurements.
+
+#chart("outcomes", 4, [Final speedups across 90 cold starts. The horizontal axis gives baseline latency divided by selected latency at final verification. Higher is better. Each dot represents one seed. Ticks and labels give medians. Scales vary across panels.],wide: 96%)
+
+*Policies.* Local mutates one parameter. Random samples the full space. Expert tests prescribed loop orders and tiles on CPU, or alternates between shared and shape-specific choices in replay. Adaptive and Pair both start from Local. Adaptive runs all three branches. Pair runs only $A$ and $B$.
+
+*Budget.* Each run spends 36 calls. One evaluates the initial program and two verify the baseline and final selection. Ordinary search, trials and confirmation share 33 calls. CPU verification uses fresh inputs. Replay retrieves stored measurements. We shuffle the five methods per seed and reset memory between runs. CPU seeds are 7, 11 and 19. Replay adds 23 and 29. Replay seeds affect only search.
+
+#pagebreak()
+== Fixed policies remain competitive
+
+On the three archive tasks in Figure 4, median speedups for Adaptive were 2.645×, 5.219× and 3.912×. The best fixed policies achieved 3.129× (Expert), 5.391× (Local) and 4.010× (Expert), respectively. These ratios use a different baseline from the comparison with Humming in Figure 1.
+
+On CPU, Adaptive achieved a higher median speedup than Expert (9.841× versus 9.757×) yet produced a slower final program on *every paired seed* (Table 2). Median latencies were 44.19 and 43.24 µs, respectively. Remeasuring the baseline in each run changed the numerator of the ratio. These few noisy observations cannot resolve small differences in performance.
+
+#chart("attribution", 5, [Interventions summed over seeds within each workload. Probes count local trials. Bar lengths use a common count scale. Each row covers the same seeds as its corresponding panel in Figure 4.],wide: 96%)
 
 #gridtable((31%, 21%, 24%, 24%),
- th([任务]), th([相对 Local]), th([相对 Expert]), th([相对 Pair]),
+ th([Workload]), th([vs. Local]), th([vs. Expert]), th([vs. Pair]),
  [CPU GEMM], [1 / 0 / 2], [0 / 0 / 3], [1 / 0 / 2],
  [Gate-Up W4A8], [1 / 0 / 4], [1 / 0 / 4], [3 / 1 / 1],
  [Down W4A8], [0 / 1 / 4], [2 / 0 / 3], [2 / 1 / 2],
  [Gate-Up W4A16], [2 / 0 / 3], [0 / 0 / 5], [5 / 0 / 0],
 )
-#text(size:9.2pt,fill:ink)[#th([表 2])　Adaptive 的最终时延按相同种子配对，每格依次为更快、完全相等、更慢的次数。没有按噪声阈值重新分类。]
+#legend(2,[Seeds on which Adaptive achieved lower / equal / higher final latency than each comparator, paired by workload and seed. Ties require exact equality.])
 
-== 首步移交对照改变了哪些决定？
-三分支模式共发起 18 次局部比较，其中 4 次移交、2 次试用、1 次回滚，最终保留 1 次。双分支模式发起 27 次比较，11 次试用中有 10 次回滚，也只保留 1 次。移交分支让团队可以在没有充分证据支持换策略时继续利用候选。它也提高了单次比较的价格，从而改变了后续的可用预算和试验机会。
+== How much does intervention cost?
 
-两种模式各消耗 648 次调用。扣除初始和最终复核后，各剩 594 次。三分支模式用 257 次做分支评估，双分支模式消耗 354 次。双分支的单次局部比较更便宜，但启动了更多局部比较与后续复核。比较次数不同、状态也逐步分离，因此不能把两组回滚数之差直接归因于移交对照。
+Adaptive launched 18 trials, transferred four candidates, and promoted two policies. It reversed one promotion. Pair launched 27 trials and reversed ten of 11 promotions. Each method retained one new policy after confirmation.
+
+Each method spent 648 calls, with 594 left after initial and final evaluations. Local trials and delayed checks consumed 257 of these calls (43.3%) for Adaptive and 354 (59.6%) for Pair. Each Pair trial was cheaper, but Pair ran more trials and incurred more follow-up checks. The two methods visited different states and faced different opportunities for intervention. The reversal counts alone cannot establish the effect of adding a transfer control.
 
 #pagebreak()
-== 同一个领域建议的两种结局
-考察种子 11 下的两次运行。两次都由覆盖不足触发研究团队，都提议把局部搜索改为带领域先验的搜索。下表列出当时记录的短程收益。它们是用于解释决策的案例，不能据此估计这类决策在总体中的出现概率。
+== Two outcomes for the same recommendation
 
-#gridtable((29%, 14%, 14%, 14%, 14%, 15%),
-  th([任务与重复]), th([原策略]), th([新策略]), th([移交]), th([持续差]), th([阈值]),
-  [CPU　重复 1], [0], [0.1075], [0.1033], [0.0041], [0.0773],
-  [CPU　重复 2], [0], [0.0981], [0.0981], [0], [0.0773],
-  [Gate-Up 8　重复 1], [0], [0.0105], [0], [0.0105], [0.0100],
-  [Gate-Up 8　重复 2], [0], [0.0184], [0], [0.0184], [0.0100],
+At seed 11, a coverage gap prompted the same proposal on two tasks. The team recommended replacing Local with Expert. The recorded scores illustrate why this proposal led to different decisions.
+
+#gridtable((33%, 10%, 14%, 14%, 14%, 15%),
+  th([Task and repeat]), th([$S_A$]), th([$S_B$]), th([$S_T$]), th([$S_B-S_T$]), th([Margin]),
+  [CPU  1], [0], [0.1075], [0.1033], [0.0041], [0.0773],
+  [CPU  2], [0], [0.0981], [0.0981], [0], [0.0773],
+  [Gate-Up W4A8  1], [0], [0.0105], [0], [0.0105], [0.0100],
+  [Gate-Up W4A8  2], [0], [0.0184], [0], [0.0184], [0.0100],
 )
-#text(size:9.2pt,fill:ink)[#th([表 3])　Gate-Up 8 指 W4A8。各列为分支平均对数收益，持续差为 $S_B - S_T$，由未舍入数据计算。CPU 局部窗口为三步，归档为两步。]
+#legend(3,[Mean log gains over three steps on CPU and two on Gate-Up W4A8. We compute differences before rounding. Both examples come from Adaptive.])
 
-CPU 首次重复的基准为 50.42 微秒。新策略第一步就取得 45.47 微秒，此后只降到 45.19 微秒。原策略若得到相同首步，已能保留大部分局部收益。第二次重复中，继续使用新策略的增量为零。系统因此选择移交。相反，在 Gate-Up W4A8 上，首步没有改善当前最优值，只有新策略随后找到了更快分派。第二阶段复核时，新旧分支分别达到 153.70 与 162.74 微秒，系统保留了新策略。
+On CPU, Expert’s first step reduced latency from 50.42 to 45.47 µs. Its remaining steps reached 45.19 µs. Local retained almost the entire gain after transfer. In the second repeat, continuing with Expert added nothing. The system transferred the candidate.
 
-== 两个已知答案的控制实验
-为检查判据是否符合设计预期，测试程序构造了两个三步序列。原策略的时延始终为 100。若新策略依次返回 50、100、100，保留历史最优后，移交分支和修改分支的最佳值都停在 50。双分支会选择新机制，三分支只移交首步。若新策略依次返回 50、25、25，移交分支停在 50，修改分支继续进步，两种判据都选择新机制。
+On Gate-Up W4A8, the first proposal left the best latency unchanged. Only Expert found a better dispatch plan on the next step. At confirmation, Expert reached 153.70~µs against Local’s 162.74~µs. The system kept Expert.
 
-共享首步若未通过正确性检查，修改和移交均被否决。这些受控测试验证逻辑，只使用人为构造的数值，不进入图 4 和图 5 的统计。
+*Concentration of proposals.* The team tested the hand-crafted domain recipe in 16 of 18 Adaptive trials and 11 of 27 Pair trials. It accounted for all four Adaptive transfers and both promotions. This makes the pilot informative about whether to retain domain advice. It tells us little about the value of synthesizing a ranker or changing team structure. A direct comparison would freeze the proposal and checkpoint before varying the decision rule.
 
-= 与已有工作的关系
+== Controlled checks of the decision rule
 
-*机制如何产生。* Meta-Harness 让提议者回看已有实现、得分与轨迹 @metaharness。AutoSaddler 从失败记录中诊断问题并筛选有针对性的补丁 @autosaddler。GEPA 将反思与候选选择结合，还研究了硬件代码生成 @gepa。KernelFoundry 使提示与算子实现共同演进 @kernelfoundry。本文关注在这样的共同演进中，如何决定具体产物与生成机制的去留。
+Suppose the incumbent always returns 100 and a challenger returns 50, 100, 100. Both $B$ and $T$ finish at 50 by keeping their best solution. Pair promotes the challenger and Adaptive transfers its first candidate. If the challenger instead returns 50, 25, 25, both methods promote it. A failed first candidate blocks both $B$ and $T$. These synthetic tests check the implementation and are excluded from the pilot.
 
-*何时修改。* Evolving Agent Teams 根据局部停滞重组团队 @teams。BOXBOX 允许执行者主动请求复查并保留上下文 @boxbox。Meta² 从对照轨迹学习修改或保持原状的条件 @meta2。Hyperagents 还把改进过程本身纳入可修改程序 @hyperagents。当前原型只允许研究层调整选案、组织和试验投入，尚未开放任意重写改进过程。
+= Related work
 
-*怎样推断收益。* CIG 用持久关系连接证据、假设、干预与结果 @cig。CHILL-Harness 已有从相同上下文恢复成对轨迹、学习相对优势的设计 @chill。早期 MI-SMBO 的实验还表明，改变初始化就可能产生持久的排名优势 @mismbo。本文据此在同起点比较中加入一次受控移交，直接估计继续运行新策略还有多少增量。
+*Proposing changes.* Meta-Harness uses prior code, scores and traces @metaharness. AutoSaddler diagnoses failures and screens targeted patches @autosaddler. GEPA combines reflection with selection, including in hardware code generation @gepa. KernelFoundry coevolves prompts and kernels @kernelfoundry. Such joint search makes it useful to distinguish the value of a program from that of the policy that found it.
 
-#pagebreak()
-= 适用范围与下一轮验证
+*Timing changes.* Evolving Agent Teams reorganizes after a plateau @teams. BOXBOX supports worker requests for review while preserving context @boxbox. Meta² learns when to change or abstain @meta2. Hyperagents exposes the improvement process itself to revision @hyperagents. We constrain that revision to a bounded research policy.
 
-== 版本边界与复现
-本次先导实验验证了策略组合、反馈、局部比较、候选移交、延迟复核和回滚可以连成一个执行过程。归档只记录已完成实现的表现。CPU 试验是真实编译与执行，搜索限于两种循环顺序和有限分块空间。运行记录中的首步提案可能含明显的人工知识，这恰好使“只移交成果”成为必须认真考虑的解释。
-
-先导版本之后，原型增加了八类可写权限、受限 Python 逐行修改，以及单提议者与多角色评审的切换。搜索节点还可换为贪心邻域扫描、前缀树上的蒙特卡洛树搜索或基于对数时延的模拟退火。重建搜索状态时只使用当前分支可见的记录，截断记忆会同时改变优化器状态。图 4、图 5 和表 2 至表 3 均不评估这些新增机制，也不支持对在线语言模型团队或真实 GPU 长程优化作出性能承诺。
-
-#note([*可核查材料*　按提交 `aa9a975` 的实验入口和原始私有归档可重跑先导协议。随稿的 `pilot.csv` 保存 90 次汇总，`pilot_evidence.json` 保存分支计数及两个案例的观测。图 1 的历史数据快照独立于该实验。CPU 时延会随机器负载变化。])
-
-== 预算与可观测性的局限
-模型调用按输入与输出用量和配置费率记账。任务调用启动前登记，墙钟与设备时间按操作边界检查。单次耗时较长的调用可能越过上限。先导实验未使用模型推理，也没有测得在线研究团队的真实推理成本。成本账本提供验证入口，但不足以回答经济性问题。
-
-在另一类代码任务上，原型还可生成 SQLite 查询，并在固定索引条件下重写半连接。所有实现都经过独立 Python 结果校验。这表明任务接口可以复用。模型跨任务适应、线上数据库行为和跨算子经验迁移尚待评估。
-
-== 三项可以推翻研究假设的检验
-*检验一　移交是否已经足够。* 在预先选定的检查点交叉组合两种首步与两种后续策略，重复相同预算，记录交互项和绝对时延。如果新机制的增量仅在自己的首步上出现，应限定为该组合的收益。若原机制始终可追平，部署时优先移交成果。
-
-*检验二　外层是否学会克制。* 按算子和设备隔离学习与测试，比较冻结经验、冷启动、单一提案和多角色评审。事先随机留出少量原本不会干预的检查点做审计。若表面回滚减少仅源于更少发起试验，且漏掉的高收益机会增多，就不能认定决策质量改善。
-
-*检验三　总成本是否值得。* 在未见形状和输入分布上独立验收，报告正确率、最差退化、达到目标的时间与累计费用。除等调用数外，分别限制设备秒数、墙钟时间和模型费用。若结论仅在忽略失败试验或模型费用后成立，应收窄实际应用主张。
-
-= 结论
-长程代码优化留下两个可以分开处置的对象。一份更好的代码可以立即被原团队继承，而改变未来决策方式需要持续收益的证据。HarnessSUPER 已能在执行过程中检验这种区别，也暴露了短任务中评估占用过多预算的风险。下一步的核心实验是判断哪些检查点值得为这份证据付费。
+*Attributing gains.* CIG links evidence, hypotheses, interventions and outcomes @cig. CHILL-Harness compares trajectories restored from shared contexts @chill. Earlier work shows that initialization alone can yield persistent gains in optimization @mismbo. Our transfer branch tests whether a lead survives giving the incumbent the challenger’s initial observation.
 
 #pagebreak()
-#heading(numbering:none)[参考文献]
+= Beyond the pilot
+
+We implemented two further tests after freezing the pilot. Appendix A traces one use of both tests. Their effects on optimization quality across tasks remain open.
+
+== Does the first action determine the continuation advantage?
+
+A fourth branch $R$ starts with the incumbent’s first observation and continues with the challenger. Crossing both first actions with both continuations requires #box[$4h-2$] measurements per repeat because each first observation serves two branches. The interaction contrast is
+$ I = (S_B - S_T) - (S_R - S_A). $
+
+A positive value means the challenger has a larger continuation advantage after its own first action. This could reflect complementarity, unequal remaining opportunities, or noise. The optional crossover rule requires $B$ to beat both $T$ and $A$, and $R$ to beat $A$. It may reject a useful combination that works only when the challenger starts.
+
+== Can the research team learn when to intervene?
+
+A versioned research policy controls review triggers, choice of a single proposer or a panel, proposal scoring, cost sensitivity, trial length and cooldowns. An offline tournament derives two challengers from earlier reviews. One changes when to intervene. The other revises the ranking function and allocation of effort.
+
+For each seed, all contestants start from a shared checkpoint after a short run with a fixed working policy. The tournament ranks challengers by mean log improvement in final latency over the incumbent. The finalist must then beat both the incumbent and a no-intervention control on separate seeds. Identical final programs count as ties. The budget charges the common prefix once and every continuation in full. Reuse requires explicit activation. The evaluator and meters remain fixed.
+
+The working layer also supports greedy search, Monte Carlo tree search over parameter prefixes and simulated annealing on log latency. Each rebuilds state from visible history, so memory truncation can change search behavior. A second code task generates SQLite query plans with an independent Python oracle. Transfer across domains remains untested.
+
+== Limits and next experiments
+
+Longer studies should reserve unseen operators and devices, audit randomly sampled decisions to abstain, and measure missed gains alongside reversals. Equal call counts leave real costs unequal. Time limits are checked at operation boundaries and can overrun. A live study should report elapsed time, device seconds, model charges and worst-case slowdowns on unseen inputs. The pilot used neither online language models nor live GPU optimization.
+
+#note([*Reproducibility.* The draft includes `pilot.csv` with 90 runs and `pilot_evidence.json` with call counts, proposal outcomes and both case histories. Replaying the protocol at `aa9a975` requires the private H200 archive. CPU timings depend on machine load.])
+
+= Conclusion
+
+A team can keep better code while declining to change how it searches. HarnessSUPER makes both choices observable during optimization. The main open question is when the evidence needed to separate them is worth the search budget it consumes.
+
+#pagebreak()
+#heading(numbering:none)[References]
 #set text(size: 9.1pt, lang:"en")
 #set par(leading: 0.54em, spacing: 0.8em, justify:false)
 #bibliography("references.bib", title:none,style:"ieee")
+
+#pagebreak()
+#set text(size: 10.4pt)
+#set par(leading: 0.54em, spacing: 0.82em, justify:true)
+#heading(numbering:none)[Appendix A. Revising the research policy]
+
+We exercised the post-pilot system on the same private Gate-Up W4A8 archive. This worked example asks whether a researcher that intervenes less often adds value beyond simply leaving the worker alone. It uses the four-branch protocol in Section 7. All latencies come from the archive.
+
+#heading(level:2,numbering:none)[Turning an observed decision into a proposed edit]
+
+Write $C(w) = c + w f$ for the score of continuing ordinary work, with $w$ the cost weight and $f$ the fraction of remaining calls needed to test a change. At a recorded review, the best proposal has bid $u$. Holding that bid and the other terms fixed, the decision changes at
+$ w^* = w + (u - C(w))/f . $
+
+The system considers feasible crossings from the surviving researcher’s screening reviews. It moves 0.01 beyond a crossing, clips to $[0,1]$, and chooses the smallest available change that reverses a recorded decision. In the first screening run, review 14 proposed domain advice with $u = 0.6985$ and $f=0.72$. The second timing proposal changed only $w$.
+
+#chart("boundary", 6, [The same recorded bid would lose at the proposed weight. Predicting this change in decision supplies a hypothesis. Testing its value requires new forks.], wide: 96%)
+
+#heading(level:2,numbering:none)[Why keep a no-intervention control?]
+
+Each round used one screening seed and two fresh validation seeds. Timing and allocation proposals tied on both screens. A fixed ordering advanced timing. Screening used four continuations and validation used three per seed. Each continuation spent 28 calls after a shared five-call prefix. The total was #box[$2(5+4 dot 28+2(5+3 dot 28)) = 590$] calls. A separate 36-call run supplied one prior intervention outcome.
+
+#let validation = json("meta_evidence.json").rounds.enumerate().map(((i, r)) =>
+  r.holdout.map(c => (
+    [#(i+1)], [#str(c.seed)],
+    ..("incumbent", "fixed", r.finalist).map(k => [#calc.round(c.arms.at(k).final_us, digits:2)])
+  )).flatten()
+).flatten()
+#gridtable((12%, 24%, 20%, 24%, 20%),
+ th([Round]), th([Seed]), th([Incumbent]), th([No intervention]), th([Finalist]), ..validation)
+#legend(4,[Final dispatch latency in µs on held-out search seeds. Lower is better. Every tie here corresponds to the same dispatch plan.])
+
+In round one the finalist beat the incumbent by a geometric mean factor of 1.143 but returned the same plans as the uninterrupted worker. In round two it tied each control once. Adoption requires a strict majority of wins against each control, mean and median log gains above $ln(1.01)$ and no paired slowdown over 1%. Both proposals failed. These seeds test decisions within one archive. They provide no independent evidence of transfer to new hardware.

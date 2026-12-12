@@ -60,6 +60,7 @@ _ARM = {
     "new": "新机制",
     "old": "旧机制",
     "transfer": "移交首步",
+    "reverse": "反向移交",
     "baseline": "复核初始",
     "selected": "复核候选",
     "active": "常规搜索",
@@ -144,24 +145,33 @@ def chart(points, inherited):
 
 def trial(number, plan, rows, winner):
     bridge = plan["bridge"]
+    cross = plan.get("cross", False)
     metric = "平均对数改进" if plan["metric"] == "area" else "终点对数改进"
     body = [
         f"<h3>实验 #{number} · {metric} · 每臂 {plan['horizon']} 步</h3>",
-        f'<p class="note">预设门槛 {plan["margin"]:.4f}　处理结果为{text(_ARM.get(winner, "待定"))}。正数偏向新机制，对数差不等于整次任务的加速比。</p>',
+        f'<p class="note">预设门槛 {plan["margin"]:.4f}　处理结果为{text(_ARM.get(winner, "待定"))}。总差为正表示新机制得分更高，对数差不等于整次任务的加速比。</p>',
     ]
     arms = ["old", "new"]
     differences = ["total"]
     if bridge:
         arms.append("transfer")
-        differences += ["first", "residual"]
-        body.append(
-            "<p>总差 = 首步项 + 剩余项。移交臂共享新机制的第一次测量，之后由旧机制继续。首步项比较移交与旧机制，剩余项比较新机制与移交。</p>"
-        )
+        if cross:
+            arms.append("reverse")
+            body.append(
+                "<p>移交臂从新机制首步出发，由旧机制继续。反向移交臂从旧机制首步出发，由新机制继续。"
+                "相同编号表示共享一次测量，账本只计一次。</p>"
+            )
+        else:
+            differences += ["first", "residual"]
+            body.append(
+                "<p>总差 = 首步项 + 剩余项。移交臂共享新机制的第一次测量，之后由旧机制继续。首步项比较移交与旧机制，剩余项比较新机制与移交。</p>"
+            )
     labels = (
         "重复 旧机制 新机制 "
         + ("移交臂 " if bridge else "")
+        + ("反向移交臂 " if cross else "")
         + "总差"
-        + (" 首步项 剩余项" if bridge else "")
+        + (" 首步项 剩余项" if bridge and not cross else "")
     )
     pairs = []
     for r in rows:
@@ -171,7 +181,40 @@ def trial(number, plan, rows, winner):
             cells.append(f"<td>{r['scores'][arm]:+.4f}<br>{links}</td>")
         cells.extend(f"<td><b>{r[k]:+.4f}</b></td>" for k in differences)
         pairs.append("<tr>" + "".join(cells) + "</tr>")
-    body.extend([table(labels, pairs), details("逐步时延曲线、随机种子与执行次序", rows)])
+    body.append(table(labels, pairs))
+    if cross:
+        body.append(
+            "<h3>更换首步之后，新机制还能带来收益吗？</h3>"
+            "<p>首步项固定后续机制，只换首步。比较后续收益时，固定首步，只换后续机制。"
+            "交互项等于新首步后的收益减去旧首步后的收益。正值表示后续机制更受益于新首步。</p>"
+        )
+        effects = []
+        for r in rows:
+            values = [
+                r["first"],
+                r["first_if_new"],
+                r["after_old"],
+                r["after_new"],
+                r["interaction"],
+            ]
+            cells = "".join(f"<td>{v:+.4f}</td>" for v in values)
+            effects.append(f"<tr><td>{r['repeat'] + 1}</td>{cells}</tr>")
+        body.append(
+            table(
+                "重复 首步项·旧机制继续 首步项·新机制继续 旧首步后收益 新首步后收益（剩余项） 交互项",
+                effects,
+            )
+        )
+        body.append(
+            "<p>总差可沿两条路径分解。旧机制继续时的首步项加上新首步后收益，"
+            "或新机制继续时的首步项加上旧首步后收益，均得到总差。</p>"
+            '<p class="note">试用新机制需要总差、旧首步后收益、新首步后收益三项分别过关。'
+            "每项的均值与中位数都要超过门槛，严格过半的重复为正，"
+            "每次终点退化均在容许范围内，获胜臂的测量全部有效，且比较双方至少一次走了不同路径。"
+            "若新机制未通过，但移交臂对旧机制的比较通过，可接收首步并沿用旧机制。"
+            "交互项用于解释，不能单独决定试用。</p>"
+        )
+    body.append(details("逐步时延曲线、随机种子与执行次序", rows))
     return "".join(body)
 
 
@@ -197,6 +240,10 @@ def reviews(kinds):
             f'<details class="case"{opened}><summary>#{i}　{label}　<span class="tag">{result}</span></summary>'
         )
         out.append("<p>工作层证据　" + "　".join(link(e) for e in diagnosis["evidence"]) + "</p>")
+        if "policy_version" in review:
+            out.append(
+                details("本次评议的研究策略版本", {"policy_version": review["policy_version"]})
+            )
         if decision:
             chosen = review["selected"]
             out.append(
@@ -380,6 +427,9 @@ def render(db):
         details("当前工作机制与历史版本", {k: state[k] for k in ("versions", "program", "pending")})
     )
     data.append(details("累计经验", state["credit"]))
+    if "policy" in opt:
+        label = "研究策略配置" if opt["policy"] is not None else "研究策略配置（使用默认值）"
+        data.append(details(label, {"policy": opt["policy"]}))
     data.append(details("环境与运行选项", info) + "</section>")
     data.append(
         '<footer>本地生成 · 包含实验数据和源码，请保留在私有环境中。　<a href="#top">回到顶部 ↑</a></footer></main></body></html>'

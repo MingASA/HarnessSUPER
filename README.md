@@ -2,7 +2,9 @@
 
 私有研究原型 · 在同一次代码优化任务中，执行团队可以请求支援，研究团队可以试改工作流，运行时负责对照、继承和回滚。
 
-[论文初稿](paper/HarnessSUPER.pdf) · [真实 CPU 轨迹](research/reports/cpu.html) · [H200 归档中的机制采用](research/reports/gate-up.html) · [单行修改记录](research/reports/point.html) · [搜索与整队切换记录](research/reports/switch.html)
+[英文论文 · 主稿](paper/HarnessSUPER.pdf) · [上层策略演进](research/reports/evolution.html) · [四分支归因](research/reports/cross.html) · [框架与运行说明](research/meta-evolution.md)
+
+[真实 CPU 轨迹](research/reports/cpu.html) · [H200 归档中的机制采用](research/reports/gate-up.html) · [单行修改记录](research/reports/point.html) · [搜索与整队切换记录](research/reports/switch.html) · [早期中文稿存档](paper/HarnessSUPER.zh.pdf)
 
 ![研究层审批变更，工作层执行，评测器与账本独立](paper/figures/overview.svg)
 
@@ -71,14 +73,33 @@ python3 -m harness_super studies
 - `--panel council` 是默认配置。[诊断与领域模块](harness_super/council.py)读取工作层请求、覆盖率与失败证据，设计者构造候选团队和评分代码，审计者检查无效实验及重复失败。[研究团队](harness_super/meta.py)将过去结果按症状加权，通过 Beta 抽样与经验均值给候选排序，让继续优化参与比较。候选收益是启发式估计。
 - `--panel solo` 用一个提议者。提供模型时由它生成方案，无模型时只提领域先验。`--panel auto` 根据近期确认、移交与失败记录抽样选择组织方式。上层可改变出场团队、介入节奏、评估步数与重复数。可信运行时不参与自我修改。
 - `--mode adaptive` 在同一检查点比较原机制、新机制、只移交新首步后继续原机制。新机制须同时胜过两个参照才能试用。复核从新检查点出发，各走三步。失败撤回机制，保留先前继承的有效历史。继承固定取第一次重复，不挑最好的种子。`--mode pair` 去掉移交臂。`--mode fixed` 只执行初始工作流。
+- `--mode cross` 再把原机制的首个候选交给新机制，检查新机制能否从两种起点继续取得进展。两个首步各实测一次，每次重复消耗 `4h−2` 次评估。[四分支公式和反例](research/crossover.md)描述这一额外检验会错过哪些改动。
 - [实验规则](harness_super/trials.py)用平均对数进展或终点差。阈值、正向重复多数、终点退化、有效性和相同提案序列均会影响结果。局部效果只适用于该起点。延迟复核仅覆盖下一段，尚不能证明长期收益。
+
+## 研究团队怎样改进自己
+
+上层也有独立的[可执行策略](harness_super/research_policy.py)。它能改团队路由、停滞触发条件、覆盖检查、冷却时间、成本权重、试验步数上限及提案排序代码。下层授权、任务验收、资源计数和上层晋级标准由运行时控制。下面的例子只需要 SQLite 和 Python。
+
+```bash
+python3 -m harness_super research-policy
+python3 -m harness_super run runs/source --task sql --mode cross --calls 36
+python3 -m harness_super evolve-meta runs/lab --task sql --mode cross --experience runs/source \
+    --screen 1 --holdout 2 --calls 28 --generations 2 --budget 590
+python3 -m harness_super.audit_meta runs/lab
+python3 -m harness_super.meta_report runs/lab
+python3 -m harness_super run runs/use --task sql --mode cross --policy runs/lab/policy.json
+```
+
+每一代提出两种方案，分别修改介入时机和资源分配。筛选阶段选出一个，再用独立搜索种子比较它、现任策略和从不干预的工作流。必须同时战胜两个参照才能晋级。失败时保留原策略，下一代可以根据旧决策反推一个只改成本权重的实验。`--experience` 读取兼容日志中的干预结果，`--policy` 加载上层规则。两者可以分别使用。重复相同的 `evolve-meta` 命令可复用已完成的分支，改变设计请换目录。
+
+上例的 590 次仅包含两代筛选与验证及其公共前缀。来源任务和最后的复用各自计费。当前上层演进离线运行，使用程序化团队，只对总评估次数设硬上限。留出种子仍使用同一任务和硬件。参见[一次零调用的决策回放](research/reports/replay.json)和[两代完整报告](research/reports/evolution.html)。
 
 ## 延续和扩展
 
 ```bash
 # 断电或中断后恢复原预算。已完成时只重新导出
 python3 -m harness_super resume runs/first
-# 从检查点继承任务与策略，另开预算。可加 --checkpoint 事件号
+# 从检查点继承任务、工作策略和历史，另开预算。上层规则另用 --policy 指定
 python3 -m harness_super run runs/branch --fork runs/first --calls 24
 # 重启任务，仅带上层经验，不带候选代码或终验成绩
 python3 -m harness_super run runs/next --learn runs/first --seed 23 --calls 36
@@ -111,8 +132,9 @@ python3 -m unittest discover -v
 .venv/bin/python -m unittest discover -v
 .venv/bin/harness-super run runs/tpe --task sql --mode fixed --start tpe --allow-tpe
 .venv/bin/python paper/build.py --audit runs/pilot
+python3 paper/evolution_figure.py --audit runs/v2-final-meta
 ```
 
 [实验结果及已知限制](research/handoff.md) · [公开工作和源码核对](research/evidence.md) · [Humming 口径](research/humming.md) · [分节提纲和主张对照](paper/outline.md) · [阅读笔记](paper/reading.md) · [论文源稿](paper/main.typ)
 
-先导实验对应本地提交 `aa9a975`，当前引擎增加了修改权限、代码编辑和新策略。要对最新版本重跑，可执行 `python3 -m experiments.pilot --out runs/recheck --archive ../baseline/experiment`。各次运行独立，时间测量会变动。只重建论文可省略 `--audit runs/pilot`。归档、报告和所有研究结果均限本地使用。
+先导实验对应本地提交 `aa9a975`，前一版修改权限与搜索器对应 `553aae6`。旧日志可以查看，跨引擎版本不能直接续跑。英文稿附录 A 单独记录四分支与上层演进的工程验证。要在最新引擎重跑先导配置，可执行 `python3 -m experiments.pilot --out runs/recheck --archive ../baseline/experiment`。各次运行独立，时间测量会变动。只重建英文稿使用 `.venv/bin/python paper/build.py`。归档、报告和所有研究结果均限本地使用。

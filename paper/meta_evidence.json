@@ -1,0 +1,252 @@
+{
+  "manifest": {
+    "design": {
+      "seed": 17,
+      "calls": 28,
+      "prefix": 5,
+      "screen": 1,
+      "holdout": 2,
+      "generations": 2,
+      "budget": 590,
+      "mode": "cross",
+      "start": "local",
+      "margin": 0.01,
+      "grants": null,
+      "edits": "both"
+    },
+    "task": "forge-humming-h200-dispatch-v1/gate-up-w4a8/dd79c51bfd7ba41f00eb0c98cc00b77b66ee5c000976c2a01da1288afabc2a04",
+    "engine": "b7f49fdeae10b9364384",
+    "controller": "7d3bf33e046c8f47d09a",
+    "plugins": {},
+    "initial": {
+      "schema": 1,
+      "panel": "council",
+      "stall": 2,
+      "coverage": true,
+      "cooldown": 2,
+      "price_weight": 0.24,
+      "horizon_limit": 3,
+      "rank": "def score(f, x):\n    return 0.7 * f[\"support\"] + 0.3 * f[\"sample\"] - f[\"complexity\"]\n"
+    },
+    "seeds": [
+      {
+        "screen": [
+          2249031713
+        ],
+        "holdout": [
+          2766468365,
+          706670131
+        ]
+      },
+      {
+        "screen": [
+          1161024273
+        ],
+        "holdout": [
+          3438793526,
+          2841553086
+        ]
+      }
+    ],
+    "required": 590,
+    "evidence": [
+      {
+        "id": "knowledge",
+        "result": "retain"
+      }
+    ]
+  },
+  "calls": 590,
+  "rounds": [
+    {
+      "proposal": {
+        "policy": {
+          "schema": 1,
+          "panel": "council",
+          "stall": 4,
+          "coverage": true,
+          "cooldown": 3,
+          "price_weight": 0.3833,
+          "horizon_limit": 3,
+          "rank": "def score(f, x):\n    return 0.7 * f[\"support\"] + 0.3 * f[\"sample\"] - f[\"complexity\"]\n"
+        },
+        "version": "519df9fdd33fd49211f4",
+        "reason": {
+          "outcomes": {
+            "retain": 1
+          },
+          "failed_gates": {},
+          "hypothesis": "Adjust the review interval and price of intervention to match past outcomes."
+        }
+      },
+      "finalist": "timing",
+      "selection": {
+        "winner": "timing",
+        "scores": {
+          "timing": 0.0,
+          "allocation": 0.0
+        },
+        "version": "519df9fdd33fd49211f4"
+      },
+      "holdout": [
+        {
+          "seed": 2766468365,
+          "arms": {
+            "timing": {
+              "final_us": 138.08589768786877,
+              "artifact": "334614f722c8aecd3a211f183675b8368ad30165f2022bdbb8043512ab16085c"
+            },
+            "fixed": {
+              "final_us": 138.08589768786877,
+              "artifact": "334614f722c8aecd3a211f183675b8368ad30165f2022bdbb8043512ab16085c"
+            },
+            "incumbent": {
+              "final_us": 159.62260972013038,
+              "artifact": "ab34865e575d3106026dbdc8f2c84c5874bad615c8faccd28277c50b2ae10069"
+            }
+          }
+        },
+        {
+          "seed": 706670131,
+          "arms": {
+            "incumbent": {
+              "final_us": 151.2785234096053,
+              "artifact": "07fe194ab0bf488d49d4ddd467ac07849cb5602c0bcccf782832105aceec777d"
+            },
+            "fixed": {
+              "final_us": 133.9359308329623,
+              "artifact": "2932aa354ba8dd1ae8a8e952ddc3b3b0febff4087eca0f9b300e29fc1e33f06a"
+            },
+            "timing": {
+              "final_us": 133.9359308329623,
+              "artifact": "2932aa354ba8dd1ae8a8e952ddc3b3b0febff4087eca0f9b300e29fc1e33f06a"
+            }
+          }
+        }
+      ],
+      "gates": {
+        "incumbent": {
+          "log_gaps": [
+            0.1449364013643261,
+            0.12176110615844407
+          ],
+          "mean_log": 0.13334875376138508,
+          "passed": true
+        },
+        "fixed": {
+          "log_gaps": [
+            0.0,
+            0.0
+          ],
+          "mean_log": 0.0,
+          "passed": false
+        }
+      },
+      "verdict": "rollback",
+      "after": "e55bd2c58696d7259205"
+    },
+    {
+      "proposal": {
+        "policy": {
+          "schema": 1,
+          "panel": "council",
+          "stall": 2,
+          "coverage": true,
+          "cooldown": 2,
+          "price_weight": 0.456082,
+          "horizon_limit": 3,
+          "rank": "def score(f, x):\n    return 0.7 * f[\"support\"] + 0.3 * f[\"sample\"] - f[\"complexity\"]\n"
+        },
+        "version": "8462b04a1f27eac2c68b",
+        "reason": {
+          "outcomes": {
+            "reject": 1
+          },
+          "failed_gates": {
+            "fixed": 1
+          },
+          "hypothesis": "Test a single change in intervention cost that reverses a recorded decision.",
+          "replay": {
+            "review": 14,
+            "bid": 0.6985162355217915,
+            "action": "knowledge",
+            "fraction": 0.72,
+            "keep": 0.5501374931319838,
+            "decision": "challenge",
+            "generation": 1,
+            "seed": 2249031713,
+            "arm": "incumbent",
+            "threshold": 0.44608158665251074,
+            "predicted_keep": 0.7057165331319838,
+            "weight": 0.456082
+          }
+        }
+      },
+      "finalist": "timing",
+      "selection": {
+        "winner": "timing",
+        "scores": {
+          "timing": 0.14991612840192578,
+          "allocation": 0.14991612840192578
+        },
+        "version": "8462b04a1f27eac2c68b"
+      },
+      "holdout": [
+        {
+          "seed": 3438793526,
+          "arms": {
+            "timing": {
+              "final_us": 132.8620317630114,
+              "artifact": "ec4194aa459862fed6ff1ec5eee5934b7d7276033f99a0ca9e934ff86e0fc16d"
+            },
+            "fixed": {
+              "final_us": 150.0655713318262,
+              "artifact": "c484d79789cd590a163485d593ee694061612df59e3169e43d1f2658850bdb05"
+            },
+            "incumbent": {
+              "final_us": 132.8620317630114,
+              "artifact": "ec4194aa459862fed6ff1ec5eee5934b7d7276033f99a0ca9e934ff86e0fc16d"
+            }
+          }
+        },
+        {
+          "seed": 2841553086,
+          "arms": {
+            "incumbent": {
+              "final_us": 163.8408849490567,
+              "artifact": "b8286d2df41f42025ea8e651d9f5150f0b579875df0821d6752a0f5ebf918e69"
+            },
+            "fixed": {
+              "final_us": 161.9650373795116,
+              "artifact": "84d255d76d547cf8e195f5e0ed288b86d3747f3d1dcc1518c865810e1e2d3c42"
+            },
+            "timing": {
+              "final_us": 161.9650373795116,
+              "artifact": "84d255d76d547cf8e195f5e0ed288b86d3747f3d1dcc1518c865810e1e2d3c42"
+            }
+          }
+        }
+      ],
+      "gates": {
+        "incumbent": {
+          "log_gaps": [
+            0.0,
+            0.011515249841751882
+          ],
+          "mean_log": 0.005757624920875941,
+          "passed": false
+        },
+        "fixed": {
+          "log_gaps": [
+            0.12176110615844388,
+            0.0
+          ],
+          "mean_log": 0.06088055307922194,
+          "passed": false
+        }
+      },
+      "verdict": "rollback",
+      "after": "e55bd2c58696d7259205"
+    }
+  ]
+}

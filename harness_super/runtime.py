@@ -17,6 +17,7 @@ from .edits import SCOPES, authorize
 from .journal import Journal, events, manifest, read, snapshot
 from .local_model import LocalModel, ModelConfig
 from .meta import Board
+from .research_policy import ResearchPolicy
 from .trials import decide, run_pair
 from .working import best, digest, preset, propose, report, subseed, valid_config, validate
 
@@ -25,7 +26,7 @@ from .working import best, digest, preset, propose, report, subseed, valid_confi
 class Options:
     seed: int = 7
     calls: int = 36
-    mode: str = "adaptive"  # fixed, pair (no transfer), adaptive
+    mode: str = "adaptive"  # fixed, pair (no transfer), adaptive, cross
     start: str = "local"
     wall_s: float | None = None
     gpu_s: float | None = None
@@ -37,6 +38,7 @@ class Options:
     recipes: list | None = None
     grants: list[str] | None = None
     panel: str = "council"
+    policy: dict | None = None
     edits: str = "both"
     agenda: list | None = None
     designer_model: dict | None = None
@@ -49,7 +51,7 @@ class Options:
             or type(self.calls) is not int
         ):
             raise ValueError("seed, calls and tokens must be integers")
-        if self.mode not in {"fixed", "pair", "adaptive"}:
+        if self.mode not in {"fixed", "pair", "adaptive", "cross"}:
             raise ValueError("unknown intervention mode")
         if (
             self.calls < 3
@@ -60,6 +62,7 @@ class Options:
             )
         ):
             raise ValueError("need at least 3 calls and finite nonnegative budgets")
+        ResearchPolicy.load(self.policy, self.panel)
         if self.edits not in ("point", "swap", "both"):
             raise ValueError("unknown edit mode")
         if self.panel not in ("council", "solo", "auto"):
@@ -96,6 +99,7 @@ def engine_version():
                         "trials.py",
                         "working.py",
                         "meta.py",
+                        "research_policy.py",
                         "local_model.py",
                         "journal.py",
                         "council.py",
@@ -133,7 +137,13 @@ class Session:
                 raise ValueError("install the optional search dependency optuna for --allow-tpe")
         self.grants = SCOPES if options.grants is None else set(options.grants)
         self.board = Board(
-            options.recipes, options.allow_tpe, self.grants, options.panel, options.edits
+            options.recipes,
+            options.allow_tpe,
+            self.grants,
+            options.panel,
+            options.edits,
+            options.policy,
+            options.mode == "cross",
         )
         self.model = LocalModel(ModelConfig(**options.model)) if options.model else None
         self.designer = (
@@ -147,6 +157,7 @@ class Session:
         self.ask = self.request if self.model else None
         self.missing_replies = 0
         self.info = dict(
+            policy_version=self.board.policy.version,
             python=platform.python_version(),
             plugins=plugins.versions(),
             optuna=version("optuna") if options.allow_tpe else None,
@@ -375,13 +386,21 @@ class Session:
             winner=winner,
             total=[r["total"] for r in results],
             residual=[r.get("residual") for r in results],
+            **(
+                {
+                    "after_old": [r["after_old"] for r in results],
+                    "interaction": [r["interaction"] for r in results],
+                }
+                if plan.get("cross")
+                else {}
+            ),
         ), primary[winner]
 
     def settle(self, state, record, result):
         record["result"] = result
         if result != "censored":
             state["credit"].append(record)
-        state["cooldown"] = 2 + min(
+        state["cooldown"] = self.board.policy.cooldown + min(
             4, sum(e["result"] in ("reject", "rollback") for e in state["credit"][-4:])
         )
         state["pending"] = None
@@ -407,6 +426,7 @@ class Session:
             problem=review["diagnosis"]["primary"],
             review=review_id,
             from_version=digest(old),
+            policy_version=self.board.policy.version,
             panel=review["panel"],
             patch=patch,
             program=new,
@@ -432,7 +452,15 @@ class Session:
         retain = False
         censored = True
         if self.left >= 2 * n:
-            confirm = dict(plan, horizon=n, repeats=1, bridge=False, calls=2 * n, metric="endpoint")
+            confirm = dict(
+                plan,
+                horizon=n,
+                repeats=1,
+                bridge=False,
+                cross=False,
+                calls=2 * n,
+                metric="endpoint",
+            )
             summary, path = self.trial(state, p["old"], state["program"], confirm, seed, "delayed")
             state["history"] = path
             record["delayed"] = summary
@@ -483,7 +511,9 @@ class Session:
             queued = next((e for e in self.o.agenda or [] if e["at"] == state["step"]), None)
             due = queued and state.get("last_agenda") != state["step"]
             autonomous = (
-                self.o.agenda is None and not state["cooldown"] and req["problem"] != "progress"
+                self.o.agenda is None
+                and not state["cooldown"]
+                and self.board.policy.should_review(req)
             )
             if self.o.mode != "fixed" and (due or autonomous):
                 if due:
@@ -494,7 +524,7 @@ class Session:
                     req,
                     self.affordable(),
                     subseed(seed, "board"),
-                    self.o.mode == "adaptive",
+                    self.o.mode in ("adaptive", "cross"),
                     self.request if self.designer else None,
                     self.j.get,
                     queued,
@@ -510,7 +540,7 @@ class Session:
                 if review["decision"] == "challenge":
                     self.challenge(state, review, review_id, subseed(seed, "test"))
                     continue
-                state["cooldown"] = 2
+                state["cooldown"] = self.board.policy.cooldown
             prev = best(history)["us"]
             row, messages = self.take(
                 history, state["program"], seed, "ordinary", "active", state["step"]
@@ -622,7 +652,11 @@ def run(task, directory, options=None, *, resume=False, learn=None, fork=None, c
             if getattr(s.o, k) is not None and usage[k] > getattr(s.o, k)
         }
         summary.update(
-            task=task.name, fingerprint=task.fingerprint, usage=usage, overruns=overshoot
+            task=task.name,
+            fingerprint=task.fingerprint,
+            usage=usage,
+            overruns=overshoot,
+            policy_version=s.board.policy.version,
         )
         j.record("finish", summary)
         return s.export(summary)
