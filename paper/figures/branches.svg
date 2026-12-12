@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="16cm" height="6.4000cm" viewBox="0 0 450 180">
+  <title>Three continuations from the same state</title>
+  <text x="14" y="13" fill="#193247" font-family="DejaVu Serif" font-weight="bold" font-size="9.5000" text-anchor="start">Shared start</text>
+  <text x="153" y="13" fill="#193247" font-family="DejaVu Serif" font-weight="bold" font-size="9.5000" text-anchor="middle">First action</text>
+  <text x="284" y="13" fill="#193247" font-family="DejaVu Serif" font-weight="bold" font-size="9.5000" text-anchor="middle">Continuation</text>
+  <text x="441" y="13" fill="#193247" font-family="DejaVu Serif" font-weight="bold" font-size="9.5000" text-anchor="end">Arm</text>
+  <line x1="3" y1="21" x2="447" y2="21" stroke="#193247" stroke-width="0.6500" opacity="0.3500" />
+  <rect x="4" y="61" width="70" height="45" fill="#193247" opacity="0.0800" />
+  <text x="39" y="80" fill="#193247" font-family="DejaVu Serif" font-weight="bold" font-size="9.5000" text-anchor="middle">State S</text>
+  <text x="39" y="94" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="8.8000" text-anchor="middle">budget B</text>
+  <rect x="217" y="29" width="133" height="26" fill="#193247" opacity="0.0800" />
+  <text x="283.5000" y="45" fill="#193247" font-family="DejaVu Serif" font-weight="normal" font-size="9" text-anchor="middle">Old policy, steps 2…H</text>
+  <text x="441" y="45" fill="#193247" font-family="DejaVu Serif" font-weight="bold" font-size="9.7000" text-anchor="end">Control</text>
+  <line x1="350" y1="42" x2="365" y2="42" stroke="#193247" stroke-width="1.1000" opacity="1.0000" />
+  <line x1="365" y1="42" x2="361.5899" y2="39.9093" stroke="#193247" stroke-width="1.1000" opacity="1.0000" />
+  <line x1="365" y1="42" x2="361.5899" y2="44.0907" stroke="#193247" stroke-width="1.1000" opacity="1.0000" />
+  <rect x="217" y="71" width="133" height="26" fill="#B74517" opacity="0.0800" />
+  <text x="283.5000" y="87" fill="#B74517" font-family="DejaVu Serif" font-weight="normal" font-size="9" text-anchor="middle">Old policy, steps 2…H</text>
+  <text x="441" y="87" fill="#B74517" font-family="DejaVu Serif" font-weight="bold" font-size="9.7000" text-anchor="end">Transfer</text>
+  <line x1="350" y1="84" x2="365" y2="84" stroke="#B74517" stroke-width="1.1000" opacity="1.0000" />
+  <line x1="365" y1="84" x2="361.5899" y2="81.9093" stroke="#B74517" stroke-width="1.1000" opacity="1.0000" />
+  <line x1="365" y1="84" x2="361.5899" y2="86.0907" stroke="#B74517" stroke-width="1.1000" opacity="1.0000" />
+  <rect x="217" y="113" width="133" height="26" fill="#007B71" opacity="0.0800" />
+  <text x="283.5000" y="129" fill="#007B71" font-family="DejaVu Serif" font-weight="normal" font-size="9" text-anchor="middle">New policy, steps 2…H</text>
+  <text x="441" y="129" fill="#007B71" font-family="DejaVu Serif" font-weight="bold" font-size="9.7000" text-anchor="end">Treatment</text>
+  <line x1="350" y1="126" x2="365" y2="126" stroke="#007B71" stroke-width="1.1000" opacity="1.0000" />
+  <line x1="365" y1="126" x2="361.5899" y2="123.9093" stroke="#007B71" stroke-width="1.1000" opacity="1.0000" />
+  <line x1="365" y1="126" x2="361.5899" y2="128.0907" stroke="#007B71" stroke-width="1.1000" opacity="1.0000" />
+  <line x1="74" y1="84" x2="88" y2="84" stroke="#193247" stroke-width="0.6500" opacity="1.0000" />
+  <line x1="88" y1="84" x2="88" y2="42" stroke="#193247" stroke-width="0.6500" opacity="1.0000" />
+  <line x1="88" y1="42" x2="109" y2="42" stroke="#193247" stroke-width="1.1000" opacity="1.0000" />
+  <line x1="109" y1="42" x2="105.5899" y2="39.9093" stroke="#193247" stroke-width="1.1000" opacity="1.0000" />
+  <line x1="109" y1="42" x2="105.5899" y2="44.0907" stroke="#193247" stroke-width="1.1000" opacity="1.0000" />
+  <rect x="110" y="29" width="84" height="26" fill="#193247" opacity="0.0750" />
+  <text x="152" y="45" fill="#193247" font-family="DejaVu Serif" font-weight="bold" font-size="9.7000" text-anchor="middle">Old draft</text>
+  <line x1="88" y1="84" x2="88" y2="105" stroke="#007B71" stroke-width="0.6500" opacity="1.0000" />
+  <line x1="88" y1="105" x2="109" y2="105" stroke="#007B71" stroke-width="1.1000" opacity="1.0000" />
+  <line x1="109" y1="105" x2="105.5899" y2="102.9093" stroke="#007B71" stroke-width="1.1000" opacity="1.0000" />
+  <line x1="109" y1="105" x2="105.5899" y2="107.0907" stroke="#007B71" stroke-width="1.1000" opacity="1.0000" />
+  <rect x="110" y="92" width="84" height="26" fill="#007B71" opacity="0.0750" />
+  <text x="152" y="108" fill="#007B71" font-family="DejaVu Serif" font-weight="bold" font-size="9.7000" text-anchor="middle">New draft</text>
+  <line x1="194" y1="42" x2="216" y2="42" stroke="#193247" stroke-width="1.1000" opacity="1.0000" />
+  <line x1="216" y1="42" x2="212.5899" y2="39.9093" stroke="#193247" stroke-width="1.1000" opacity="1.0000" />
+  <line x1="216" y1="42" x2="212.5899" y2="44.0907" stroke="#193247" stroke-width="1.1000" opacity="1.0000" />
+  <line x1="194" y1="105" x2="204" y2="105" stroke="#007B71" stroke-width="0.6500" opacity="1.0000" />
+  <circle cx="204" cy="105" r="2" fill="#007B71" />
+  <line x1="204" y1="105" x2="204" y2="84" stroke="#B74517" stroke-width="0.6500" opacity="1.0000" />
+  <line x1="204" y1="84" x2="216" y2="84" stroke="#B74517" stroke-width="1.1000" opacity="1.0000" />
+  <line x1="216" y1="84" x2="212.5899" y2="81.9093" stroke="#B74517" stroke-width="1.1000" opacity="1.0000" />
+  <line x1="216" y1="84" x2="212.5899" y2="86.0907" stroke="#B74517" stroke-width="1.1000" opacity="1.0000" />
+  <line x1="204" y1="105" x2="204" y2="126" stroke="#007B71" stroke-width="0.6500" opacity="1.0000" />
+  <line x1="204" y1="126" x2="216" y2="126" stroke="#007B71" stroke-width="1.1000" opacity="1.0000" />
+  <line x1="216" y1="126" x2="212.5899" y2="123.9093" stroke="#007B71" stroke-width="1.1000" opacity="1.0000" />
+  <line x1="216" y1="126" x2="212.5899" y2="128.0907" stroke="#007B71" stroke-width="1.1000" opacity="1.0000" />
+  <line x1="3" y1="150" x2="447" y2="150" stroke="#193247" stroke-width="0.6500" opacity="0.3500" />
+  <text x="3" y="167" fill="#B74517" font-family="DejaVu Serif" font-weight="bold" font-size="9.5000" text-anchor="start">First effect = Transfer − Control</text>
+  <text x="446" y="167" fill="#007B71" font-family="DejaVu Serif" font-weight="bold" font-size="9.5000" text-anchor="end">Residual = Treatment − Transfer</text>
+</svg>

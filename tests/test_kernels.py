@@ -34,8 +34,14 @@ class TestCPU(unittest.TestCase):
         task = self.task
         task.space["bm"].append(3)
         with patch("subprocess.run") as run:
-            for config in ({}, {"bm": 3}, {"bm": True}, {"bm": "1\n#error"},
-                           {"bm": 1.0}, {"SAMPLES": 1}):
+            for config in (
+                {},
+                {"bm": 3},
+                {"bm": True},
+                {"bm": "1\n#error"},
+                {"bm": 1.0},
+                {"SAMPLES": 1},
+            ):
                 proposed = task.initial | config if config else {}
                 obs = task.evaluate(proposed, 0)
                 self.assertFalse(obs.valid)
@@ -45,7 +51,7 @@ class TestCPU(unittest.TestCase):
     def test_oracle_rejects_wrong_and_missing_outputs(self):
         task = self.task
         source = kernels._cpu_source(task.initial)
-        for fault in ("if (n == 71) c[0] += 1;", "if (m == 80) c[9] = __builtin_nanf(\"\");"):
+        for fault in ("if (n == 71) c[0] += 1;", 'if (m == 80) c[9] = __builtin_nanf("");'):
             damaged = source.rsplit("}", 1)[0] + fault + "}"
             with patch.object(kernels, "_cpu_source", return_value=damaged):
                 obs = task.evaluate(task.initial, 123)

@@ -1,0 +1,4457 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>HarnessSUPER · 运行报告</title><style>
+*{box-sizing:border-box}body{margin:0;color:#153036;background:#f1f5f3;font:15px/1.65 system-ui,sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+main,nav{max-width:1136px;margin:auto;padding:0 22px}main{padding-block:28px 68px}
+header{background:#153036;color:white}nav,.key,.bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px}
+nav{padding-block:14px}nav a{color:#c7e8df;font-size:14px}nav b{font-size:19px;margin-right:auto}nav i{color:#75e6c9;font-style:normal}
+a{color:#00695a;text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3,p{margin:.5em 0}h1{font-size:clamp(24px,4vw,36px);line-height:1.3}h2{font-size:20px}h3{font-size:16px}
+small,.note,footer,.key{color:#50656b;font-size:13px}
+.tag{padding:3px 10px;border-radius:6px;background:#e7f4ef;color:#007863;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px}
+section,.card,.case{background:white;border:1px solid #d8e3e0;border-radius:14px;padding:18px 22px}
+section,.grid,footer{margin-top:18px}.card strong{display:block;font-size:28px}
+.card:first-child{background:#153036;color:#9cebd4}.card:first-child small{color:#cde2dd}
+.warn{border-left:4px solid #ce7250;background:#fff5ee;padding:9px 14px}
+.bar{height:10px;border-radius:5px;overflow:hidden;margin:14px 0 8px;gap:0;align-items:stretch}
+.main{--c:#007863}.fork{--c:#ce7250}.test{--c:#5753b6}.miss{--c:#908b86}
+.bar span,.key b{background:var(--c)}.key b{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+svg{display:block;min-width:600px;width:100%}svg text{font-size:13px;fill:#50656b}
+circle{fill:var(--c);stroke:white;stroke-width:1.3}svg a:hover circle,svg a:focus circle{stroke:#112728;stroke-width:3}
+details{margin:.4em 0}summary{cursor:pointer;color:#15574c;font-weight:600;padding:6px 0}
+.case{padding:10px 16px;margin:12px 0;background:#fcfefd}.case[open]>summary{border-bottom:1px solid #d8e3e0}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{text-align:left;padding:9px 10px;white-space:nowrap;border-bottom:1px solid #d8e3e0;vertical-align:top}
+th{font-size:12px;color:#50656b;background:#f0f6f4}td a{font-weight:600}
+td details,td summary{margin:0;padding:0}td details{max-width:370px;white-space:normal}tr:hover{background:#f6faf8}tr:target{background:#fff0be}
+tr:target,.src:target{scroll-margin-top:24px}.src{display:none}.src:target{display:block}
+code,pre{font:13px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+pre{background:#102b32;color:#daefe8;border-radius:9px;padding:16px;white-space:pre-wrap;overflow:auto;max-height:480px}
+input{accent-color:#007863}label{cursor:pointer;margin-right:14px;white-space:nowrap}
+#kept:checked~div tbody tr:not(.main):not(:target),#other:checked~div tbody tr:not(.fork):not(:target),
+#failed:checked~div tbody tr:not(.bad):not(:target){display:none}
+@media(max-width:660px){section,main,nav,.card{padding-inline:12px}.grid{grid-template-columns:1fr 1fr}.card strong{font-size:22px}}
+</style><body><header><nav><b>Harness<i>SUPER</i></b><a href="#trend">搜索轨迹</a><a href="#reviews">干预与学习</a><a href="#ledger">测量账本</a><a href="#code">代码与版本</a></nav></header><main id="top"><small>运行报告　/　已完成　/　检查点 #101</small><h1>ARCHIVE　/　adaptive · local　/　种子 11</h1><div class="grid"><div class="card"><small>候选相对初始方案</small><strong>2.645×</strong><small>末次复核</small></div><div class="card"><small>评测调用</small><strong>36 / 36</strong><small>包含分支与复核</small></div><div class="card"><small>研究层评议</small><strong>7</strong><small>2 次分支实验</small></div><div class="card"><small>运行耗时</small><strong>0.51 s</strong><small>GPU 占用 0.000 s</small></div></div><p class="note">模型调用 0 次　·　0 tokens　·　计费 0.000000 USD</p><p class="warn">H200 历史分派回放。三种形状的时延取几何平均，复核仅重新查表。没有新增 GPU 测量，也没有独立计时样本。</p><p>复核初始 <a href="#e103">#103</a>　406.467 µs　→　复核候选 <a href="#e105">#105</a>　153.697 µs　·　最终导出 <a href="#e105">#105</a>。该比值衡量代码或分派方案的变化，无法单独归因于研究层。</p><section id="trend"><h2>每次调用带来了什么</h2><div class="bar"><span class="main" style="flex:23"></span><span class="fork" style="flex:11"></span><span class="test" style="flex:2"></span><span class="miss" style="flex:0"></span></div><div class="key"><span><b class="main"></b>进入主线 23</span><span><b class="fork"></b>未进入主线 11</span><span><b class="test"></b>末次复核 2</span></div><div class="scroll"><svg viewBox="0 0 990 260" role="group" aria-label="时延与测量次数"><path d="M80 222.0H962" stroke="#dde8e4"/><text x="70" y="226.0" text-anchor="end">142.2</text><path d="M80 172.0H962" stroke="#dde8e4"/><text x="70" y="176.0" text-anchor="end">188.5</text><path d="M80 122.0H962" stroke="#dde8e4"/><text x="70" y="126.0" text-anchor="end">249.9</text><path d="M80 72.0H962" stroke="#dde8e4"/><text x="70" y="76.0" text-anchor="end">331.4</text><path d="M80 22.0H962" stroke="#dde8e4"/><text x="70" y="26.0" text-anchor="end">439.4</text><text x="80.0" y="249" text-anchor="middle">1</text><text x="180.8" y="249" text-anchor="middle">5</text><text x="306.8" y="249" text-anchor="middle">10</text><text x="432.8" y="249" text-anchor="middle">15</text><text x="558.8" y="249" text-anchor="middle">20</text><text x="684.8" y="249" text-anchor="middle">25</text><text x="810.8" y="249" text-anchor="middle">30</text><text x="936.8" y="249" text-anchor="middle">35</text><text x="962.0" y="249" text-anchor="middle">36</text><path d="M80.0 35.8H105.2V90.5H130.4V137.5H155.6V143.1H180.8V193.5H231.2V194.4H357.2V198.1H558.8V208.2H962.0" fill="none" stroke="#007863" stroke-width="2.5"/><a href="#e3"><title>第 1 次 · 进入主线 · 406.4673 µs · #3</title><circle class="main" cx="80.0" cy="35.8" r="5"/></a><a href="#e6"><title>第 2 次 · 进入主线 · 298.5205 µs · #6</title><circle class="main" cx="105.2" cy="90.5" r="5"/></a><a href="#e9"><title>第 3 次 · 进入主线 · 228.9916 µs · #9</title><circle class="main" cx="130.4" cy="137.5" r="5"/></a><a href="#e12"><title>第 4 次 · 进入主线 · 221.8391 µs · #12</title><circle class="main" cx="155.6" cy="143.1" r="5"/></a><a href="#e16"><title>第 5 次 · 进入主线 · 167.0069 µs · #16</title><circle class="main" cx="180.8" cy="193.5" r="5"/></a><a href="#e19"><title>第 6 次 · 进入主线 · 211.4282 µs · #19</title><circle class="main" cx="206.0" cy="151.7" r="5"/></a><a href="#e22"><title>第 7 次 · 进入主线 · 166.1825 µs · #22</title><circle class="main" cx="231.2" cy="194.4" r="5"/></a><a href="#e27"><title>第 8 次 · 进入主线 · 270.0264 µs · #27</title><circle class="main" cx="256.4" cy="108.3" r="5"/></a><a href="#e29"><title>第 9 次 · 未进入主线 · 179.8631 µs · #29</title><circle class="fork" cx="281.6" cy="180.3" r="5"/></a><a href="#e31"><title>第 10 次 · 未进入主线 · 187.5518 µs · #31</title><circle class="fork" cx="306.8" cy="172.9" r="5"/></a><a href="#e33"><title>第 11 次 · 未进入主线 · 187.5518 µs · #33</title><circle class="fork" cx="332.0" cy="172.9" r="5"/></a><a href="#e35"><title>第 12 次 · 进入主线 · 162.7407 µs · #35</title><circle class="main" cx="357.2" cy="198.1" r="5"/></a><a href="#e38"><title>第 13 次 · 未进入主线 · 186.6501 µs · #38</title><circle class="fork" cx="382.4" cy="173.8" r="5"/></a><a href="#e40"><title>第 14 次 · 未进入主线 · 174.1276 µs · #40</title><circle class="fork" cx="407.6" cy="186.1" r="5"/></a><a href="#e42"><title>第 15 次 · 未进入主线 · 225.9655 µs · #42</title><circle class="fork" cx="432.8" cy="139.9" r="5"/></a><a href="#e44"><title>第 16 次 · 未进入主线 · 160.1741 µs · #44</title><circle class="fork" cx="458.0" cy="200.9" r="5"/></a><a href="#e46"><title>第 17 次 · 未进入主线 · 225.9655 µs · #46</title><circle class="fork" cx="483.2" cy="139.9" r="5"/></a><a href="#e51"><title>第 18 次 · 进入主线 · 203.4066 µs · #51</title><circle class="main" cx="508.4" cy="158.5" r="5"/></a><a href="#e53"><title>第 19 次 · 未进入主线 · 187.5518 µs · #53</title><circle class="fork" cx="533.6" cy="172.9" r="5"/></a><a href="#e55"><title>第 20 次 · 进入主线 · 153.6971 µs · #55</title><circle class="main" cx="558.8" cy="208.2" r="5"/></a><a href="#e57"><title>第 21 次 · 未进入主线 · 173.0266 µs · #57</title><circle class="fork" cx="584.0" cy="187.2" r="5"/></a><a href="#e59"><title>第 22 次 · 进入主线 · 164.5434 µs · #59</title><circle class="main" cx="609.2" cy="196.1" r="5"/></a><a href="#e61"><title>第 23 次 · 未进入主线 · 165.2783 µs · #61</title><circle class="fork" cx="634.4" cy="195.3" r="5"/></a><a href="#e65"><title>第 24 次 · 进入主线 · 163.1799 µs · #65</title><circle class="main" cx="659.6" cy="197.6" r="5"/></a><a href="#e68"><title>第 25 次 · 进入主线 · 202.7572 µs · #68</title><circle class="main" cx="684.8" cy="159.1" r="5"/></a><a href="#e72"><title>第 26 次 · 进入主线 · 235.9268 µs · #72</title><circle class="main" cx="710.0" cy="132.2" r="5"/></a><a href="#e75"><title>第 27 次 · 进入主线 · 327.1588 µs · #75</title><circle class="main" cx="735.2" cy="74.3" r="5"/></a><a href="#e79"><title>第 28 次 · 进入主线 · 197.8966 µs · #79</title><circle class="main" cx="760.4" cy="163.4" r="5"/></a><a href="#e82"><title>第 29 次 · 进入主线 · 389.7511 µs · #82</title><circle class="main" cx="785.6" cy="43.2" r="5"/></a><a href="#e86"><title>第 30 次 · 进入主线 · 187.5518 µs · #86</title><circle class="main" cx="810.8" cy="172.9" r="5"/></a><a href="#e89"><title>第 31 次 · 进入主线 · 294.6727 µs · #89</title><circle class="main" cx="836.0" cy="92.8" r="5"/></a><a href="#e93"><title>第 32 次 · 进入主线 · 176.5468 µs · #93</title><circle class="main" cx="861.2" cy="183.6" r="5"/></a><a href="#e96"><title>第 33 次 · 进入主线 · 214.1807 µs · #96</title><circle class="main" cx="886.4" cy="149.4" r="5"/></a><a href="#e100"><title>第 34 次 · 进入主线 · 167.7171 µs · #100</title><circle class="main" cx="911.6" cy="192.7" r="5"/></a><a href="#e103"><title>第 35 次 · 末次复核 · 406.4673 µs · #103</title><circle class="test" cx="936.8" cy="35.8" r="5"/></a><a href="#e105"><title>第 36 次 · 末次复核 · 153.6971 µs · #105</title><circle class="test" cx="962.0" cy="208.2" r="5"/></a></svg></div><p class="note">横轴为本次运行的调用次序，纵轴为时延（µs，对数刻度），越低越好。阶梯线按最终检查点回看主线最低时延，分支取舍发生在实验结束后。点击计时点查看证据。无效和缺测调用仍占预算。</p></section><section id="reviews"><h2>干预与学习</h2><details class="case"><summary>#14　部分参数未探索　<span class="tag">继续搜索</span></summary><p>工作层证据　<a href="#e3">#3</a>　<a href="#e6">#6</a>　<a href="#e9">#9</a>　<a href="#e12">#12</a></p><p>continue has higher estimated utility</p><details><summary>诊断、候选报价与审查意见</summary><pre>{
+  &quot;advice&quot;: {
+    &quot;agent&quot;: &quot;domain&quot;,
+    &quot;axes&quot;: [
+      &quot;m1024&quot;,
+      &quot;m8&quot;,
+      &quot;m128&quot;
+    ],
+    &quot;rationale&quot;: &quot;Test if separate categorical choices are needed.&quot;,
+    &quot;reference&quot;: 12
+  },
+  &quot;audit&quot;: {
+    &quot;agent&quot;: &quot;critic&quot;,
+    &quot;remaining&quot;: 30,
+    &quot;revisit&quot;: 0,
+    &quot;veto&quot;: {
+      &quot;density&quot;: &quot;few successful observations&quot;,
+      &quot;guard&quot;: &quot;no validity evidence&quot;
+    }
+  },
+  &quot;bids&quot;: [
+    {
+      &quot;hypothesis&quot;: &quot;An untried layout or a shared dispatch is more valuable than another neighborhood search.&quot;,
+      &quot;id&quot;: &quot;knowledge&quot;,
+      &quot;owner&quot;: &quot;domain&quot;,
+      &quot;patch&quot;: {
+        &quot;base&quot;: &quot;9a9fe3134c928cd37446&quot;,
+        &quot;changes&quot;: [
+          {
+            &quot;after&quot;: &quot;expert&quot;,
+            &quot;before&quot;: &quot;mutate&quot;,
+            &quot;path&quot;: &quot;nodes.0.op&quot;,
+            &quot;scope&quot;: &quot;search&quot;
+          }
+        ],
+        &quot;mode&quot;: &quot;swap&quot;,
+        &quot;request&quot;: null,
+        &quot;rollback&quot;: &quot;9a9fe3134c928cd37446&quot;,
+        &quot;target&quot;: &quot;bdde81783bdec9f12af6&quot;
+      },
+      &quot;posterior&quot;: [
+        3.0,
+        2.0
+      ],
+      &quot;program&quot;: {
+        &quot;nodes&quot;: [
+          {
+            &quot;count&quot;: 1,
+            &quot;op&quot;: &quot;expert&quot;,
+            &quot;parent&quot;: -1
+          }
+        ],
+        &quot;prompt&quot;: &quot;&quot;,
+        &quot;score&quot;: 0,
+        &quot;window&quot;: 64
+      },
+      &quot;sources&quot;: [
+        &quot;forgekernel&quot;,
+        &quot;simple&quot;
+      ],
+      &quot;utility&quot;: 0.5622836925124437,
+      &quot;version&quot;: &quot;bdde81783bdec9f12af6&quot;
+    },
+    {
+      &quot;hypothesis&quot;: &quot;The incumbent&#x27;s neighborhood is too small. Spend one action on an unconstrained restart.&quot;,
+      &quot;id&quot;: &quot;restart&quot;,
+      &quot;owner&quot;: &quot;search&quot;,
+      &quot;patch&quot;: {
+        &quot;base&quot;: &quot;9a9fe3134c928cd37446&quot;,
+        &quot;changes&quot;: [
+          {
+            &quot;after&quot;: &quot;random&quot;,
+            &quot;before&quot;: &quot;mutate&quot;,
+            &quot;path&quot;: &quot;nodes.0.op&quot;,
+            &quot;scope&quot;: &quot;search&quot;
+          }
+        ],
+        &quot;mode&quot;: &quot;swap&quot;,
+        &quot;request&quot;: null,
+        &quot;rollback&quot;: &quot;9a9fe3134c928cd37446&quot;,
+        &quot;target&quot;: &quot;e336e65a130e2f3bdb11&quot;
+      },
+      &quot;posterior&quot;: [
+        2.15,
+        2.8500000000000005
+      ],
+      &quot;program&quot;: {
+        &quot;nodes&quot;: [
+          {
+            &quot;count&quot;: 1,
+            &quot;op&quot;: &quot;random&quot;,
+            &quot;parent&quot;: -1
+          }
+        ],
+        &quot;prompt&quot;: &quot;&quot;,
+        &quot;score&quot;: 0,
+        &quot;window&quot;: 64
+      },
+      &quot;sources&quot;: [
+        &quot;simple&quot;,
+        &quot;teams&quot;
+      ],
+      &quot;utility&quot;: 0.4961306375783155,
+      &quot;version&quot;: &quot;e336e65a130e2f3bdb11&quot;
+    },
+    {
+      &quot;hypothesis&quot;: &quot;Link an explorer to a recombination worker and let the incumbent compete.&quot;,
+      &quot;id&quot;: &quot;combine&quot;,
+      &quot;owner&quot;: &quot;designer&quot;,
+      &quot;patch&quot;: {
+        &quot;base&quot;: &quot;9a9fe3134c928cd37446&quot;,
+        &quot;changes&quot;: [
+          {
+            &quot;after&quot;: [
+              &quot;+&quot;,
+              &quot;fit&quot;,
+              [
+                &quot;*&quot;,
+                0.15,
+                &quot;rarity&quot;
+              ]
+            ],
+            &quot;before&quot;: 0,
+            &quot;path&quot;: &quot;score&quot;,
+            &quot;scope&quot;: &quot;evolution&quot;
+          },
+          {
+            &quot;after&quot;: 4,
+            &quot;before&quot;: 1,
+            &quot;path&quot;: &quot;nodes.0.count&quot;,
+            &quot;scope&quot;: &quot;schedule&quot;
+          },
+          {
+            &quot;after&quot;: {
+              &quot;count&quot;: 4,
+              &quot;op&quot;: &quot;random&quot;,
+              &quot;parent&quot;: -1
+            },
+            &quot;before&quot;: null,
+            &quot;path&quot;: &quot;nodes.1&quot;,
+            &quot;scope&quot;: &quot;team&quot;
+          },
+          {
+            &quot;after&quot;: 4,
+            &quot;before&quot;: null,
+            &quot;path&quot;: &quot;nodes.1.count&quot;,
+            &quot;scope&quot;: &quot;schedule&quot;
+          },
+          {
+            &quot;after&quot;: -1,
+            &quot;before&quot;: null,
+            &quot;path&quot;: &quot;nodes.1.parent&quot;,
+            &quot;scope&quot;: &quot;topology&quot;
+          },
+          {
+            &quot;after&quot;: &quot;random&quot;,
+            &quot;before&quot;: null,
+            &quot;path&quot;: &quot;nodes.1.op&quot;,
+            &quot;scope&quot;: &quot;search&quot;
+          },
+          {
+            &quot;after&quot;: {
+              &quot;count&quot;: 4,
+              &quot;op&quot;: &quot;cross&quot;,
+              &quot;parent&quot;: 1
+            },
+            &quot;before&quot;: null,
+            &quot;path&quot;: &quot;nodes.2&quot;,
+            &quot;scope&quot;: &quot;team&quot;
+          },
+          {
+            &quot;after&quot;: 4,
+            &quot;before&quot;: null,
+            &quot;path&quot;: &quot;nodes.2.count&quot;,
+            &quot;scope&quot;: &quot;schedule&quot;
+          },
+          {
+            &quot;after&quot;: 1,
+            &quot;before&quot;: null,
+            &quot;path&quot;: &quot;nodes.2.parent&quot;,
+            &quot;scope&quot;: &quot;topology&quot;
+          },
+          {
+            &quot;after&quot;: &quot;cross&quot;,
+            &quot;before&quot;: null,
+            &quot;path&quot;: &quot;nodes.2.op&quot;,
+            &quot;scope&quot;: &quot;search&quot;
+          }
+        ],
+        &quot;mode&quot;: &quot;swap&quot;,
+        &quot;request&quot;: null,
+        &quot;rollback&quot;: &quot;9a9fe3134c928cd37446&quot;,
+        &quot;target&quot;: &quot;cc1a3d016150df44b779&quot;
+      },
+      &quot;posterior&quot;: [
+        2.6,
+        2.4
+      ],
+      &quot;program&quot;: {
+        &quot;nodes&quot;: [
+          {
+            &quot;count&quot;: 4,
+            &quot;op&quot;: &quot;mutate&quot;,
+            &quot;parent&quot;: -1
+          },
+          {
+            &quot;count&quot;: 4,
+            &quot;op&quot;: &quot;random&quot;,
+            &quot;parent&quot;: -1
+          },
+          {
+            &quot;count&quot;: 4,
+            &quot;op&quot;: &quot;cross&quot;,
+            &quot;parent&quot;: 1
+          }
+        ],
+        &quot;prompt&quot;: &quot;&quot;,
+        &quot;score&quot;: [
+          &quot;+&quot;,
+          &quot;fit&quot;,
+          [
+            &quot;*&quot;,
+            0.15,
+            &quot;rarity&quot;
+          ]
+        ],
+        &quot;window&quot;: 64
+      },
+      &quot;sources&quot;: [
+        &quot;aflow&quot;,
+        &quot;gdesigner&quot;,
+        &quot;teams&quot;
+      ],
+      &quot;utility&quot;: 0.5079864510578045,
+      &quot;version&quot;: &quot;cc1a3d016150df44b779&quot;
+    },
+    {
+      &quot;hypothesis&quot;: &quot;Observed knob interactions predict latency better than single-coordinate edits.&quot;,
+      &quot;id&quot;: &quot;induce&quot;,
+      &quot;owner&quot;: &quot;scientist&quot;,
+      &quot;patch&quot;: {
+        &quot;base&quot;: &quot;9a9fe3134c928cd37446&quot;,
+        &quot;changes&quot;: [
+          {
+            &quot;after&quot;: [
+              &quot;+&quot;,
+              [
+                &quot;+&quot;,
+                [
+                  &quot;+&quot;,
+                  [
+                    &quot;+&quot;,
+                    [
+                      &quot;+&quot;,
+                      [
+                        &quot;+&quot;,
+                        &quot;fit&quot;,
+                        [
+                          &quot;*&quot;,
+                          0.18,
+                          &quot;rarity&quot;
+                        ]
+                      ],
+                      [
+                        &quot;*&quot;,
+                        -0.14416,
+                        [
+                          &quot;*&quot;,
+                          [
+                            &quot;is&quot;,
+                            &quot;m1024&quot;,
+                            0
+                          ],
+                          [
+                            &quot;is&quot;,
+                            &quot;m128&quot;,
+                            0
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      &quot;*&quot;,
+                      -0.14416,
+                      [
+                        &quot;*&quot;,
+                        [
+                          &quot;is&quot;,
+                          &quot;m128&quot;,
+                          0
+                        ],
+                        [
+                          &quot;is&quot;,
+                          &quot;m8&quot;,
+                          0
+                        ]
+                      ]
+                    ]
+                  ],
+                  [
+                    &quot;*&quot;,
+                    -0.13907,
+                    [
+                      &quot;*&quot;,
+                      [
+                        &quot;is&quot;,
+                        &quot;m1024&quot;,
+                        0
+                      ],
+                      [
+                        &quot;is&quot;,
+                        &quot;m8&quot;,
+                        0
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  &quot;*&quot;,
+                  0.0786,
+                  [
+                    &quot;*&quot;,
+                    [
+                      &quot;is&quot;,
+                      &quot;m1024&quot;,
+                      0
+                    ],
+                    [
+                      &quot;is&quot;,
+                      &quot;m8&quot;,
+                      26
+                    ]
+                  ]
+                ]
+              ],
+              [
+                &quot;*&quot;,
+                0.05769,
+                [
+                  &quot;*&quot;,
+                  [
+                    &quot;is&quot;,
+                    &quot;m1024&quot;,
+                    0
+                  ],
+                  [
+                    &quot;is&quot;,
+                    &quot;m128&quot;,
+                    18
+                  ]
+                ]
+              ]
+            ],
+            &quot;before&quot;: 0,
+            &quot;path&quot;: &quot;score&quot;,
+            &quot;scope&quot;: &quot;evolution&quot;
+          },
+          {
+            &quot;after&quot;: {
+              &quot;count&quot;: 8,
+              &quot;op&quot;: &quot;random&quot;,
+              &quot;parent&quot;: -1
+            },
+            &quot;before&quot;: null,
+            &quot;path&quot;: &quot;nodes.1&quot;,
+            &quot;scope&quot;: &quot;team&quot;
+          },
+          {
+            &quot;after&quot;: 8,
+            &quot;before&quot;: null,
+            &quot;path&quot;: &quot;nodes.1.count&quot;,
+            &quot;scope&quot;: &quot;schedule&quot;
+          },
+          {
+            &quot;after&quot;: -1,
+            &quot;before&quot;: null,
+            &quot;path&quot;: &quot;nodes.1.parent&quot;,
+            &quot;scope&quot;: &quot;topology&quot;
+          },
+          {
+            &quot;after&quot;: &quot;random&quot;,
+            &quot;before&quot;: null,
+            &quot;path&quot;: &quot;nodes.1.op&quot;,
+            &quot;scope&quot;: &quot;search&quot;
+          }
+        ],
+        &quot;mode&quot;: &quot;swap&quot;,
+        &quot;request&quot;: null,
+        &quot;rollback&quot;: &quot;9a9fe3134c928cd37446&quot;,
+        &quot;target&quot;: &quot;80376e432f80279b2b71&quot;
+      },
+      &quot;posterior&quot;: [
+        2.75,
+        2.25
+      ],
+      &quot;program&quot;: {
+        &quot;nodes&quot;: [
+          {
+            &quot;count&quot;: 1,
+            &quot;op&quot;: &quot;mutate&quot;,
+            &quot;parent&quot;: -1
+          },
+          {
+            &quot;count&quot;: 8,
+            &quot;op&quot;: &quot;random&quot;,
+            &quot;parent&quot;: -1
+          }
+        ],
+        &quot;prompt&quot;: &quot;&quot;,
+        &quot;score&quot;: [
+          &quot;+&quot;,
+          [
+            &quot;+&quot;,
+            [
+              &quot;+&quot;,
+              [
+                &quot;+&quot;,
+                [
+                  &quot;+&quot;,
+                  [
+                    &quot;+&quot;,
+                    &quot;fit&quot;,
+                    [
+                      &quot;*&quot;,
+                      0.18,
+                      &quot;rarity&quot;
+                    ]
+                  ],
+                  [
+                    &quot;*&quot;,
+                    -0.14416,
+                    [
+                      &quot;*&quot;,
+                      [
+                        &quot;is&quot;,
+                        &quot;m1024&quot;,
+                        0
+                      ],
+                      [
+                        &quot;is&quot;,
+                        &quot;m128&quot;,
+                        0
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  &quot;*&quot;,
+                  -0.14416,
+                  [
+                    &quot;*&quot;,
+                    [
+                      &quot;is&quot;,
+                      &quot;m128&quot;,
+                      0
+                    ],
+                    [
+                      &quot;is&quot;,
+                      &quot;m8&quot;,
+                      0
+                    ]
+                  ]
+                ]
+              ],
+              [
+                &quot;*&quot;,
+                -0.13907,
+                [
+                  &quot;*&quot;,
+                  [
+                    &quot;is&quot;,
+                    &quot;m1024&quot;,
+                    0
+                  ],
+                  [
+                    &quot;is&quot;,
+                    &quot;m8&quot;,
+                    0
+                  ]
+                ]
+              ]
+            ],
+            [
+              &quot;*&quot;,
+              0.0786,
+              [
+                &quot;*&quot;,
+                [
+                  &quot;is&quot;,
+                  &quot;m1024&quot;,
+                  0
+                ],
+                [
+                  &quot;is&quot;,
+                  &quot;m8&quot;,
+                  26
+                ]
+              ]
+            ]
+          ],
+          [
+            &quot;*&quot;,
+            0.05769,
+            [
+              &quot;*&quot;,
+              [
+                &quot;is&quot;,
+                &quot;m1024&quot;,
+                0
+              ],
+              [
+                &quot;is&quot;,
+                &quot;m128&quot;,
+                18
+              ]
+            ]
+          ]
+        ],
+        &quot;window&quot;: 64
+      },
+      &quot;sources&quot;: [
+        &quot;gepa&quot;,
+        &quot;hyperagents&quot;,
+        &quot;metaharness&quot;
+      ],
+      &quot;utility&quot;: 0.5525974260686859,
+      &quot;version&quot;: &quot;80376e432f80279b2b71&quot;
+    },
+    {
+      &quot;hypothesis&quot;: &quot;Dislodge the incumbent on m1024 and measure marginal progress.&quot;,
+      &quot;id&quot;: &quot;probe&quot;,
+      &quot;owner&quot;: &quot;designer&quot;,
+      &quot;patch&quot;: {
+        &quot;base&quot;: &quot;9a9fe3134c928cd37446&quot;,
+        &quot;changes&quot;: [
+          {
+            &quot;after&quot;: 6,
+            &quot;before&quot;: 64,
+            &quot;path&quot;: &quot;window&quot;,
+            &quot;scope&quot;: &quot;memory&quot;
+          },
+          {
+            &quot;after&quot;: [
+              &quot;-&quot;,
+              [
+                &quot;+&quot;,
+                &quot;rarity&quot;,
+                [
+                  &quot;*&quot;,
+                  0.25,
+                  &quot;prior&quot;
+                ]
+              ],
+              [
+                &quot;is&quot;,
+                &quot;m1024&quot;,
+                0
+              ]
+            ],
+            &quot;before&quot;: 0,
+            &quot;path&quot;: &quot;score&quot;,
+            &quot;scope&quot;: &quot;evolution&quot;
+          },
+          {
+            &quot;after&quot;: 8,
+            &quot;before&quot;: 1,
+            &quot;path&quot;: &quot;nodes.0.count&quot;,
+            &quot;scope&quot;: &quot;schedule&quot;
+          }
+        ],
+        &quot;mode&quot;: &quot;swap&quot;,
+        &quot;request&quot;: null,
+        &quot;rollback&quot;: &quot;9a9fe3134c928cd37446&quot;,
+        &quot;target&quot;: &quot;26cb9835dfe05572e4fd&quot;
+      },
+      &quot;posterior&quot;: [
+        2.6500000000000004,
+        2.3499999999999996
+      ],
+      &quot;program&quot;: {
+        &quot;nodes&quot;: [
+          {
+            &quot;count&quot;: 8,
+            &quot;op&quot;: &quot;mutate&quot;,
+            &quot;parent&quot;: -1
+          }
+        ],
+        &quot;prompt&quot;: &quot;&quot;,
+        &quot;score&quot;: [
+          &quot;-&quot;,
+          [
+            &quot;+&quot;,
+            &quot;rarity&quot;,
+            [
+              &quot;*&quot;,
+              0.25,
+              &quot;prior&quot;
+            ]
+          ],
+          [
+            &quot;is&quot;,
+            &quot;m1024&quot;,
+            0
+          ]
+        ],
+        &quot;window&quot;: 6
+      },
+      &quot;sources&quot;: [
+        &quot;mass&quot;,
+        &quot;teams&quot;,
+        &quot;gepa&quot;
+      ],
+      &quot;utility&quot;: 0.5695151853908496,
+      &quot;version&quot;: &quot;26cb9835dfe05572e4fd&quot;
+    },
+    {
+      &quot;hypothesis&quot;: &quot;Replace the lead operator with mcts, preserving the rest of the graph.&quot;,
+      &quot;id&quot;: &quot;swap-mcts&quot;,
+      &quot;owner&quot;: &quot;search&quot;,
+      &quot;patch&quot;: {
+        &quot;base&quot;: &quot;9a9fe3134c928cd37446&quot;,
+        &quot;changes&quot;: [
+          {
+            &quot;after&quot;: &quot;mcts&quot;,
+            &quot;before&quot;: &quot;mutate&quot;,
+            &quot;path&quot;: &quot;nodes.0.op&quot;,
+            &quot;scope&quot;: &quot;search&quot;
+          }
+        ],
+        &quot;mode&quot;: &quot;swap&quot;,
+        &quot;request&quot;: {
+          &quot;base&quot;: &quot;9a9fe3134c928cd37446&quot;,
+          &quot;mode&quot;: &quot;swap&quot;,
+          &quot;node&quot;: 0,
+          &quot;search&quot;: &quot;mcts&quot;
+        },
+        &quot;rollback&quot;: &quot;9a9fe3134c928cd37446&quot;,
+        &quot;target&quot;: &quot;97c0dd748e4542931497&quot;
+      },
+      &quot;posterior&quot;: [
+        2.5,
+        2.5
+      ],
+      &quot;program&quot;: {
+        &quot;nodes&quot;: [
+          {
+            &quot;count&quot;: 1,
+            &quot;op&quot;: &quot;mcts&quot;,
+            &quot;parent&quot;: -1
+          }
+        ],
+        &quot;prompt&quot;: &quot;&quot;,
+        &quot;score&quot;: 0,
+        &quot;window&quot;: 64
+      },
+      &quot;sources&quot;: [
+        &quot;simple&quot;
+      ],
+      &quot;utility&quot;: 0.5166275943460086,
+      &quot;version&quot;: &quot;97c0dd748e4542931497&quot;
+    },
+    {
+      &quot;hypothesis&quot;: &quot;Replace the lead operator with greedy, preserving the rest of the graph.&quot;,
+      &quot;id&quot;: &quot;swap-greedy&quot;,
+      &quot;owner&quot;: &quot;search&quot;,
+      &quot;patch&quot;: {
+        &quot;base&quot;: &quot;9a9fe3134c928cd37446&quot;,
+        &quot;changes&quot;: [
+          {
+            &quot;after&quot;: &quot;greedy&quot;,
+            &quot;before&quot;: &quot;mutate&quot;,
+            &quot;path&quot;: &quot;nodes.0.op&quot;,
+            &quot;scope&quot;: &quot;search&quot;
+          }
+        ],
+        &quot;mode&quot;: &quot;swap&quot;,
+        &quot;request&quot;: {
+          &quot;base&quot;: &quot;9a9fe3134c928cd37446&quot;,
+          &quot;mode&quot;: &quot;swap&quot;,
+          &quot;node&quot;: 0,
+          &quot;search&quot;: &quot;greedy&quot;
+        },
+        &quot;rollback&quot;: &quot;9a9fe3134c928cd37446&quot;,
+        &quot;target&quot;: &quot;eacb4b9d57f639917480&quot;
+      },
+      &quot;posterior&quot;: [
+        2.5,
+        2.5
+      ],
+      &quot;program&quot;: {
+        &quot;nodes&quot;: [
+          {
+            &quot;count&quot;: 1,
+            &quot;op&quot;: &quot;greedy&quot;,
+            &quot;parent&quot;: -1
+          }
+        ],
+        &quot;prompt&quot;: &quot;&quot;,
+        &quot;score&quot;: 0,
+        &quot;window&quot;: 64
+      },
+      &quot;sources&quot;: [
+        &quot;simple&quot;
+      ],
+      &quot;utility&quot;: 0.4197849648402546,
+      &quot;version&quot;: &quot;eacb4b9d57f639917480&quot;
+    },
+    {
+      &quot;hypothesis&quot;: &quot;Replace the lead operator with anneal, preserving the rest of the graph.&quot;,
+      &quot;id&quot;: &quot;swap-anneal&quot;,
+      &quot;owner&quot;: &quot;search&quot;,
+      &quot;patch&quot;: {
+        &quot;base&quot;: &quot;9a9fe3134c928cd37446&quot;,
+        &quot;changes&quot;: [
+          {
+            &quot;after&quot;: &quot;anneal&quot;,
+            &quot;before&quot;: &quot;mutate&quot;,
+            &quot;path&quot;: &quot;nodes.0.op&quot;,
+            &quot;scope&quot;: &quot;search&quot;
+          }
+        ],
+        &quot;mode&quot;: &quot;swap&quot;,
+        &quot;request&quot;: {
+          &quot;base&quot;: &quot;9a9fe3134c928cd37446&quot;,
+          &quot;mode&quot;: &quot;swap&quot;,
+          &quot;node&quot;: 0,
+          &quot;search&quot;: &quot;anneal&quot;
+        },
+        &quot;rollback&quot;: &quot;9a9fe3134c928cd37446&quot;,
+        &quot;target&quot;: &quot;6767b922b9f3430adb2c&quot;
+      },
+      &quot;posterior&quot;: [
+        2.5,
+        2.5
+      ],
+      &quot;program&quot;: {
+        &quot;nodes&quot;: [
+          {
+            &quot;count&quot;: 1,
+            &quot;op&quot;: &quot;anneal&quot;,
+            &quot;parent&quot;: -1
+          }
+        ],
+        &quot;prompt&quot;: &quot;&quot;,
+        &quot;score&quot;: 0,
+        &quot;window&quot;: 64
+      },
+      &quot;sources&quot;: [
+        &quot;simple&quot;
+      ],
+      &quot;utility&quot;: 0.5677172727721271,
+      &quot;version&quot;: &quot;6767b922b9f3430adb2c&quot;
+    }
+  ],
+  &quot;checkpoint&quot;: 13,
+  &quot;decision&quot;: &quot;continue&quot;,
+  &quot;diagnosis&quot;: {
+    &quot;alternative&quot;: &quot;a profitable local refinement&quot;,
+    &quot;coverage&quot;: {
+      &quot;m1024&quot;: 0.018867924528301886,
+      &quot;m128&quot;: 0.05660377358490566,
+      &quot;m8&quot;: 0.03773584905660377
+    },
+    &quot;evidence&quot;: [
+      3,
+      6,
+      9,
+      12
+    ],
+    &quot;hypothesis&quot;: &quot;blind search axis&quot;,
+    &quot;invalid&quot;: 0,
+    &quot;primary&quot;: &quot;coverage&quot;,
+    &quot;request&quot;: [
+      &quot;probe an untouched axis&quot;
+    ],
+    &quot;sources&quot;: [
+      &quot;boxbox&quot;,
+      &quot;autosaddler&quot;,
+      &quot;cig&quot;
+    ]
+  },
+  &quot;keep&quot;: 0.596,
+  &quot;meta&quot;: &quot;4f53cda18c2baa0c0354&quot;,
+  &quot;panel&quot;: &quot;council&quot;,
+  &quot;plan&quot;: {
+    &quot;bridge&quot;: true,
+    &quot;calls&quot;: 16,
+    &quot;evidence&quot;: [
+      &quot;simple&quot;,
+      &quot;chill&quot;
+    ],
+    &quot;follow&quot;: 3,
+    &quot;horizon&quot;: 3,
+    &quot;margin&quot;: 0.01,
+    &quot;metric&quot;: &quot;area&quot;,
+    &quot;repeats&quot;: 2
+  },
+  &quot;reason&quot;: &quot;continue has higher estimated utility&quot;,
+  &quot;roster&quot;: [
+    &quot;designer&quot;,
+    &quot;domain&quot;,
+    &quot;scientist&quot;,
+    &quot;search&quot;
+  ],
+  &quot;sources&quot;: [
+    &quot;meta2&quot;,
+    &quot;hyperagents&quot;
+  ],
+  &quot;teams&quot;: {
+    &quot;council&quot;: {
+      &quot;failure&quot;: 1,
+      &quot;score&quot;: 0.4256481172028861,
+      &quot;success&quot;: 1
+    },
+    &quot;solo&quot;: {
+      &quot;failure&quot;: 1,
+      &quot;score&quot;: 0.3619616496883233,
+      &quot;success&quot;: 1
+    }
+  }
+}</pre></details></details><details class="case" open><summary>#24　部分参数未探索　<span class="tag">保留新机制</span></summary><p>工作层证据　<a href="#e9">#9</a>　<a href="#e12">#12</a>　<a href="#e16">#16</a>　<a href="#e19">#19</a>　<a href="#e22">#22</a></p><p><b>knowledge</b>　An untried layout or a shared dispatch is more valuable than another neighborhood search.</p><p class="note">参考机制　forgekernel / simple</p><p>整体或算法切换　·　search　·　council</p><details><summary>查看变更前后与回滚版本</summary><pre>{
+  &quot;base&quot;: &quot;9a9fe3134c928cd37446&quot;,
+  &quot;changes&quot;: [
+    {
+      &quot;after&quot;: &quot;expert&quot;,
+      &quot;before&quot;: &quot;mutate&quot;,
+      &quot;path&quot;: &quot;nodes.0.op&quot;,
+      &quot;scope&quot;: &quot;search&quot;
+    }
+  ],
+  &quot;mode&quot;: &quot;swap&quot;,
+  &quot;request&quot;: null,
+  &quot;rollback&quot;: &quot;9a9fe3134c928cd37446&quot;,
+  &quot;target&quot;: &quot;bdde81783bdec9f12af6&quot;
+}</pre></details><h3>实验 #25 · 平均对数改进 · 每臂 2 步</h3><p class="note">预设门槛 0.0100　处理结果为新机制。正数偏向新机制，对数差不等于整次任务的加速比。</p><p>总差 = 首步项 + 剩余项。移交臂共享新机制的第一次测量，之后由旧机制继续。首步项比较移交与旧机制，剩余项比较新机制与移交。</p><div class="scroll"><table><thead><tr><th>重复</th><th>旧机制</th><th>新机制</th><th>移交臂</th><th>总差</th><th>首步项</th><th>剩余项</th></tr></thead><tbody><tr><td>1</td><td>+0.0000<br><a href="#e29">#29</a> <a href="#e33">#33</a></td><td>+0.0105<br><a href="#e27">#27</a> <a href="#e35">#35</a></td><td>+0.0000<br><a href="#e27">#27</a> <a href="#e31">#31</a></td><td><b>+0.0105</b></td><td><b>+0.0000</b></td><td><b>+0.0105</b></td></tr><tr><td>2</td><td>+0.0000<br><a href="#e40">#40</a> <a href="#e42">#42</a></td><td>+0.0184<br><a href="#e38">#38</a> <a href="#e44">#44</a></td><td>+0.0000<br><a href="#e38">#38</a> <a href="#e46">#46</a></td><td><b>+0.0184</b></td><td><b>+0.0000</b></td><td><b>+0.0184</b></td></tr></tbody></table></div><details><summary>逐步时延曲线、随机种子与执行次序</summary><pre>[
+  {
+    &quot;curves&quot;: {
+      &quot;new&quot;: [
+        166.18248205680885,
+        162.74066420414448
+      ],
+      &quot;old&quot;: [
+        166.18248205680885,
+        166.18248205680885
+      ],
+      &quot;transfer&quot;: [
+        166.18248205680885,
+        166.18248205680885
+      ]
+    },
+    &quot;first&quot;: 0.0,
+    &quot;ids&quot;: {
+      &quot;new&quot;: [
+        27,
+        35
+      ],
+      &quot;old&quot;: [
+        29,
+        33
+      ],
+      &quot;transfer&quot;: [
+        27,
+        31
+      ]
+    },
+    &quot;invalid&quot;: {
+      &quot;new&quot;: 0,
+      &quot;old&quot;: 0,
+      &quot;transfer&quot;: 0
+    },
+    &quot;order&quot;: [
+      [
+        &quot;new&quot;,
+        &quot;old&quot;
+      ],
+      [
+        &quot;transfer&quot;,
+        &quot;old&quot;,
+        &quot;new&quot;
+      ]
+    ],
+    &quot;paths&quot;: {
+      &quot;new&quot;: [
+        {
+          &quot;m1024&quot;: 8,
+          &quot;m128&quot;: 8,
+          &quot;m8&quot;: 8
+        },
+        {
+          &quot;m1024&quot;: 3,
+          &quot;m128&quot;: 16,
+          &quot;m8&quot;: 50
+        }
+      ],
+      &quot;old&quot;: [
+        {
+          &quot;m1024&quot;: 27,
+          &quot;m128&quot;: 16,
+          &quot;m8&quot;: 26
+        },
+        {
+          &quot;m1024&quot;: 3,
+          &quot;m128&quot;: 16,
+          &quot;m8&quot;: 8
+        }
+      ],
+      &quot;transfer&quot;: [
+        {
+          &quot;m1024&quot;: 8,
+          &quot;m128&quot;: 8,
+          &quot;m8&quot;: 8
+        },
+        {
+          &quot;m1024&quot;: 3,
+          &quot;m128&quot;: 16,
+          &quot;m8&quot;: 8
+        }
+      ]
+    },
+    &quot;repeat&quot;: 0,
+    &quot;residual&quot;: 0.010464278718359355,
+    &quot;scores&quot;: {
+      &quot;new&quot;: 0.010464278718359355,
+      &quot;old&quot;: 0.0,
+      &quot;transfer&quot;: 0.0
+    },
+    &quot;seed&quot;: 3511726988,
+    &quot;total&quot;: 0.010464278718359355,
+    &quot;trial&quot;: 25
+  },
+  {
+    &quot;curves&quot;: {
+      &quot;new&quot;: [
+        166.18248205680885,
+        160.17408718329818
+      ],
+      &quot;old&quot;: [
+        166.18248205680885,
+        166.18248205680885
+      ],
+      &quot;transfer&quot;: [
+        166.18248205680885,
+        166.18248205680885
+      ]
+    },
+    &quot;first&quot;: 0.0,
+    &quot;ids&quot;: {
+      &quot;new&quot;: [
+        38,
+        44
+      ],
+      &quot;old&quot;: [
+        40,
+        42
+      ],
+      &quot;transfer&quot;: [
+        38,
+        46
+      ]
+    },
+    &quot;invalid&quot;: {
+      &quot;new&quot;: 0,
+      &quot;old&quot;: 0,
+      &quot;transfer&quot;: 0
+    },
+    &quot;order&quot;: [
+      [
+        &quot;new&quot;,
+        &quot;old&quot;
+      ],
+      [
+        &quot;old&quot;,
+        &quot;new&quot;,
+        &quot;transfer&quot;
+      ]
+    ],
+    &quot;paths&quot;: {
+      &quot;new&quot;: [
+        {
+          &quot;m1024&quot;: 29,
+          &quot;m128&quot;: 29,
+          &quot;m8&quot;: 29
+        },
+        {
+          &quot;m1024&quot;: 10,
+          &quot;m128&quot;: 16,
+          &quot;m8&quot;: 26
+        }
+      ],
+      &quot;old&quot;: [
+        {
+          &quot;m1024&quot;: 3,
+          &quot;m128&quot;: 43,
+          &quot;m8&quot;: 26
+        },
+        {
+          &quot;m1024&quot;: 14,
+          &quot;m128&quot;: 16,
+          &quot;m8&quot;: 26
+        }
+      ],
+      &quot;transfer&quot;: [
+        {
+          &quot;m1024&quot;: 29,
+          &quot;m128&quot;: 29,
+          &quot;m8&quot;: 29
+        },
+        {
+          &quot;m1024&quot;: 14,
+          &quot;m128&quot;: 16,
+          &quot;m8&quot;: 26
+        }
+      ]
+    },
+    &quot;repeat&quot;: 1,
+    &quot;residual&quot;: 0.018412602720766346,
+    &quot;scores&quot;: {
+      &quot;new&quot;: 0.018412602720766346,
+      &quot;old&quot;: 0.0,
+      &quot;transfer&quot;: 0.0
+    },
+    &quot;seed&quot;: 3841682227,
+    &quot;total&quot;: 0.018412602720766346,
+    &quot;trial&quot;: 25
+  }
+]</pre></details><details><summary>原机制与候选机制</summary><pre>{
+  &quot;old&quot;: {
+    &quot;nodes&quot;: [
+      {
+        &quot;count&quot;: 1,
+        &quot;op&quot;: &quot;mutate&quot;,
+        &quot;parent&quot;: -1
+      }
+    ],
+    &quot;prompt&quot;: &quot;&quot;,
+    &quot;score&quot;: 0,
+    &quot;window&quot;: 64
+  },
+  &quot;new&quot;: {
+    &quot;nodes&quot;: [
+      {
+        &quot;count&quot;: 1,
+        &quot;op&quot;: &quot;expert&quot;,
+        &quot;parent&quot;: -1
+      }
+    ],
+    &quot;prompt&quot;: &quot;&quot;,
+    &quot;score&quot;: 0,
+    &quot;window&quot;: 64
+  }
+}</pre></details><h3>后续检查</h3><h3>实验 #49 · 终点对数改进 · 每臂 3 步</h3><p class="note">预设门槛 0.0100　处理结果为新机制。正数偏向新机制，对数差不等于整次任务的加速比。</p><div class="scroll"><table><thead><tr><th>重复</th><th>旧机制</th><th>新机制</th><th>总差</th></tr></thead><tbody><tr><td>1</td><td>+0.0000<br><a href="#e53">#53</a> <a href="#e57">#57</a> <a href="#e61">#61</a></td><td>+0.0572<br><a href="#e51">#51</a> <a href="#e55">#55</a> <a href="#e59">#59</a></td><td><b>+0.0572</b></td></tr></tbody></table></div><details><summary>逐步时延曲线、随机种子与执行次序</summary><pre>[
+  {
+    &quot;curves&quot;: {
+      &quot;new&quot;: [
+        162.74066420414448,
+        153.697123723197,
+        153.697123723197
+      ],
+      &quot;old&quot;: [
+        162.74066420414448,
+        162.74066420414448,
+        162.74066420414448
+      ]
+    },
+    &quot;ids&quot;: {
+      &quot;new&quot;: [
+        51,
+        55,
+        59
+      ],
+      &quot;old&quot;: [
+        53,
+        57,
+        61
+      ]
+    },
+    &quot;invalid&quot;: {
+      &quot;new&quot;: 0,
+      &quot;old&quot;: 0
+    },
+    &quot;order&quot;: [
+      [
+        &quot;new&quot;,
+        &quot;old&quot;
+      ],
+      [
+        &quot;new&quot;,
+        &quot;old&quot;
+      ],
+      [
+        &quot;new&quot;,
+        &quot;old&quot;
+      ]
+    ],
+    &quot;paths&quot;: {
+      &quot;new&quot;: [
+        {
+          &quot;m1024&quot;: 37,
+          &quot;m128&quot;: 37,
+          &quot;m8&quot;: 37
+        },
+        {
+          &quot;m1024&quot;: 3,
+          &quot;m128&quot;: 16,
+          &quot;m8&quot;: 4
+        },
+        {
+          &quot;m1024&quot;: 50,
+          &quot;m128&quot;: 50,
+          &quot;m8&quot;: 50
+        }
+      ],
+      &quot;old&quot;: [
+        {
+          &quot;m1024&quot;: 3,
+          &quot;m128&quot;: 16,
+          &quot;m8&quot;: 8
+        },
+        {
+          &quot;m1024&quot;: 37,
+          &quot;m128&quot;: 16,
+          &quot;m8&quot;: 50
+        },
+        {
+          &quot;m1024&quot;: 19,
+          &quot;m128&quot;: 16,
+          &quot;m8&quot;: 50
+        }
+      ]
+    },
+    &quot;repeat&quot;: 0,
+    &quot;scores&quot;: {
+      &quot;new&quot;: 0.05717397985008343,
+      &quot;old&quot;: 0.0
+    },
+    &quot;seed&quot;: 1614455199,
+    &quot;total&quot;: 0.05717397985008343,
+    &quot;trial&quot;: 49
+  }
+]</pre></details><p>下次评议前至少执行 2 步常规搜索。　经验指纹 <code>857adbbbce5ee14c6cef</code></p><details><summary>诊断、候选报价与审查意见</summary><pre>{
+  &quot;advice&quot;: {
+    &quot;agent&quot;: &quot;domain&quot;,
+    &quot;axes&quot;: [
+      &quot;m8&quot;,
+      &quot;m1024&quot;,
+      &quot;m128&quot;
+    ],
+    &quot;rationale&quot;: &quot;Test if separate categorical choices are needed.&quot;,
+    &quot;reference&quot;: 22
+  },
+  &quot;audit&quot;: {
+    &quot;agent&quot;: &quot;critic&quot;,
+    &quot;remaining&quot;: 27,
+    &quot;revisit&quot;: 0,
+    &quot;veto&quot;: {
+      &quot;guard&quot;: &quot;no validity evidence&quot;
+    }
+  },
+  &quot;bids&quot;: [
+    {
+      &quot;hypothesis&quot;: &quot;An untried layout or a shared dispatch is more valuable than another neighborhood search.&quot;,
+      &quot;id&quot;: &quot;knowledge&quot;,
+      &quot;owner&quot;: &quot;domain&quot;,
+      &quot;patch&quot;: {
+        &quot;base&quot;: &quot;9a9fe3134c928cd37446&quot;,
+        &quot;changes&quot;: [
+          {
+            &quot;after&quot;: &quot;expert&quot;,
+            &quot;before&quot;: &quot;mutate&quot;,
+            &quot;path&quot;: &quot;nodes.0.op&quot;,
+            &quot;scope&quot;: &quot;search&quot;
+          }
+        ],
+        &quot;mode&quot;: &quot;swap&quot;,
+        &quot;request&quot;: null,
+        &quot;rollback&quot;: &quot;9a9fe3134c928cd37446&quot;,
+        &quot;target&quot;: &quot;bdde81783bdec9f12af6&quot;
+      },
+      &quot;posterior&quot;: [
+        3.0,
+        2.0
+      ],
+      &quot;program&quot;: {
+        &quot;nodes&quot;: [
+          {
+            &quot;count&quot;: 1,
+            &quot;op&quot;: &quot;expert&quot;,
+            &quot;parent&quot;: -1
+          }
+        ],
+        &quot;prompt&quot;: &quot;&quot;,
+        &quot;score&quot;: 0,
+        &quot;window&quot;: 64
+      },
+      &quot;sources&quot;: [
+        &quot;forgekernel&quot;,
+        &quot;simple&quot;
+      ],
+      &quot;utility&quot;: 0.6359283440863723,
+      &quot;version&quot;: &quot;bdde81783bdec9f12af6&quot;
+    },
+    {
+      &quot;hypothesis&quot;: &quot;The incumbent&#x27;s neighborhood is too small. Spend one action on an unconstrained restart.&quot;,
+      &quot;id&quot;: &quot;restart&quot;,
+      &quot;owner&quot;: &quot;search&quot;,
+      &quot;patch&quot;: {
+        &quot;base&quot;: &quot;9a9fe3134c928cd37446&quot;,
+        &quot;changes&quot;: [
+          {
+            &quot;after&quot;: &quot;random&quot;,
+            &quot;before&quot;: &quot;mutate&quot;,
+            &quot;path&quot;: &quot;nodes.0.op&quot;,
+            &quot;scope&quot;: &quot;search&quot;
+          }
+        ],
+        &quot;mode&quot;: &quot;swap&quot;,
+        &quot;request&quot;: null,
+        &quot;rollback&quot;: &quot;9a9fe3134c928cd37446&quot;,
+        &quot;target&quot;: &quot;e336e65a130e2f3bdb11&quot;
+      },
+      &quot;posterior&quot;: [
+        2.15,
+        2.8500000000000005
+      ],
+      &quot;program&quot;: {
+        &quot;nodes&quot;: [
+          {
+            &quot;count&quot;: 1,
+            &quot;op&quot;: &quot;random&quot;,
+            &quot;parent&quot;: -1
+          }
+        ],
+        &quot;prompt&quot;: &quot;&quot;,
+        &quot;score&quot;: 0,
+        &quot;window&quot;: 64
+      },
+      &quot;sources&quot;: [
+        &quot;simple&quot;,
+        &quot;teams&quot;
+      ],
+      &quot;utility&quot;: 0.5317766134309647,
+      &quot;version&quot;: &quot;e336e65a130e2f3bdb11&quot;
+    },
+    {
+      &quot;hypothesis&quot;: &quot;Link an explorer to a recombination worker and let the incumbent compete.&quot;,
+      &quot;id&quot;: &quot;combine&quot;,
+      &quot;owner&quot;: &quot;designer&quot;,
+      &quot;patch&quot;: {
+        &quot;base&quot;: &quot;9a9fe3134c928cd37446&quot;,
+        &quot;changes&quot;: [
+          {
+            &quot;after&quot;: [
+              &quot;+&quot;,
+              &quot;fit&quot;,
+              [
+                &quot;*&quot;,
+                0.15,
+                &quot;rarity&quot;
+              ]
+            ],
+            &quot;before&quot;: 0,
+            &quot;path&quot;: &quot;score&quot;,
+            &quot;scope&quot;: &quot;evolution&quot;
+          },
+          {
+            &quot;after&quot;: 4,
+            &quot;before&quot;: 1,
+            &quot;path&quot;: &quot;nodes.0.count&quot;,
+            &quot;scope&quot;: &quot;schedule&quot;
+          },
+          {
+            &quot;after&quot;: {
+              &quot;count&quot;: 4,
+              &quot;op&quot;: &quot;random&quot;,
+              &quot;parent&quot;: -1
+            },
+            &quot;before&quot;: null,
+            &quot;path&quot;: &quot;nodes.1&quot;,
+            &quot;scope&quot;: &quot;team&quot;
+          },
+          {
+            &quot;after&quot;: 4,
+            &quot;before&quot;: null,
+            &quot;path&quot;: &quot;nodes.1.count&quot;,
+            &quot;scope&quot;: &quot;schedule&quot;
+          },
+          {
+            &quot;after&quot;: -1,
+            &quot;before&quot;: null,
+            &quot;path&quot;: &quot;nodes.1.parent&quot;,
+            &quot;scope&quot;: &quot;topology&quot;
+          },
+          {
+            &quot;after&quot;: &quot;random&quot;,
+            &quot;before&quot;: null,
+            &quot;path&quot;: &quot;nodes.1.op&quot;,
+            &quot;scope&quot;: &quot;search&quot;
+          },
+          {
+            &quot;after&quot;: {
+              &quot;count&quot;: 4,
+              &quot;op&quot;: &quot;cross&quot;,
+              &quot;parent&quot;: 1
+            },
+            &quot;before&quot;: null,
+            &quot;path&quot;: &quot;nodes.2&quot;,
+            &quot;scope&quot;: &quot;team&quot;
+          },
+          {
+            &quot;after&quot;: 4,
+            &quot;before&quot;: null,
+            &quot;path&quot;: &quot;nodes.2.count&quot;,
+            &quot;scope&quot;: &quot;schedule&quot;
+          },
+          {
+            &quot;after&quot;: 1,
+            &quot;before&quot;: null,
+            &quot;path&quot;: &quot;nodes.2.parent&quot;,
+            &quot;scope&quot;: &quot;topology&quot;
+          },
+          {
+            &quot;after&quot;: &quot;cross&quot;,
+            &quot;before&quot;: null,
+            &quot;path&quot;: &quot;nodes.2.op&quot;,
+            &quot;scope&quot;: &quot;search&quot;
+          }
+        ],
+        &quot;mode&quot;: &quot;swap&quot;,
+        &quot;request&quot;: null,
+        &quot;rollback&quot;: &quot;9a9fe3134c928cd37446&quot;,
+        &quot;target&quot;: &quot;cc1a3d016150df44b779&quot;
+      },
+      &quot;posterior&quot;: [
+        2.6,
+        2.4
+      ],
+      &quot;program&quot;: {
+        &quot;nodes&quot;: [
+          {
+            &quot;count&quot;: 4,
+            &quot;op&quot;: &quot;mutate&quot;,
+            &quot;parent&quot;: -1
+          },
+          {
+            &quot;count&quot;: 4,
+            &quot;op&quot;: &quot;random&quot;,
+            &quot;parent&quot;: -1
+          },
+          {
+            &quot;count&quot;: 4,
+            &quot;op&quot;: &quot;cross&quot;,
+            &quot;parent&quot;: 1
+          }
+        ],
+        &quot;prompt&quot;: &quot;&quot;,
+        &quot;score&quot;: [
+          &quot;+&quot;,
+          &quot;fit&quot;,
+          [
+            &quot;*&quot;,
+            0.15,
+            &quot;rarity&quot;
+          ]
+        ],
+        &quot;window&quot;: 64
+      },
+      &quot;sources&quot;: [
+        &quot;aflow&quot;,
+        &quot;gdesigner&quot;,
+        &quot;teams&quot;
+      ],
+      &quot;utility&quot;: 0.4665493802151406,
+      &quot;version&quot;: &quot;cc1a3d016150df44b779&quot;
+    },
+    {
+      &quot;hypothesis&quot;: &quot;Observed knob interactions predict latency better than single-coordinate edits.&quot;,
+      &quot;id&quot;: &quot;induce&quot;,
+      &quot;owner&quot;: &quot;scientist&quot;,
+      &quot;patch&quot;: {
+        &quot;base&quot;: &quot;9a9fe3134c928cd37446&quot;,
+        &quot;changes&quot;: [
+          {
+            &quot;after&quot;: [
+              &quot;+&quot;,
+              [
+                &quot;+&quot;,
+                [
+                  &quot;+&quot;,
+                  [
+                    &quot;+&quot;,
+                    [
+                      &quot;+&quot;,
+                      [
+                        &quot;+&quot;,
+                        &quot;fit&quot;,
+                        [
+                          &quot;*&quot;,
+                          0.18,
+                          &quot;rarity&quot;
+                        ]
+                      ],
+                      [
+                        &quot;*&quot;,
+                        -0.22561,
+                        [
+                          &quot;*&quot;,
+                          [
+                            &quot;is&quot;,
+                            &quot;m1024&quot;,
+                            0
+                          ],
+                          [
+                            &quot;is&quot;,
+                            &quot;m8&quot;,
+                            0
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      &quot;*&quot;,
+                      -0.20185,
+                      [
+                        &quot;*&quot;,
+                        [
+                          &quot;is&quot;,
+                          &quot;m1024&quot;,
+                          0
+                        ],
+                        [
+                          &quot;is&quot;,
+                          &quot;m128&quot;,
+                          0
+                        ]
+                      ]
+                    ]
+                  ],
+                  [
+                    &quot;*&quot;,
+                    -0.20185,
+                    [
+                      &quot;*&quot;,
+                      [
+                        &quot;is&quot;,
+                        &quot;m128&quot;,
+                        0
+                      ],
+                      [
+                        &quot;is&quot;,
+                        &quot;m8&quot;,
+                        0
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  &quot;*&quot;,
+                  0.1432,
+                  [
+                    &quot;*&quot;,
+                    [
+                      &quot;is&quot;,
+                      &quot;m1024&quot;,
+                      3
+                    ],
+                    [
+                      &quot;is&quot;,
+                      &quot;m8&quot;,
+                      26
+                    ]
+                  ]
+                ]
+              ],
+              [
+                &quot;*&quot;,
+                -0.09896,
+                [
+                  &quot;*&quot;,
+                  [
+                    &quot;is&quot;,
+                    &quot;m128&quot;,
+                    37
+                  ],
+                  [
+                    &quot;is&quot;,
+                    &quot;m8&quot;,
+                    0
+                  ]
+                ]
+              ]
+            ],
+            &quot;before&quot;: 0,
+            &quot;path&quot;: &quot;score&quot;,
+            &quot;scope&quot;: &quot;evolution&quot;
+          },
+          {
+            &quot;after&quot;: {
+              &quot;count&quot;: 8,
+              &quot;op&quot;: &quot;random&quot;,
+              &quot;parent&quot;: -1
+            },
+            &quot;before&quot;: null,
+            &quot;path&quot;: &quot;nodes.1&quot;,
+            &quot;scope&quot;: &quot;team&quot;
+          },
+          {
+            &quot;after&quot;: 8,
+            &quot;before&quot;: null,
+            &quot;path&quot;: &quot;nodes.1.count&quot;,
+            &quot;scope&quot;: &quot;schedule&quot;
+          },
+          {
+            &quot;after&quot;: -1,
+            &quot;before&quot;: null,
+            &quot;path&quot;: &quot;nodes.1.parent&quot;,
+            &quot;scope&quot;: &quot;topology&quot;
+          },
+          {
+            &quot;after&quot;: &quot;random&quot;,
+            &quot;before&quot;: null,
+            &quot;path&quot;: &quot;nodes.1.op&quot;,
+            &quot;scope&quot;: &quot;search&quot;
+          }
+        ],
+        &quot;mode&quot;: &quot;swap&quot;,
+        &quot;request&quot;: null,
+        &quot;rollback&quot;: &quot;9a9fe3134c928cd37446&quot;,
+        &quot;target&quot;: &quot;d1f1b049fd3c94ad9043&quot;
+      },
+      &quot;posterior&quot;: [
+        2.75,
+        2.25
+      ],
+      &quot;program&quot;: {
+        &quot;nodes&quot;: [
+          {
+            &quot;count&quot;: 1,
+            &quot;op&quot;: &quot;mutate&quot;,
+            &quot;parent&quot;: -1
+          },
+          {
+            &quot;count&quot;: 8,
+            &quot;op&quot;: &quot;random&quot;,
+            &quot;parent&quot;: -1
+          }
+        ],
+        &quot;prompt&quot;: &quot;&quot;,
+        &quot;score&quot;: [
+          &quot;+&quot;,
+          [
+            &quot;+&quot;,
+            [
+              &quot;+&quot;,
+              [
+                &quot;+&quot;,
+                [
+                  &quot;+&quot;,
+                  [
+                    &quot;+&quot;,
+                    &quot;fit&quot;,
+                    [
+                      &quot;*&quot;,
+                      0.18,
+                      &quot;rarity&quot;
+                    ]
+                  ],
+                  [
+                    &quot;*&quot;,
+                    -0.22561,
+                    [
+                      &quot;*&quot;,
+                      [
+                        &quot;is&quot;,
+                        &quot;m1024&quot;,
+                        0
+                      ],
+                      [
+                        &quot;is&quot;,
+                        &quot;m8&quot;,
+                        0
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  &quot;*&quot;,
+                  -0.20185,
+                  [
+                    &quot;*&quot;,
+                    [
+                      &quot;is&quot;,
+                      &quot;m1024&quot;,
+                      0
+                    ],
+                    [
+                      &quot;is&quot;,
+                      &quot;m128&quot;,
+                      0
+                    ]
+                  ]
+                ]
+              ],
+              [
+                &quot;*&quot;,
+                -0.20185,
+                [
+                  &quot;*&quot;,
+                  [
+                    &quot;is&quot;,
+                    &quot;m128&quot;,
+                    0
+                  ],
+                  [
+                    &quot;is&quot;,
+                    &quot;m8&quot;,
+                    0
+                  ]
+                ]
+              ]
+            ],
+            [
+              &quot;*&quot;,
+              0.1432,
+              [
+                &quot;*&quot;,
+                [
+                  &quot;is&quot;,
+                  &quot;m1024&quot;,
+                  3
+                ],
+                [
+                  &quot;is&quot;,
+                  &quot;m8&quot;,
+                  26
+                ]
+              ]
+            ]
+          ],
+          [
+            &quot;*&quot;,
+            -0.09896,
+            [
+              &quot;*&quot;,
+              [
+                &quot;is&quot;,
+                &quot;m128&quot;,
+                37
+              ],
+              [
+                &quot;is&quot;,
+                &quot;m8&quot;,
+                0
+              ]
+            ]
+          ]
+        ],
+        &quot;window&quot;: 64
+      },
+      &quot;sources&quot;: [
+        &quot;gepa&quot;,
+        &quot;hyperagents&quot;,
+        &quot;metaharness&quot;
+      ],
+      &quot;utility&quot;: 0.49444493501097364,
+      &quot;version&quot;: &quot;d1f1b049fd3c94ad9043&quot;
+    },
+    {
+      &quot;hypothesis&quot;: &quot;Dislodge the incumbent on m8 and measure marginal progress.&quot;,
+      &quot;id&quot;: &quot;probe&quot;,
+      &quot;owner&quot;: &quot;designer&quot;,
+      &quot;patch&quot;: {
+        &quot;base&quot;: &quot;9a9fe3134c928cd37446&quot;,
+        &quot;changes&quot;: [
+          {
+            &quot;after&quot;: 7,
+            &quot;before&quot;: 64,
+            &quot;path&quot;: &quot;window&quot;,
+            &quot;scope&quot;: &quot;memory&quot;
+          },
+          {
+            &quot;after&quot;: [
+              &quot;-&quot;,
+              [
+                &quot;+&quot;,
+                &quot;rarity&quot;,
+                [
+                  &quot;*&quot;,
+                  0.25,
+                  &quot;prior&quot;
+                ]
+              ],
+              [
+                &quot;is&quot;,
+                &quot;m8&quot;,
+                26
+              ]
+            ],
+            &quot;before&quot;: 0,
+            &quot;path&quot;: &quot;score&quot;,
+            &quot;scope&quot;: &quot;evolution&quot;
+          },
+          {
+            &quot;after&quot;: 8,
+            &quot;before&quot;: 1,
+            &quot;path&quot;: &quot;nodes.0.count&quot;,
+            &quot;scope&quot;: &quot;schedule&quot;
+          }
+        ],
+        &quot;mode&quot;: &quot;swap&quot;,
+        &quot;request&quot;: null,
+        &quot;rollback&quot;: &quot;9a9fe3134c928cd37446&quot;,
+        &quot;target&quot;: &quot;1e942b59e5175a1a41b1&quot;
+      },
+      &quot;posterior&quot;: [
+        2.6500000000000004,
+        2.3499999999999996
+      ],
+      &quot;program&quot;: {
+        &quot;nodes&quot;: [
+          {
+            &quot;count&quot;: 8,
+            &quot;op&quot;: &quot;mutate&quot;,
+            &quot;parent&quot;: -1
+          }
+        ],
+        &quot;prompt&quot;: &quot;&quot;,
+        &quot;score&quot;: [
+          &quot;-&quot;,
+          [
+            &quot;+&quot;,
+            &quot;rarity&quot;,
+            [
+              &quot;*&quot;,
+              0.25,
+              &quot;prior&quot;
+            ]
+          ],
+          [
+            &quot;is&quot;,
+            &quot;m8&quot;,
+            26
+          ]
+        ],
+        &quot;window&quot;: 7
+      },
+      &quot;sources&quot;: [
+        &quot;mass&quot;,
+        &quot;teams&quot;,
+        &quot;gepa&quot;
+      ],
+      &quot;utility&quot;: 0.5804221044479261,
+      &quot;version&quot;: &quot;1e942b59e5175a1a41b1&quot;
+    },
+    {
+      &quot;hypothesis&quot;: &quot;Replace the lead operator with mcts, preserving the rest of the graph.&quot;,
+      &quot;id&quot;: &quot;swap-mcts&quot;,
+      &quot;owner&quot;: &quot;search&quot;,
+      &quot;patch&quot;: {
+        &quot;base&quot;: &quot;9a9fe3134c928cd37446&quot;,
+        &quot;changes&quot;: [
+          {
+            &quot;after&quot;: &quot;mcts&quot;,
+            &quot;before&quot;: &quot;mutate&quot;,
+            &quot;path&quot;: &quot;nodes.0.op&quot;,
+            &quot;scope&quot;: &quot;search&quot;
+          }
+        ],
+        &quot;mode&quot;: &quot;swap&quot;,
+        &quot;request&quot;: {
+          &quot;base&quot;: &quot;9a9fe3134c928cd37446&quot;,
+          &quot;mode&quot;: &quot;swap&quot;,
+          &quot;node&quot;: 0,
+          &quot;search&quot;: &quot;mcts&quot;
+        },
+        &quot;rollback&quot;: &quot;9a9fe3134c928cd37446&quot;,
+        &quot;target&quot;: &quot;97c0dd748e4542931497&quot;
+      },
+      &quot;posterior&quot;: [
+        2.5,
+        2.5
+      ],
+      &quot;program&quot;: {
+        &quot;nodes&quot;: [
+          {
+            &quot;count&quot;: 1,
+            &quot;op&quot;: &quot;mcts&quot;,
+            &quot;parent&quot;: -1
+          }
+        ],
+        &quot;prompt&quot;: &quot;&quot;,
+        &quot;score&quot;: 0,
+        &quot;window&quot;: 64
+      },
+      &quot;sources&quot;: [
+        &quot;simple&quot;
+      ],
+      &quot;utility&quot;: 0.5503506717801956,
+      &quot;version&quot;: &quot;97c0dd748e4542931497&quot;
+    },
+    {
+      &quot;hypothesis&quot;: &quot;Replace the lead operator with greedy, preserving the rest of the graph.&quot;,
+      &quot;id&quot;: &quot;swap-greedy&quot;,
+      &quot;owner&quot;: &quot;search&quot;,
+      &quot;patch&quot;: {
+        &quot;base&quot;: &quot;9a9fe3134c928cd37446&quot;,
+        &quot;changes&quot;: [
+          {
+            &quot;after&quot;: &quot;greedy&quot;,
+            &quot;before&quot;: &quot;mutate&quot;,
+            &quot;path&quot;: &quot;nodes.0.op&quot;,
+            &quot;scope&quot;: &quot;search&quot;
+          }
+        ],
+        &quot;mode&quot;: &quot;swap&quot;,
+        &quot;request&quot;: {
+          &quot;base&quot;: &quot;9a9fe3134c928cd37446&quot;,
+          &quot;mode&quot;: &quot;swap&quot;,
+          &quot;node&quot;: 0,
+          &quot;search&quot;: &quot;greedy&quot;
+        },
+        &quot;rollback&quot;: &quot;9a9fe3134c928cd37446&quot;,
+        &quot;target&quot;: &quot;eacb4b9d57f639917480&quot;
+      },
+      &quot;posterior&quot;: [
+        2.5,
+        2.5
+      ],
+      &quot;program&quot;: {
+        &quot;nodes&quot;: [
+          {
+            &quot;count&quot;: 1,
+            &quot;op&quot;: &quot;greedy&quot;,
+            &quot;parent&quot;: -1
+          }
+        ],
+        &quot;prompt&quot;: &quot;&quot;,
+        &quot;score&quot;: 0,
+        &quot;window&quot;: 64
+      },
+      &quot;sources&quot;: [
+        &quot;simple&quot;
+      ],
+      &quot;utility&quot;: 0.47043155957874383,
+      &quot;version&quot;: &quot;eacb4b9d57f639917480&quot;
+    },
+    {
+      &quot;hypothesis&quot;: &quot;Replace the lead operator with anneal, preserving the rest of the graph.&quot;,
+      &quot;id&quot;: &quot;swap-anneal&quot;,
+      &quot;owner&quot;: &quot;search&quot;,
+      &quot;patch&quot;: {
+        &quot;base&quot;: &quot;9a9fe3134c928cd37446&quot;,
+        &quot;changes&quot;: [
+          {
+            &quot;after&quot;: &quot;anneal&quot;,
+            &quot;before&quot;: &quot;mutate&quot;,
+            &quot;path&quot;: &quot;nodes.0.op&quot;,
+            &quot;scope&quot;: &quot;search&quot;
+          }
+        ],
+        &quot;mode&quot;: &quot;swap&quot;,
+        &quot;request&quot;: {
+          &quot;base&quot;: &quot;9a9fe3134c928cd37446&quot;,
+          &quot;mode&quot;: &quot;swap&quot;,
+          &quot;node&quot;: 0,
+          &quot;search&quot;: &quot;anneal&quot;
+        },
+        &quot;rollback&quot;: &quot;9a9fe3134c928cd37446&quot;,
+        &quot;target&quot;: &quot;6767b922b9f3430adb2c&quot;
+      },
+      &quot;posterior&quot;: [
+        2.5,
+        2.5
+      ],
+      &quot;program&quot;: {
+        &quot;nodes&quot;: [
+          {
+            &quot;count&quot;: 1,
+            &quot;op&quot;: &quot;anneal&quot;,
+            &quot;parent&quot;: -1
+          }
+        ],
+        &quot;prompt&quot;: &quot;&quot;,
+        &quot;score&quot;: 0,
+        &quot;window&quot;: 64
+      },
+      &quot;sources&quot;: [
+        &quot;simple&quot;
+      ],
+      &quot;utility&quot;: 0.39793458183802594,
+      &quot;version&quot;: &quot;6767b922b9f3430adb2c&quot;
+    }
+  ],
+  &quot;checkpoint&quot;: 23,
+  &quot;decision&quot;: &quot;challenge&quot;,
+  &quot;diagnosis&quot;: {
+    &quot;alternative&quot;: &quot;a profitable local refinement&quot;,
+    &quot;coverage&quot;: {
+      &quot;m1024&quot;: 0.05660377358490566,
+      &quot;m128&quot;: 0.07547169811320754,
+      &quot;m8&quot;: 0.03773584905660377
+    },
+    &quot;evidence&quot;: [
+      9,
+      12,
+      16,
+      19,
+      22
+    ],
+    &quot;hypothesis&quot;: &quot;blind search axis&quot;,
+    &quot;invalid&quot;: 0,
+    &quot;primary&quot;: &quot;coverage&quot;,
+    &quot;request&quot;: [
+      &quot;probe an untouched axis&quot;
+    ],
+    &quot;sources&quot;: [
+      &quot;boxbox&quot;,
+      &quot;autosaddler&quot;,
+      &quot;cig&quot;
+    ]
+  },
+  &quot;keep&quot;: 0.4785108715790283,
+  &quot;meta&quot;: &quot;4f53cda18c2baa0c0354&quot;,
+  &quot;panel&quot;: &quot;council&quot;,
+  &quot;plan&quot;: {
+    &quot;bridge&quot;: true,
+    &quot;calls&quot;: 10,
+    &quot;evidence&quot;: [
+      &quot;simple&quot;,
+      &quot;chill&quot;
+    ],
+    &quot;follow&quot;: 3,
+    &quot;horizon&quot;: 2,
+    &quot;margin&quot;: 0.01,
+    &quot;metric&quot;: &quot;area&quot;,
+    &quot;repeats&quot;: 2
+  },
+  &quot;research&quot;: [
+    {
+      &quot;caveat&quot;: &quot;硬件和形状限定经验适用范围。换代要超过噪声，原始验收基准仍需保留。&quot;,
+      &quot;finding&quot;: &quot;从参考实现的硬件行为提炼知识，将同时通过正确性和性能验证的候选作为下一代参考。&quot;,
+      &quot;id&quot;: &quot;forgekernel&quot;
+    },
+    {
+      &quot;caveat&quot;: &quot;结论有任务边界。比较算法时固定知识、候选空间和预算，另测选择偏差。&quot;,
+      &quot;finding&quot;: &quot;在论文考察的任务中，简单搜索具竞争力。领域知识和空间会影响结果，高方差下可逐级扩充验证。&quot;,
+      &quot;id&quot;: &quot;simple&quot;
+    }
+  ],
+  &quot;roster&quot;: [
+    &quot;designer&quot;,
+    &quot;domain&quot;,
+    &quot;scientist&quot;,
+    &quot;search&quot;
+  ],
+  &quot;selected&quot;: {
+    &quot;hypothesis&quot;: &quot;An untried layout or a shared dispatch is more valuable than another neighborhood search.&quot;,
+    &quot;id&quot;: &quot;knowledge&quot;,
+    &quot;owner&quot;: &quot;domain&quot;,
+    &quot;patch&quot;: {
+      &quot;base&quot;: &quot;9a9fe3134c928cd37446&quot;,
+      &quot;changes&quot;: [
+        {
+          &quot;after&quot;: &quot;expert&quot;,
+          &quot;before&quot;: &quot;mutate&quot;,
+          &quot;path&quot;: &quot;nodes.0.op&quot;,
+          &quot;scope&quot;: &quot;search&quot;
+        }
+      ],
+      &quot;mode&quot;: &quot;swap&quot;,
+      &quot;request&quot;: null,
+      &quot;rollback&quot;: &quot;9a9fe3134c928cd37446&quot;,
+      &quot;target&quot;: &quot;bdde81783bdec9f12af6&quot;
+    },
+    &quot;posterior&quot;: [
+      3.0,
+      2.0
+    ],
+    &quot;program&quot;: {
+      &quot;nodes&quot;: [
+        {
+          &quot;count&quot;: 1,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1
+        }
+      ],
+      &quot;prompt&quot;: &quot;&quot;,
+      &quot;score&quot;: 0,
+      &quot;window&quot;: 64
+    },
+    &quot;sources&quot;: [
+      &quot;forgekernel&quot;,
+      &quot;simple&quot;
+    ],
+    &quot;utility&quot;: 0.6359283440863723,
+    &quot;version&quot;: &quot;bdde81783bdec9f12af6&quot;
+  },
+  &quot;sources&quot;: [
+    &quot;meta2&quot;,
+    &quot;hyperagents&quot;
+  ],
+  &quot;teams&quot;: {
+    &quot;council&quot;: {
+      &quot;failure&quot;: 1,
+      &quot;score&quot;: 0.2574881183973957,
+      &quot;success&quot;: 1
+    },
+    &quot;solo&quot;: {
+      &quot;failure&quot;: 1,
+      &quot;score&quot;: 0.45527834271331497,
+      &quot;success&quot;: 1
+    }
+  }
+}</pre></details></details><details class="case"><summary>#70　进展停滞　<span class="tag">继续搜索</span></summary><p>工作层证据　<a href="#e51">#51</a>　<a href="#e55">#55</a>　<a href="#e59">#59</a>　<a href="#e65">#65</a>　<a href="#e68">#68</a></p><p>insufficient budget for both comparisons</p><details><summary>诊断、候选报价与审查意见</summary><pre>{
+  &quot;bids&quot;: [],
+  &quot;checkpoint&quot;: 69,
+  &quot;decision&quot;: &quot;continue&quot;,
+  &quot;diagnosis&quot;: {
+    &quot;alternative&quot;: &quot;noise or task saturation&quot;,
+    &quot;coverage&quot;: {
+      &quot;m1024&quot;: 0.11320754716981132,
+      &quot;m128&quot;: 0.09433962264150944,
+      &quot;m8&quot;: 0.11320754716981132
+    },
+    &quot;evidence&quot;: [
+      51,
+      55,
+      59,
+      65,
+      68
+    ],
+    &quot;hypothesis&quot;: &quot;local optimum&quot;,
+    &quot;invalid&quot;: 0,
+    &quot;primary&quot;: &quot;plateau&quot;,
+    &quot;request&quot;: [
+      &quot;challenge the search policy&quot;
+    ],
+    &quot;sources&quot;: [
+      &quot;boxbox&quot;,
+      &quot;autosaddler&quot;,
+      &quot;cig&quot;
+    ]
+  },
+  &quot;meta&quot;: &quot;857adbbbce5ee14c6cef&quot;,
+  &quot;panel&quot;: &quot;council&quot;,
+  &quot;plan&quot;: {
+    &quot;bridge&quot;: true,
+    &quot;calls&quot;: 10,
+    &quot;evidence&quot;: [
+      &quot;simple&quot;,
+      &quot;chill&quot;
+    ],
+    &quot;follow&quot;: 3,
+    &quot;horizon&quot;: 2,
+    &quot;margin&quot;: 0.01,
+    &quot;metric&quot;: &quot;area&quot;,
+    &quot;repeats&quot;: 2
+  },
+  &quot;reason&quot;: &quot;insufficient budget for both comparisons&quot;,
+  &quot;sources&quot;: [
+    &quot;meta2&quot;,
+    &quot;hyperagents&quot;
+  ],
+  &quot;teams&quot;: {
+    &quot;council&quot;: {
+      &quot;failure&quot;: 1,
+      &quot;score&quot;: 0.8323570165972272,
+      &quot;success&quot;: 2
+    },
+    &quot;solo&quot;: {
+      &quot;failure&quot;: 1,
+      &quot;score&quot;: 0.44093034582529395,
+      &quot;success&quot;: 1
+    }
+  }
+}</pre></details></details><details class="case"><summary>#77　进展停滞　<span class="tag">继续搜索</span></summary><p>工作层证据　<a href="#e59">#59</a>　<a href="#e65">#65</a>　<a href="#e68">#68</a>　<a href="#e72">#72</a>　<a href="#e75">#75</a></p><p>insufficient budget for both comparisons</p><details><summary>诊断、候选报价与审查意见</summary><pre>{
+  &quot;bids&quot;: [],
+  &quot;checkpoint&quot;: 76,
+  &quot;decision&quot;: &quot;continue&quot;,
+  &quot;diagnosis&quot;: {
+    &quot;alternative&quot;: &quot;noise or task saturation&quot;,
+    &quot;coverage&quot;: {
+      &quot;m1024&quot;: 0.1320754716981132,
+      &quot;m128&quot;: 0.09433962264150944,
+      &quot;m8&quot;: 0.11320754716981132
+    },
+    &quot;evidence&quot;: [
+      59,
+      65,
+      68,
+      72,
+      75
+    ],
+    &quot;hypothesis&quot;: &quot;local optimum&quot;,
+    &quot;invalid&quot;: 0,
+    &quot;primary&quot;: &quot;plateau&quot;,
+    &quot;request&quot;: [
+      &quot;challenge the search policy&quot;
+    ],
+    &quot;sources&quot;: [
+      &quot;boxbox&quot;,
+      &quot;autosaddler&quot;,
+      &quot;cig&quot;
+    ]
+  },
+  &quot;meta&quot;: &quot;857adbbbce5ee14c6cef&quot;,
+  &quot;panel&quot;: &quot;council&quot;,
+  &quot;plan&quot;: {
+    &quot;bridge&quot;: true,
+    &quot;calls&quot;: 10,
+    &quot;evidence&quot;: [
+      &quot;simple&quot;,
+      &quot;chill&quot;
+    ],
+    &quot;follow&quot;: 3,
+    &quot;horizon&quot;: 2,
+    &quot;margin&quot;: 0.01,
+    &quot;metric&quot;: &quot;area&quot;,
+    &quot;repeats&quot;: 2
+  },
+  &quot;reason&quot;: &quot;insufficient budget for both comparisons&quot;,
+  &quot;sources&quot;: [
+    &quot;meta2&quot;,
+    &quot;hyperagents&quot;
+  ],
+  &quot;teams&quot;: {
+    &quot;council&quot;: {
+      &quot;failure&quot;: 1,
+      &quot;score&quot;: 0.7268161545671333,
+      &quot;success&quot;: 2
+    },
+    &quot;solo&quot;: {
+      &quot;failure&quot;: 1,
+      &quot;score&quot;: 0.996847175793805,
+      &quot;success&quot;: 1
+    }
+  }
+}</pre></details></details><details class="case"><summary>#84　进展停滞　<span class="tag">继续搜索</span></summary><p>工作层证据　<a href="#e68">#68</a>　<a href="#e72">#72</a>　<a href="#e75">#75</a>　<a href="#e79">#79</a>　<a href="#e82">#82</a></p><p>insufficient budget for both comparisons</p><details><summary>诊断、候选报价与审查意见</summary><pre>{
+  &quot;bids&quot;: [],
+  &quot;checkpoint&quot;: 83,
+  &quot;decision&quot;: &quot;continue&quot;,
+  &quot;diagnosis&quot;: {
+    &quot;alternative&quot;: &quot;noise or task saturation&quot;,
+    &quot;coverage&quot;: {
+      &quot;m1024&quot;: 0.1320754716981132,
+      &quot;m128&quot;: 0.1320754716981132,
+      &quot;m8&quot;: 0.11320754716981132
+    },
+    &quot;evidence&quot;: [
+      68,
+      72,
+      75,
+      79,
+      82
+    ],
+    &quot;hypothesis&quot;: &quot;local optimum&quot;,
+    &quot;invalid&quot;: 0,
+    &quot;primary&quot;: &quot;plateau&quot;,
+    &quot;request&quot;: [
+      &quot;challenge the search policy&quot;
+    ],
+    &quot;sources&quot;: [
+      &quot;boxbox&quot;,
+      &quot;autosaddler&quot;,
+      &quot;cig&quot;
+    ]
+  },
+  &quot;meta&quot;: &quot;857adbbbce5ee14c6cef&quot;,
+  &quot;panel&quot;: &quot;council&quot;,
+  &quot;plan&quot;: {
+    &quot;bridge&quot;: true,
+    &quot;calls&quot;: 10,
+    &quot;evidence&quot;: [
+      &quot;simple&quot;,
+      &quot;chill&quot;
+    ],
+    &quot;follow&quot;: 3,
+    &quot;horizon&quot;: 2,
+    &quot;margin&quot;: 0.01,
+    &quot;metric&quot;: &quot;area&quot;,
+    &quot;repeats&quot;: 2
+  },
+  &quot;reason&quot;: &quot;insufficient budget for both comparisons&quot;,
+  &quot;sources&quot;: [
+    &quot;meta2&quot;,
+    &quot;hyperagents&quot;
+  ],
+  &quot;teams&quot;: {
+    &quot;council&quot;: {
+      &quot;failure&quot;: 1,
+      &quot;score&quot;: 0.4282707232859868,
+      &quot;success&quot;: 2
+    },
+    &quot;solo&quot;: {
+      &quot;failure&quot;: 1,
+      &quot;score&quot;: 0.06082301635844175,
+      &quot;success&quot;: 1
+    }
+  }
+}</pre></details></details><details class="case"><summary>#91　进展停滞　<span class="tag">继续搜索</span></summary><p>工作层证据　<a href="#e75">#75</a>　<a href="#e79">#79</a>　<a href="#e82">#82</a>　<a href="#e86">#86</a>　<a href="#e89">#89</a></p><p>insufficient budget for both comparisons</p><details><summary>诊断、候选报价与审查意见</summary><pre>{
+  &quot;bids&quot;: [],
+  &quot;checkpoint&quot;: 90,
+  &quot;decision&quot;: &quot;continue&quot;,
+  &quot;diagnosis&quot;: {
+    &quot;alternative&quot;: &quot;noise or task saturation&quot;,
+    &quot;coverage&quot;: {
+      &quot;m1024&quot;: 0.1320754716981132,
+      &quot;m128&quot;: 0.1320754716981132,
+      &quot;m8&quot;: 0.1320754716981132
+    },
+    &quot;evidence&quot;: [
+      75,
+      79,
+      82,
+      86,
+      89
+    ],
+    &quot;hypothesis&quot;: &quot;local optimum&quot;,
+    &quot;invalid&quot;: 0,
+    &quot;primary&quot;: &quot;plateau&quot;,
+    &quot;request&quot;: [
+      &quot;challenge the search policy&quot;
+    ],
+    &quot;sources&quot;: [
+      &quot;boxbox&quot;,
+      &quot;autosaddler&quot;,
+      &quot;cig&quot;
+    ]
+  },
+  &quot;meta&quot;: &quot;857adbbbce5ee14c6cef&quot;,
+  &quot;panel&quot;: &quot;council&quot;,
+  &quot;plan&quot;: {
+    &quot;bridge&quot;: true,
+    &quot;calls&quot;: 10,
+    &quot;evidence&quot;: [
+      &quot;simple&quot;,
+      &quot;chill&quot;
+    ],
+    &quot;follow&quot;: 3,
+    &quot;horizon&quot;: 2,
+    &quot;margin&quot;: 0.01,
+    &quot;metric&quot;: &quot;area&quot;,
+    &quot;repeats&quot;: 2
+  },
+  &quot;reason&quot;: &quot;insufficient budget for both comparisons&quot;,
+  &quot;sources&quot;: [
+    &quot;meta2&quot;,
+    &quot;hyperagents&quot;
+  ],
+  &quot;teams&quot;: {
+    &quot;council&quot;: {
+      &quot;failure&quot;: 1,
+      &quot;score&quot;: 0.307440678968699,
+      &quot;success&quot;: 2
+    },
+    &quot;solo&quot;: {
+      &quot;failure&quot;: 1,
+      &quot;score&quot;: 0.46901025721590633,
+      &quot;success&quot;: 1
+    }
+  }
+}</pre></details></details><details class="case"><summary>#98　工作层求助　<span class="tag">继续搜索</span></summary><p>工作层证据　<a href="#e82">#82</a>　<a href="#e86">#86</a>　<a href="#e89">#89</a>　<a href="#e93">#93</a>　<a href="#e96">#96</a></p><p>insufficient budget for both comparisons</p><details><summary>诊断、候选报价与审查意见</summary><pre>{
+  &quot;bids&quot;: [],
+  &quot;checkpoint&quot;: 97,
+  &quot;decision&quot;: &quot;continue&quot;,
+  &quot;diagnosis&quot;: {
+    &quot;alternative&quot;: &quot;insufficient worker budget&quot;,
+    &quot;coverage&quot;: {
+      &quot;m1024&quot;: 0.11320754716981132,
+      &quot;m128&quot;: 0.1320754716981132,
+      &quot;m8&quot;: 0.1509433962264151
+    },
+    &quot;evidence&quot;: [
+      82,
+      86,
+      89,
+      93,
+      96
+    ],
+    &quot;hypothesis&quot;: &quot;proposal exhaustion&quot;,
+    &quot;invalid&quot;: 0,
+    &quot;primary&quot;: &quot;worker&quot;,
+    &quot;request&quot;: [
+      &quot;replace or repair generator&quot;
+    ],
+    &quot;sources&quot;: [
+      &quot;boxbox&quot;,
+      &quot;autosaddler&quot;,
+      &quot;cig&quot;
+    ]
+  },
+  &quot;meta&quot;: &quot;857adbbbce5ee14c6cef&quot;,
+  &quot;panel&quot;: &quot;council&quot;,
+  &quot;plan&quot;: {
+    &quot;bridge&quot;: true,
+    &quot;calls&quot;: 10,
+    &quot;evidence&quot;: [
+      &quot;simple&quot;,
+      &quot;chill&quot;
+    ],
+    &quot;follow&quot;: 3,
+    &quot;horizon&quot;: 2,
+    &quot;margin&quot;: 0.01,
+    &quot;metric&quot;: &quot;area&quot;,
+    &quot;repeats&quot;: 2
+  },
+  &quot;reason&quot;: &quot;insufficient budget for both comparisons&quot;,
+  &quot;sources&quot;: [
+    &quot;meta2&quot;,
+    &quot;hyperagents&quot;
+  ],
+  &quot;teams&quot;: {
+    &quot;council&quot;: {
+      &quot;failure&quot;: 1,
+      &quot;score&quot;: 0.37178317803129257,
+      &quot;success&quot;: 2
+    },
+    &quot;solo&quot;: {
+      &quot;failure&quot;: 1,
+      &quot;score&quot;: 0.9637775792691087,
+      &quot;success&quot;: 1
+    }
+  }
+}</pre></details></details></section><section id="ledger"><h2>测量账本</h2><p class="note">展开配置查看实际样本、分支、输入种子与提议记录。锚点指向的记录会保留显示。</p><input type="radio" name="filter" id="all" checked><label for="all">全部</label><input type="radio" name="filter" id="kept" ><label for="kept">主线</label><input type="radio" name="filter" id="other" ><label for="other">未进入主线</label><input type="radio" name="filter" id="failed" ><label for="failed">无效或缺测</label><div class="scroll"><table><thead><tr><th>调用</th><th>事件</th><th>去向</th><th>来源</th><th>时延/µs</th><th>配置与证据</th><th>产物</th></tr></thead><tbody><tr id="e3" class="main"><td>1</td><td>#3</td><td>进入主线</td><td>初始测量</td><td><b>406.467</b></td><td><details><summary>m1024=0　m128=0　m8=0</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 0,
+      &quot;m128&quot;: 0,
+      &quot;m8&quot;: 0
+    },
+    &quot;phase&quot;: &quot;initial&quot;,
+    &quot;seed&quot;: 1169518217
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;bc2c11fcb608ae251415e8b508bbd2f196d1536f70ff11d85ad17fc937e520cb&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 0,
+      &quot;m128&quot;: 0,
+      &quot;m8&quot;: 0
+    },
+    &quot;detail&quot;: &quot;Frozen H200 gate-up-w4a8 replay; geometric mean of three archive medians&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.0,
+    &quot;samples_us&quot;: [
+      406.467273137656
+    ],
+    &quot;ticket&quot;: 2,
+    &quot;us&quot;: 406.467273137656,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 1,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.009954891000234056
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src24">查看</a></td></tr><tr id="e6" class="main"><td>2</td><td>#6</td><td>进入主线</td><td>常规搜索</td><td><b>298.521</b></td><td><details><summary>m1024=0　m128=37　m8=0</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;active&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 0,
+      &quot;m128&quot;: 37,
+      &quot;m8&quot;: 0
+    },
+    &quot;phase&quot;: &quot;ordinary&quot;,
+    &quot;search_seed&quot;: 3741067938,
+    &quot;seed&quot;: 1748406990,
+    &quot;t&quot;: 0,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;m1024&quot;: 0,
+            &quot;m128&quot;: 37,
+            &quot;m8&quot;: 0
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;9a9fe3134c928cd37446&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;9bec51f99926022b239c61e203d02d11759711f537047f54ce6ab19bb936490a&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 0,
+      &quot;m128&quot;: 37,
+      &quot;m8&quot;: 0
+    },
+    &quot;detail&quot;: &quot;Frozen H200 gate-up-w4a8 replay; geometric mean of three archive medians&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.0,
+    &quot;samples_us&quot;: [
+      298.5205275311827
+    ],
+    &quot;ticket&quot;: 5,
+    &quot;us&quot;: 298.5205275311827,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 2,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.026404275999993843
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src19">查看</a></td></tr><tr id="e9" class="main"><td>3</td><td>#9</td><td>进入主线</td><td>常规搜索</td><td><b>228.992</b></td><td><details><summary>m1024=0　m128=37　m8=26</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;active&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 0,
+      &quot;m128&quot;: 37,
+      &quot;m8&quot;: 26
+    },
+    &quot;phase&quot;: &quot;ordinary&quot;,
+    &quot;search_seed&quot;: 2418583968,
+    &quot;seed&quot;: 1134518177,
+    &quot;t&quot;: 1,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;m1024&quot;: 0,
+            &quot;m128&quot;: 37,
+            &quot;m8&quot;: 26
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;9a9fe3134c928cd37446&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;a50e08f1b719c63117dde49cbbfdc11dec93c63cc8fa2e426bac26a564cdcf3a&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 0,
+      &quot;m128&quot;: 37,
+      &quot;m8&quot;: 26
+    },
+    &quot;detail&quot;: &quot;Frozen H200 gate-up-w4a8 replay; geometric mean of three archive medians&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.0,
+    &quot;samples_us&quot;: [
+      228.99158769781764
+    ],
+    &quot;ticket&quot;: 8,
+    &quot;us&quot;: 228.99158769781764,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 3,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.042196830000193586
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src21">查看</a></td></tr><tr id="e12" class="main"><td>4</td><td>#12</td><td>进入主线</td><td>常规搜索</td><td><b>221.839</b></td><td><details><summary>m1024=0　m128=18　m8=26</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;active&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 0,
+      &quot;m128&quot;: 18,
+      &quot;m8&quot;: 26
+    },
+    &quot;phase&quot;: &quot;ordinary&quot;,
+    &quot;search_seed&quot;: 1928823506,
+    &quot;seed&quot;: 1517614205,
+    &quot;t&quot;: 2,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;m1024&quot;: 0,
+            &quot;m128&quot;: 18,
+            &quot;m8&quot;: 26
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;9a9fe3134c928cd37446&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;d7dcf015f15ab027911e11128bbea8141caa7c746ffb24c39d2ae5ada23c8eb9&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 0,
+      &quot;m128&quot;: 18,
+      &quot;m8&quot;: 26
+    },
+    &quot;detail&quot;: &quot;Frozen H200 gate-up-w4a8 replay; geometric mean of three archive medians&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.0,
+    &quot;samples_us&quot;: [
+      221.83911726535194
+    ],
+    &quot;ticket&quot;: 11,
+    &quot;us&quot;: 221.83911726535194,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 4,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.05744685199988453
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src26">查看</a></td></tr><tr id="e16" class="main"><td>5</td><td>#16</td><td>进入主线</td><td>常规搜索</td><td><b>167.007</b></td><td><details><summary>m1024=3　m128=18　m8=26</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;active&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 3,
+      &quot;m128&quot;: 18,
+      &quot;m8&quot;: 26
+    },
+    &quot;phase&quot;: &quot;ordinary&quot;,
+    &quot;search_seed&quot;: 1443653870,
+    &quot;seed&quot;: 4019888627,
+    &quot;t&quot;: 3,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;m1024&quot;: 3,
+            &quot;m128&quot;: 18,
+            &quot;m8&quot;: 26
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;9a9fe3134c928cd37446&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;43ecd3911a8b7be25b399e6efb8945581e98258cd54778329ee126ac20262a7d&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 3,
+      &quot;m128&quot;: 18,
+      &quot;m8&quot;: 26
+    },
+    &quot;detail&quot;: &quot;Frozen H200 gate-up-w4a8 replay; geometric mean of three archive medians&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.0,
+    &quot;samples_us&quot;: [
+      167.00688156948763
+    ],
+    &quot;ticket&quot;: 15,
+    &quot;us&quot;: 167.00688156948763,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 5,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.08214915600001405
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src7">查看</a></td></tr><tr id="e19" class="main"><td>6</td><td>#19</td><td>进入主线</td><td>常规搜索</td><td><b>211.428</b></td><td><details><summary>m1024=5　m128=18　m8=26</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;active&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 5,
+      &quot;m128&quot;: 18,
+      &quot;m8&quot;: 26
+    },
+    &quot;phase&quot;: &quot;ordinary&quot;,
+    &quot;search_seed&quot;: 3646698834,
+    &quot;seed&quot;: 1164572390,
+    &quot;t&quot;: 4,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;m1024&quot;: 5,
+            &quot;m128&quot;: 18,
+            &quot;m8&quot;: 26
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;9a9fe3134c928cd37446&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;7770753f99118f4e5014f30e77eca2376c50b41aeb8f24890f6c5c0d1666bdae&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 5,
+      &quot;m128&quot;: 18,
+      &quot;m8&quot;: 26
+    },
+    &quot;detail&quot;: &quot;Frozen H200 gate-up-w4a8 replay; geometric mean of three archive medians&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.0,
+    &quot;samples_us&quot;: [
+      211.4282376793923
+    ],
+    &quot;ticket&quot;: 18,
+    &quot;us&quot;: 211.4282376793923,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 6,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.09877309200010131
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src14">查看</a></td></tr><tr id="e22" class="main"><td>7</td><td>#22</td><td>进入主线</td><td>常规搜索</td><td><b>166.182</b></td><td><details><summary>m1024=3　m128=16　m8=26</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;active&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 3,
+      &quot;m128&quot;: 16,
+      &quot;m8&quot;: 26
+    },
+    &quot;phase&quot;: &quot;ordinary&quot;,
+    &quot;search_seed&quot;: 2545280441,
+    &quot;seed&quot;: 2950041894,
+    &quot;t&quot;: 5,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;m1024&quot;: 3,
+            &quot;m128&quot;: 16,
+            &quot;m8&quot;: 26
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;9a9fe3134c928cd37446&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;1cd8a98b97ad987f3a298260669e4d21565e9850aa6534a71da7c020657c2e50&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 3,
+      &quot;m128&quot;: 16,
+      &quot;m8&quot;: 26
+    },
+    &quot;detail&quot;: &quot;Frozen H200 gate-up-w4a8 replay; geometric mean of three archive medians&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.0,
+    &quot;samples_us&quot;: [
+      166.18248205680885
+    ],
+    &quot;ticket&quot;: 21,
+    &quot;us&quot;: 166.18248205680885,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 7,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.11458260900008099
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src2">查看</a></td></tr><tr id="e27" class="main"><td>8</td><td>#27</td><td>进入主线</td><td>新机制 · 实验 #25</td><td><b>270.026</b></td><td><details><summary>m1024=8　m128=8　m8=8</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;new&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 8,
+      &quot;m128&quot;: 8,
+      &quot;m8&quot;: 8
+    },
+    &quot;phase&quot;: 25,
+    &quot;search_seed&quot;: 164110752,
+    &quot;seed&quot;: 954731763,
+    &quot;t&quot;: 0,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;m1024&quot;: 8,
+            &quot;m128&quot;: 8,
+            &quot;m8&quot;: 8
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;bdde81783bdec9f12af6&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;a1e0f6c2b4791041f541c1d0a1da3bfb8216dc86dfcc6e16be6c85f9e55b3852&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 8,
+      &quot;m128&quot;: 8,
+      &quot;m8&quot;: 8
+    },
+    &quot;detail&quot;: &quot;Frozen H200 gate-up-w4a8 replay; geometric mean of three archive medians&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.0,
+    &quot;samples_us&quot;: [
+      270.0264253605796
+    ],
+    &quot;ticket&quot;: 26,
+    &quot;us&quot;: 270.0264253605796,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 8,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.1372641040002236
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src20">查看</a></td></tr><tr id="e29" class="fork"><td>9</td><td>#29</td><td>未进入主线</td><td>旧机制 · 实验 #25</td><td><b>179.863</b></td><td><details><summary>m1024=27　m128=16　m8=26</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;old&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 27,
+      &quot;m128&quot;: 16,
+      &quot;m8&quot;: 26
+    },
+    &quot;phase&quot;: 25,
+    &quot;search_seed&quot;: 164110752,
+    &quot;seed&quot;: 954731763,
+    &quot;t&quot;: 0,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;m1024&quot;: 27,
+            &quot;m128&quot;: 16,
+            &quot;m8&quot;: 26
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;9a9fe3134c928cd37446&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;659611c36e76d9a54e026ec56ac985bb1487a5ea323cb1937d596f4a91add1bb&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 27,
+      &quot;m128&quot;: 16,
+      &quot;m8&quot;: 26
+    },
+    &quot;detail&quot;: &quot;Frozen H200 gate-up-w4a8 replay; geometric mean of three archive medians&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.0,
+    &quot;samples_us&quot;: [
+      179.86307545749705
+    ],
+    &quot;ticket&quot;: 28,
+    &quot;us&quot;: 179.86307545749705,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 9,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.14944632900005672
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src12">查看</a></td></tr><tr id="e31" class="fork"><td>10</td><td>#31</td><td>未进入主线</td><td>移交首步 · 实验 #25</td><td><b>187.552</b></td><td><details><summary>m1024=3　m128=16　m8=8</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;transfer&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 3,
+      &quot;m128&quot;: 16,
+      &quot;m8&quot;: 8
+    },
+    &quot;phase&quot;: 25,
+    &quot;search_seed&quot;: 3974326749,
+    &quot;seed&quot;: 4243893751,
+    &quot;t&quot;: 1,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;m1024&quot;: 3,
+            &quot;m128&quot;: 16,
+            &quot;m8&quot;: 8
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;9a9fe3134c928cd37446&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;78ee8572fc6d0084bbedfe4da9ec2c7fb34eb45121918f6c3ed4ccdbe5b73fdc&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 3,
+      &quot;m128&quot;: 16,
+      &quot;m8&quot;: 8
+    },
+    &quot;detail&quot;: &quot;Frozen H200 gate-up-w4a8 replay; geometric mean of three archive medians&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.0,
+    &quot;samples_us&quot;: [
+      187.55178087966993
+    ],
+    &quot;ticket&quot;: 30,
+    &quot;us&quot;: 187.55178087966993,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 10,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.15798653299998477
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src16">查看</a></td></tr><tr id="e33" class="fork"><td>11</td><td>#33</td><td>未进入主线</td><td>旧机制 · 实验 #25</td><td><b>187.552</b></td><td><details><summary>m1024=3　m128=16　m8=8</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;old&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 3,
+      &quot;m128&quot;: 16,
+      &quot;m8&quot;: 8
+    },
+    &quot;phase&quot;: 25,
+    &quot;search_seed&quot;: 3974326749,
+    &quot;seed&quot;: 4243893751,
+    &quot;t&quot;: 1,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;m1024&quot;: 3,
+            &quot;m128&quot;: 16,
+            &quot;m8&quot;: 8
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;9a9fe3134c928cd37446&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;78ee8572fc6d0084bbedfe4da9ec2c7fb34eb45121918f6c3ed4ccdbe5b73fdc&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 3,
+      &quot;m128&quot;: 16,
+      &quot;m8&quot;: 8
+    },
+    &quot;detail&quot;: &quot;Frozen H200 gate-up-w4a8 replay; geometric mean of three archive medians&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.0,
+    &quot;samples_us&quot;: [
+      187.55178087966993
+    ],
+    &quot;ticket&quot;: 32,
+    &quot;us&quot;: 187.55178087966993,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 11,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.16501644600020882
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src16">查看</a></td></tr><tr id="e35" class="main"><td>12</td><td>#35</td><td>进入主线</td><td>新机制 · 实验 #25</td><td><b>162.741</b></td><td><details><summary>m1024=3　m128=16　m8=50</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;new&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 3,
+      &quot;m128&quot;: 16,
+      &quot;m8&quot;: 50
+    },
+    &quot;phase&quot;: 25,
+    &quot;search_seed&quot;: 3974326749,
+    &quot;seed&quot;: 4243893751,
+    &quot;t&quot;: 1,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;m1024&quot;: 3,
+            &quot;m128&quot;: 16,
+            &quot;m8&quot;: 50
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;bdde81783bdec9f12af6&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;6b336b1aa406bec79983ef884442e07d9ac8ea26934282b8f97aee1613ad7cd7&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 3,
+      &quot;m128&quot;: 16,
+      &quot;m8&quot;: 50
+    },
+    &quot;detail&quot;: &quot;Frozen H200 gate-up-w4a8 replay; geometric mean of three archive medians&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.0,
+    &quot;samples_us&quot;: [
+      162.74066420414448
+    ],
+    &quot;ticket&quot;: 34,
+    &quot;us&quot;: 162.74066420414448,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 12,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.17220007400010218
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src13">查看</a></td></tr><tr id="e38" class="fork"><td>13</td><td>#38</td><td>未进入主线</td><td>新机制 · 实验 #25</td><td><b>186.650</b></td><td><details><summary>m1024=29　m128=29　m8=29</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;new&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 29,
+      &quot;m128&quot;: 29,
+      &quot;m8&quot;: 29
+    },
+    &quot;phase&quot;: 25,
+    &quot;search_seed&quot;: 158243583,
+    &quot;seed&quot;: 4149747687,
+    &quot;t&quot;: 0,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;m1024&quot;: 29,
+            &quot;m128&quot;: 29,
+            &quot;m8&quot;: 29
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;bdde81783bdec9f12af6&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;48907356cd0a77a6fc3b4e99bd643158ec69791f9af127c47fdd28f9184d90d9&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 29,
+      &quot;m128&quot;: 29,
+      &quot;m8&quot;: 29
+    },
+    &quot;detail&quot;: &quot;Frozen H200 gate-up-w4a8 replay; geometric mean of three archive medians&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.0,
+    &quot;samples_us&quot;: [
+      186.65007599289137
+    ],
+    &quot;ticket&quot;: 37,
+    &quot;us&quot;: 186.65007599289137,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 13,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.18612667700017482
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src9">查看</a></td></tr><tr id="e40" class="fork"><td>14</td><td>#40</td><td>未进入主线</td><td>旧机制 · 实验 #25</td><td><b>174.128</b></td><td><details><summary>m1024=3　m128=43　m8=26</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;old&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 3,
+      &quot;m128&quot;: 43,
+      &quot;m8&quot;: 26
+    },
+    &quot;phase&quot;: 25,
+    &quot;search_seed&quot;: 158243583,
+    &quot;seed&quot;: 4149747687,
+    &quot;t&quot;: 0,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;m1024&quot;: 3,
+            &quot;m128&quot;: 43,
+            &quot;m8&quot;: 26
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;9a9fe3134c928cd37446&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;53194ba43b3669f548729939e93516ed3fc86e99f3536f0f3386ed5dd4b505aa&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 3,
+      &quot;m128&quot;: 43,
+      &quot;m8&quot;: 26
+    },
+    &quot;detail&quot;: &quot;Frozen H200 gate-up-w4a8 replay; geometric mean of three archive medians&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.0,
+    &quot;samples_us&quot;: [
+      174.1275661179192
+    ],
+    &quot;ticket&quot;: 39,
+    &quot;us&quot;: 174.1275661179192,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 14,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.19468204100030562
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src10">查看</a></td></tr><tr id="e42" class="fork"><td>15</td><td>#42</td><td>未进入主线</td><td>旧机制 · 实验 #25</td><td><b>225.965</b></td><td><details><summary>m1024=14　m128=16　m8=26</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;old&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 14,
+      &quot;m128&quot;: 16,
+      &quot;m8&quot;: 26
+    },
+    &quot;phase&quot;: 25,
+    &quot;search_seed&quot;: 3446373045,
+    &quot;seed&quot;: 1573135406,
+    &quot;t&quot;: 1,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;m1024&quot;: 14,
+            &quot;m128&quot;: 16,
+            &quot;m8&quot;: 26
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;9a9fe3134c928cd37446&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;9bacf4bdefc0b3c59c7477bc39387cd0ff88dcf504531e2829655231a626e7b7&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 14,
+      &quot;m128&quot;: 16,
+      &quot;m8&quot;: 26
+    },
+    &quot;detail&quot;: &quot;Frozen H200 gate-up-w4a8 replay; geometric mean of three archive medians&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.0,
+    &quot;samples_us&quot;: [
+      225.96547821568012
+    ],
+    &quot;ticket&quot;: 41,
+    &quot;us&quot;: 225.96547821568012,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 15,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.20385056099985377
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src18">查看</a></td></tr><tr id="e44" class="fork"><td>16</td><td>#44</td><td>未进入主线</td><td>新机制 · 实验 #25</td><td><b>160.174</b></td><td><details><summary>m1024=10　m128=16　m8=26</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;new&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 10,
+      &quot;m128&quot;: 16,
+      &quot;m8&quot;: 26
+    },
+    &quot;phase&quot;: 25,
+    &quot;search_seed&quot;: 3446373045,
+    &quot;seed&quot;: 1573135406,
+    &quot;t&quot;: 1,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;m1024&quot;: 10,
+            &quot;m128&quot;: 16,
+            &quot;m8&quot;: 26
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;bdde81783bdec9f12af6&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;0bde911a5f5dd9991e44ae0cdd6fb68d4c19de44a098a3b5724b5c64f4209f9b&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 10,
+      &quot;m128&quot;: 16,
+      &quot;m8&quot;: 26
+    },
+    &quot;detail&quot;: &quot;Frozen H200 gate-up-w4a8 replay; geometric mean of three archive medians&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.0,
+    &quot;samples_us&quot;: [
+      160.17408718329818
+    ],
+    &quot;ticket&quot;: 43,
+    &quot;us&quot;: 160.17408718329818,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 16,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.2147556939999049
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src1">查看</a></td></tr><tr id="e46" class="fork"><td>17</td><td>#46</td><td>未进入主线</td><td>移交首步 · 实验 #25</td><td><b>225.965</b></td><td><details><summary>m1024=14　m128=16　m8=26</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;transfer&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 14,
+      &quot;m128&quot;: 16,
+      &quot;m8&quot;: 26
+    },
+    &quot;phase&quot;: 25,
+    &quot;search_seed&quot;: 3446373045,
+    &quot;seed&quot;: 1573135406,
+    &quot;t&quot;: 1,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;m1024&quot;: 14,
+            &quot;m128&quot;: 16,
+            &quot;m8&quot;: 26
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;9a9fe3134c928cd37446&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;9bacf4bdefc0b3c59c7477bc39387cd0ff88dcf504531e2829655231a626e7b7&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 14,
+      &quot;m128&quot;: 16,
+      &quot;m8&quot;: 26
+    },
+    &quot;detail&quot;: &quot;Frozen H200 gate-up-w4a8 replay; geometric mean of three archive medians&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.0,
+    &quot;samples_us&quot;: [
+      225.96547821568012
+    ],
+    &quot;ticket&quot;: 45,
+    &quot;us&quot;: 225.96547821568012,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 17,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.2231553280003027
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src18">查看</a></td></tr><tr id="e51" class="main"><td>18</td><td>#51</td><td>进入主线</td><td>新机制 · 实验 #49</td><td><b>203.407</b></td><td><details><summary>m1024=37　m128=37　m8=37</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;new&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 37,
+      &quot;m128&quot;: 37,
+      &quot;m8&quot;: 37
+    },
+    &quot;phase&quot;: 49,
+    &quot;search_seed&quot;: 206992977,
+    &quot;seed&quot;: 2929378821,
+    &quot;t&quot;: 0,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;m1024&quot;: 37,
+            &quot;m128&quot;: 37,
+            &quot;m8&quot;: 37
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;bdde81783bdec9f12af6&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;c04bea5298c58c3897b0072149fe3d98b48fe0ad303b93326249e863ce981913&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 37,
+      &quot;m128&quot;: 37,
+      &quot;m8&quot;: 37
+    },
+    &quot;detail&quot;: &quot;Frozen H200 gate-up-w4a8 replay; geometric mean of three archive medians&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.0,
+    &quot;samples_us&quot;: [
+      203.40655412226542
+    ],
+    &quot;ticket&quot;: 50,
+    &quot;us&quot;: 203.40655412226542,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 18,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.2534599949999574
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src25">查看</a></td></tr><tr id="e53" class="fork"><td>19</td><td>#53</td><td>未进入主线</td><td>旧机制 · 实验 #49</td><td><b>187.552</b></td><td><details><summary>m1024=3　m128=16　m8=8</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;old&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 3,
+      &quot;m128&quot;: 16,
+      &quot;m8&quot;: 8
+    },
+    &quot;phase&quot;: 49,
+    &quot;search_seed&quot;: 206992977,
+    &quot;seed&quot;: 2929378821,
+    &quot;t&quot;: 0,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;m1024&quot;: 3,
+            &quot;m128&quot;: 16,
+            &quot;m8&quot;: 8
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;9a9fe3134c928cd37446&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;78ee8572fc6d0084bbedfe4da9ec2c7fb34eb45121918f6c3ed4ccdbe5b73fdc&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 3,
+      &quot;m128&quot;: 16,
+      &quot;m8&quot;: 8
+    },
+    &quot;detail&quot;: &quot;Frozen H200 gate-up-w4a8 replay; geometric mean of three archive medians&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.0,
+    &quot;samples_us&quot;: [
+      187.55178087966993
+    ],
+    &quot;ticket&quot;: 52,
+    &quot;us&quot;: 187.55178087966993,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 19,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.26175640400015254
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src16">查看</a></td></tr><tr id="e55" class="main"><td>20</td><td>#55</td><td>进入主线</td><td>新机制 · 实验 #49</td><td><b>153.697</b></td><td><details><summary>m1024=3　m128=16　m8=4</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;new&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 3,
+      &quot;m128&quot;: 16,
+      &quot;m8&quot;: 4
+    },
+    &quot;phase&quot;: 49,
+    &quot;search_seed&quot;: 2781919706,
+    &quot;seed&quot;: 2694126510,
+    &quot;t&quot;: 1,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;m1024&quot;: 3,
+            &quot;m128&quot;: 16,
+            &quot;m8&quot;: 4
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;bdde81783bdec9f12af6&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;210f17b2f37f9b5571c7f6b719c6fcfccce7ac7b4da5235a8ca0a3447d2ba1b4&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 3,
+      &quot;m128&quot;: 16,
+      &quot;m8&quot;: 4
+    },
+    &quot;detail&quot;: &quot;Frozen H200 gate-up-w4a8 replay; geometric mean of three archive medians&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.0,
+    &quot;samples_us&quot;: [
+      153.697123723197
+    ],
+    &quot;ticket&quot;: 54,
+    &quot;us&quot;: 153.697123723197,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 20,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.2700130920002266
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src3">查看</a></td></tr><tr id="e57" class="fork"><td>21</td><td>#57</td><td>未进入主线</td><td>旧机制 · 实验 #49</td><td><b>173.027</b></td><td><details><summary>m1024=37　m128=16　m8=50</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;old&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 37,
+      &quot;m128&quot;: 16,
+      &quot;m8&quot;: 50
+    },
+    &quot;phase&quot;: 49,
+    &quot;search_seed&quot;: 2781919706,
+    &quot;seed&quot;: 2694126510,
+    &quot;t&quot;: 1,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;m1024&quot;: 37,
+            &quot;m128&quot;: 16,
+            &quot;m8&quot;: 50
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;9a9fe3134c928cd37446&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;05f0db342575138c1ab6d43ad7d5cb8405a01b6f1aca87112a5c4cdfd00e7e89&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 37,
+      &quot;m128&quot;: 16,
+      &quot;m8&quot;: 50
+    },
+    &quot;detail&quot;: &quot;Frozen H200 gate-up-w4a8 replay; geometric mean of three archive medians&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.0,
+    &quot;samples_us&quot;: [
+      173.0265620502378
+    ],
+    &quot;ticket&quot;: 56,
+    &quot;us&quot;: 173.0265620502378,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 21,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.2785644529999445
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src0">查看</a></td></tr><tr id="e59" class="main"><td>22</td><td>#59</td><td>进入主线</td><td>新机制 · 实验 #49</td><td><b>164.543</b></td><td><details><summary>m1024=50　m128=50　m8=50</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;new&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 50,
+      &quot;m128&quot;: 50,
+      &quot;m8&quot;: 50
+    },
+    &quot;phase&quot;: 49,
+    &quot;search_seed&quot;: 2378780779,
+    &quot;seed&quot;: 1889451826,
+    &quot;t&quot;: 2,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;m1024&quot;: 50,
+            &quot;m128&quot;: 50,
+            &quot;m8&quot;: 50
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;bdde81783bdec9f12af6&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;f67292410d4ce3f9adfbc9ad748e92339b91878709de05c2a52637674e9a5487&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 50,
+      &quot;m128&quot;: 50,
+      &quot;m8&quot;: 50
+    },
+    &quot;detail&quot;: &quot;Frozen H200 gate-up-w4a8 replay; geometric mean of three archive medians&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.0,
+    &quot;samples_us&quot;: [
+      164.54341219881198
+    ],
+    &quot;ticket&quot;: 58,
+    &quot;us&quot;: 164.54341219881198,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 22,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.28734855599986986
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src29">查看</a></td></tr><tr id="e61" class="fork"><td>23</td><td>#61</td><td>未进入主线</td><td>旧机制 · 实验 #49</td><td><b>165.278</b></td><td><details><summary>m1024=19　m128=16　m8=50</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;old&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 19,
+      &quot;m128&quot;: 16,
+      &quot;m8&quot;: 50
+    },
+    &quot;phase&quot;: 49,
+    &quot;search_seed&quot;: 2378780779,
+    &quot;seed&quot;: 1889451826,
+    &quot;t&quot;: 2,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;m1024&quot;: 19,
+            &quot;m128&quot;: 16,
+            &quot;m8&quot;: 50
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;9a9fe3134c928cd37446&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;2ea7d46828f51cf21d006c8d97d477600363e50083e35226df62f7a75960e28a&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 19,
+      &quot;m128&quot;: 16,
+      &quot;m8&quot;: 50
+    },
+    &quot;detail&quot;: &quot;Frozen H200 gate-up-w4a8 replay; geometric mean of three archive medians&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.0,
+    &quot;samples_us&quot;: [
+      165.27830772115988
+    ],
+    &quot;ticket&quot;: 60,
+    &quot;us&quot;: 165.27830772115988,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 23,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.2951444549998996
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src5">查看</a></td></tr><tr id="e65" class="main"><td>24</td><td>#65</td><td>进入主线</td><td>常规搜索</td><td><b>163.180</b></td><td><details><summary>m1024=2　m128=16　m8=4</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;active&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 2,
+      &quot;m128&quot;: 16,
+      &quot;m8&quot;: 4
+    },
+    &quot;phase&quot;: &quot;ordinary&quot;,
+    &quot;search_seed&quot;: 2850632051,
+    &quot;seed&quot;: 1069935377,
+    &quot;t&quot;: 6,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;m1024&quot;: 2,
+            &quot;m128&quot;: 16,
+            &quot;m8&quot;: 4
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;bdde81783bdec9f12af6&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;eb99d9f371da2965cb990f35a246d141494a6b8515f97fd9ec1bf41d84733b5d&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 2,
+      &quot;m128&quot;: 16,
+      &quot;m8&quot;: 4
+    },
+    &quot;detail&quot;: &quot;Frozen H200 gate-up-w4a8 replay; geometric mean of three archive medians&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.0,
+    &quot;samples_us&quot;: [
+      163.17986782641594
+    ],
+    &quot;ticket&quot;: 64,
+    &quot;us&quot;: 163.17986782641594,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 24,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.31456239299996014
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src28">查看</a></td></tr><tr id="e68" class="main"><td>25</td><td>#68</td><td>进入主线</td><td>常规搜索</td><td><b>202.757</b></td><td><details><summary>m1024=9　m128=9　m8=9</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;active&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 9,
+      &quot;m128&quot;: 9,
+      &quot;m8&quot;: 9
+    },
+    &quot;phase&quot;: &quot;ordinary&quot;,
+    &quot;search_seed&quot;: 1598000484,
+    &quot;seed&quot;: 1357522030,
+    &quot;t&quot;: 7,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;m1024&quot;: 9,
+            &quot;m128&quot;: 9,
+            &quot;m8&quot;: 9
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;bdde81783bdec9f12af6&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;451b40640df3e61fdbf1e290ae0fdf37ee5f89bac7aadd06e85b47d62c473601&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 9,
+      &quot;m128&quot;: 9,
+      &quot;m8&quot;: 9
+    },
+    &quot;detail&quot;: &quot;Frozen H200 gate-up-w4a8 replay; geometric mean of three archive medians&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.0,
+    &quot;samples_us&quot;: [
+      202.757249356767
+    ],
+    &quot;ticket&quot;: 67,
+    &quot;us&quot;: 202.757249356767,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 25,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.3291723400002411
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src8">查看</a></td></tr><tr id="e72" class="main"><td>26</td><td>#72</td><td>进入主线</td><td>常规搜索</td><td><b>235.927</b></td><td><details><summary>m1024=25　m128=37　m8=1</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;active&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 25,
+      &quot;m128&quot;: 37,
+      &quot;m8&quot;: 1
+    },
+    &quot;phase&quot;: &quot;ordinary&quot;,
+    &quot;search_seed&quot;: 14379428,
+    &quot;seed&quot;: 664806438,
+    &quot;t&quot;: 8,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;m1024&quot;: 3,
+            &quot;m128&quot;: 16,
+            &quot;m8&quot;: 4
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 0,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: null,
+      &quot;winner&quot;: -1
+    },
+    &quot;version&quot;: &quot;bdde81783bdec9f12af6&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;784e3ead74ceaa1cd7f043ea6d7baa047cae5758d9a099c81b99adda26ac3dea&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 25,
+      &quot;m128&quot;: 37,
+      &quot;m8&quot;: 1
+    },
+    &quot;detail&quot;: &quot;Frozen H200 gate-up-w4a8 replay; geometric mean of three archive medians&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.0,
+    &quot;samples_us&quot;: [
+      235.9268384728071
+    ],
+    &quot;ticket&quot;: 71,
+    &quot;us&quot;: 235.9268384728071,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 26,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.34628698300002725
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src15">查看</a></td></tr><tr id="e75" class="main"><td>27</td><td>#75</td><td>进入主线</td><td>常规搜索</td><td><b>327.159</b></td><td><details><summary>m1024=13　m128=13　m8=13</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;active&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 13,
+      &quot;m128&quot;: 13,
+      &quot;m8&quot;: 13
+    },
+    &quot;phase&quot;: &quot;ordinary&quot;,
+    &quot;search_seed&quot;: 3018272978,
+    &quot;seed&quot;: 1755710825,
+    &quot;t&quot;: 9,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;m1024&quot;: 13,
+            &quot;m128&quot;: 13,
+            &quot;m8&quot;: 13
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;bdde81783bdec9f12af6&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;b7c95dafa096b60b597144428d1ddd509e582b95832a80d7766e96fd2d071068&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 13,
+      &quot;m128&quot;: 13,
+      &quot;m8&quot;: 13
+    },
+    &quot;detail&quot;: &quot;Frozen H200 gate-up-w4a8 replay; geometric mean of three archive medians&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.0,
+    &quot;samples_us&quot;: [
+      327.15875195272275
+    ],
+    &quot;ticket&quot;: 74,
+    &quot;us&quot;: 327.15875195272275,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 27,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.36139157300021907
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src23">查看</a></td></tr><tr id="e79" class="main"><td>28</td><td>#79</td><td>进入主线</td><td>常规搜索</td><td><b>197.897</b></td><td><details><summary>m1024=3　m128=23　m8=4</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;active&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 3,
+      &quot;m128&quot;: 23,
+      &quot;m8&quot;: 4
+    },
+    &quot;phase&quot;: &quot;ordinary&quot;,
+    &quot;search_seed&quot;: 1242763797,
+    &quot;seed&quot;: 3833050887,
+    &quot;t&quot;: 10,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;m1024&quot;: 3,
+            &quot;m128&quot;: 23,
+            &quot;m8&quot;: 4
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;bdde81783bdec9f12af6&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;26ff0739e245f73de87e0edc2b5cda8072a5bdb70bcbf1727f29d82d77d18226&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 3,
+      &quot;m128&quot;: 23,
+      &quot;m8&quot;: 4
+    },
+    &quot;detail&quot;: &quot;Frozen H200 gate-up-w4a8 replay; geometric mean of three archive medians&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.0,
+    &quot;samples_us&quot;: [
+      197.89663522977762
+    ],
+    &quot;ticket&quot;: 78,
+    &quot;us&quot;: 197.89663522977762,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 28,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.3769613100002971
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src4">查看</a></td></tr><tr id="e82" class="main"><td>29</td><td>#82</td><td>进入主线</td><td>常规搜索</td><td><b>389.751</b></td><td><details><summary>m1024=14　m128=14　m8=14</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;active&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 14,
+      &quot;m128&quot;: 14,
+      &quot;m8&quot;: 14
+    },
+    &quot;phase&quot;: &quot;ordinary&quot;,
+    &quot;search_seed&quot;: 2093732104,
+    &quot;seed&quot;: 3395326194,
+    &quot;t&quot;: 11,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;m1024&quot;: 14,
+            &quot;m128&quot;: 14,
+            &quot;m8&quot;: 14
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;bdde81783bdec9f12af6&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;64b0f78fa89545711bf7d5a3100149c941d10842873746042a350376001a004b&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 14,
+      &quot;m128&quot;: 14,
+      &quot;m8&quot;: 14
+    },
+    &quot;detail&quot;: &quot;Frozen H200 gate-up-w4a8 replay; geometric mean of three archive medians&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.0,
+    &quot;samples_us&quot;: [
+      389.75114704337494
+    ],
+    &quot;ticket&quot;: 81,
+    &quot;us&quot;: 389.75114704337494,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 29,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.39309600300020975
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src11">查看</a></td></tr><tr id="e86" class="main"><td>30</td><td>#86</td><td>进入主线</td><td>常规搜索</td><td><b>187.552</b></td><td><details><summary>m1024=3　m128=16　m8=8</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;active&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 3,
+      &quot;m128&quot;: 16,
+      &quot;m8&quot;: 8
+    },
+    &quot;phase&quot;: &quot;ordinary&quot;,
+    &quot;search_seed&quot;: 3733506752,
+    &quot;seed&quot;: 2099428441,
+    &quot;t&quot;: 12,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;m1024&quot;: 3,
+            &quot;m128&quot;: 16,
+            &quot;m8&quot;: 8
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;bdde81783bdec9f12af6&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;78ee8572fc6d0084bbedfe4da9ec2c7fb34eb45121918f6c3ed4ccdbe5b73fdc&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 3,
+      &quot;m128&quot;: 16,
+      &quot;m8&quot;: 8
+    },
+    &quot;detail&quot;: &quot;Frozen H200 gate-up-w4a8 replay; geometric mean of three archive medians&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.0,
+    &quot;samples_us&quot;: [
+      187.55178087966993
+    ],
+    &quot;ticket&quot;: 85,
+    &quot;us&quot;: 187.55178087966993,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 30,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.4116589590003059
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src16">查看</a></td></tr><tr id="e89" class="main"><td>31</td><td>#89</td><td>进入主线</td><td>常规搜索</td><td><b>294.673</b></td><td><details><summary>m1024=7　m128=7　m8=7</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;active&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 7,
+      &quot;m128&quot;: 7,
+      &quot;m8&quot;: 7
+    },
+    &quot;phase&quot;: &quot;ordinary&quot;,
+    &quot;search_seed&quot;: 359547211,
+    &quot;seed&quot;: 57439161,
+    &quot;t&quot;: 13,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;m1024&quot;: 7,
+            &quot;m128&quot;: 7,
+            &quot;m8&quot;: 7
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;bdde81783bdec9f12af6&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;84b7ece187d29dc10789f5e554fc2b681b1195d7cef5595bef4808ec4196d9ce&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 7,
+      &quot;m128&quot;: 7,
+      &quot;m8&quot;: 7
+    },
+    &quot;detail&quot;: &quot;Frozen H200 gate-up-w4a8 replay; geometric mean of three archive medians&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.0,
+    &quot;samples_us&quot;: [
+      294.6727073578113
+    ],
+    &quot;ticket&quot;: 88,
+    &quot;us&quot;: 294.6727073578113,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 31,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.42521424799997476
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src17">查看</a></td></tr><tr id="e93" class="main"><td>32</td><td>#93</td><td>进入主线</td><td>常规搜索</td><td><b>176.547</b></td><td><details><summary>m1024=3　m128=16　m8=31</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;active&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 3,
+      &quot;m128&quot;: 16,
+      &quot;m8&quot;: 31
+    },
+    &quot;phase&quot;: &quot;ordinary&quot;,
+    &quot;search_seed&quot;: 2270949265,
+    &quot;seed&quot;: 1209999113,
+    &quot;t&quot;: 14,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;m1024&quot;: 3,
+            &quot;m128&quot;: 16,
+            &quot;m8&quot;: 31
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;bdde81783bdec9f12af6&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;e0c3b225f9d01cf04bbcfc1b9f3202d508acfbacfea966e76ac7b92fde6abe49&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 3,
+      &quot;m128&quot;: 16,
+      &quot;m8&quot;: 31
+    },
+    &quot;detail&quot;: &quot;Frozen H200 gate-up-w4a8 replay; geometric mean of three archive medians&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.0,
+    &quot;samples_us&quot;: [
+      176.54681654717365
+    ],
+    &quot;ticket&quot;: 92,
+    &quot;us&quot;: 176.54681654717365,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 32,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.44413498399990203
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src27">查看</a></td></tr><tr id="e96" class="main"><td>33</td><td>#96</td><td>进入主线</td><td>常规搜索</td><td><b>214.181</b></td><td><details><summary>m1024=9　m128=8　m8=2</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;active&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 9,
+      &quot;m128&quot;: 8,
+      &quot;m8&quot;: 2
+    },
+    &quot;phase&quot;: &quot;ordinary&quot;,
+    &quot;search_seed&quot;: 1445569950,
+    &quot;seed&quot;: 2423374255,
+    &quot;t&quot;: 15,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;m1024&quot;: 3,
+            &quot;m128&quot;: 16,
+            &quot;m8&quot;: 4
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 0,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: null,
+      &quot;winner&quot;: -1
+    },
+    &quot;version&quot;: &quot;bdde81783bdec9f12af6&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;ace1b33ed06b36f1531d6b4ff1202ff6ac47d3e0a9991ce463381ed9e2d0cd90&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 9,
+      &quot;m128&quot;: 8,
+      &quot;m8&quot;: 2
+    },
+    &quot;detail&quot;: &quot;Frozen H200 gate-up-w4a8 replay; geometric mean of three archive medians&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.0,
+    &quot;samples_us&quot;: [
+      214.18069040548022
+    ],
+    &quot;ticket&quot;: 95,
+    &quot;us&quot;: 214.18069040548022,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 33,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.461603494999963
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src22">查看</a></td></tr><tr id="e100" class="main"><td>34</td><td>#100</td><td>进入主线</td><td>常规搜索</td><td><b>167.717</b></td><td><details><summary>m1024=3　m128=16　m8=51</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;active&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 3,
+      &quot;m128&quot;: 16,
+      &quot;m8&quot;: 51
+    },
+    &quot;phase&quot;: &quot;ordinary&quot;,
+    &quot;search_seed&quot;: 4180385016,
+    &quot;seed&quot;: 1562484698,
+    &quot;t&quot;: 16,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;m1024&quot;: 3,
+            &quot;m128&quot;: 16,
+            &quot;m8&quot;: 51
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;bdde81783bdec9f12af6&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;3d8738303a9d05feaaa94776d425fc84f837f11fccc0365a8735492ed9c0dcc8&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 3,
+      &quot;m128&quot;: 16,
+      &quot;m8&quot;: 51
+    },
+    &quot;detail&quot;: &quot;Frozen H200 gate-up-w4a8 replay; geometric mean of three archive medians&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.0,
+    &quot;samples_us&quot;: [
+      167.71711653222798
+    ],
+    &quot;ticket&quot;: 99,
+    &quot;us&quot;: 167.71711653222798,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 34,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.48079883800028256
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src6">查看</a></td></tr><tr id="e103" class="test"><td>35</td><td>#103</td><td>末次复核</td><td>复核初始</td><td><b>406.467</b></td><td><details><summary>m1024=0　m128=0　m8=0</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;baseline&quot;,
+    &quot;checkpoint&quot;: 101,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 0,
+      &quot;m128&quot;: 0,
+      &quot;m8&quot;: 0
+    },
+    &quot;phase&quot;: &quot;final&quot;,
+    &quot;seed&quot;: 1069232860
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;bc2c11fcb608ae251415e8b508bbd2f196d1536f70ff11d85ad17fc937e520cb&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 0,
+      &quot;m128&quot;: 0,
+      &quot;m8&quot;: 0
+    },
+    &quot;detail&quot;: &quot;Frozen H200 gate-up-w4a8 replay; geometric mean of three archive medians&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.0,
+    &quot;samples_us&quot;: [
+      406.467273137656
+    ],
+    &quot;ticket&quot;: 102,
+    &quot;us&quot;: 406.467273137656,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 35,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.4955659890001698
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src24">查看</a></td></tr><tr id="e105" class="test"><td>36</td><td>#105</td><td>末次复核</td><td>复核候选</td><td><b>153.697</b></td><td><details><summary>m1024=3　m128=16　m8=4</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;selected&quot;,
+    &quot;checkpoint&quot;: 101,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 3,
+      &quot;m128&quot;: 16,
+      &quot;m8&quot;: 4
+    },
+    &quot;phase&quot;: &quot;final&quot;,
+    &quot;seed&quot;: 1069232860
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;210f17b2f37f9b5571c7f6b719c6fcfccce7ac7b4da5235a8ca0a3447d2ba1b4&quot;,
+    &quot;config&quot;: {
+      &quot;m1024&quot;: 3,
+      &quot;m128&quot;: 16,
+      &quot;m8&quot;: 4
+    },
+    &quot;detail&quot;: &quot;Frozen H200 gate-up-w4a8 replay; geometric mean of three archive medians&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.0,
+    &quot;samples_us&quot;: [
+      153.697123723197
+    ],
+    &quot;ticket&quot;: 104,
+    &quot;us&quot;: 153.697123723197,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 36,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.5037634670002262
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src3">查看</a></td></tr></tbody></table></div></section><section id="code"><h2>代码与版本</h2><a href="#src3">查看最终导出产物 ↗</a><article class="src" id="src0"><p>SHA-256　<code>05f0db342575138c1ab6d43ad7d5cb8405a01b6f1aca87112a5c4cdfd00e7e89</code></p><pre>{&quot;dispatch&quot;: {&quot;m1024&quot;: {&quot;archive_round&quot;: 39, &quot;evaluation_archive_round&quot;: 39}, &quot;m128&quot;: {&quot;archive_round&quot;: 56, &quot;evaluation_archive_round&quot;: 56}, &quot;m8&quot;: {&quot;archive_round&quot;: 51, &quot;evaluation_archive_round&quot;: 51}}, &quot;ledger&quot;: &quot;forge-humming-h200-dispatch-v1/gate-up-w4a8/dd79c51bfd7ba41f00eb0c98cc00b77b66ee5c000976c2a01da1288afabc2a04&quot;}</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src1"><p>SHA-256　<code>0bde911a5f5dd9991e44ae0cdd6fb68d4c19de44a098a3b5724b5c64f4209f9b</code></p><pre>{&quot;dispatch&quot;: {&quot;m1024&quot;: {&quot;archive_round&quot;: 62, &quot;evaluation_archive_round&quot;: 62}, &quot;m128&quot;: {&quot;archive_round&quot;: 56, &quot;evaluation_archive_round&quot;: 56}, &quot;m8&quot;: {&quot;archive_round&quot;: 50, &quot;evaluation_archive_round&quot;: 50}}, &quot;ledger&quot;: &quot;forge-humming-h200-dispatch-v1/gate-up-w4a8/dd79c51bfd7ba41f00eb0c98cc00b77b66ee5c000976c2a01da1288afabc2a04&quot;}</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src2"><p>SHA-256　<code>1cd8a98b97ad987f3a298260669e4d21565e9850aa6534a71da7c020657c2e50</code></p><pre>{&quot;dispatch&quot;: {&quot;m1024&quot;: {&quot;archive_round&quot;: 127, &quot;evaluation_archive_round&quot;: 54}, &quot;m128&quot;: {&quot;archive_round&quot;: 56, &quot;evaluation_archive_round&quot;: 56}, &quot;m8&quot;: {&quot;archive_round&quot;: 50, &quot;evaluation_archive_round&quot;: 50}}, &quot;ledger&quot;: &quot;forge-humming-h200-dispatch-v1/gate-up-w4a8/dd79c51bfd7ba41f00eb0c98cc00b77b66ee5c000976c2a01da1288afabc2a04&quot;}</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src3"><p>SHA-256　<code>210f17b2f37f9b5571c7f6b719c6fcfccce7ac7b4da5235a8ca0a3447d2ba1b4</code></p><pre>{&quot;dispatch&quot;: {&quot;m1024&quot;: {&quot;archive_round&quot;: 127, &quot;evaluation_archive_round&quot;: 54}, &quot;m128&quot;: {&quot;archive_round&quot;: 56, &quot;evaluation_archive_round&quot;: 56}, &quot;m8&quot;: {&quot;archive_round&quot;: 60, &quot;evaluation_archive_round&quot;: 60}}, &quot;ledger&quot;: &quot;forge-humming-h200-dispatch-v1/gate-up-w4a8/dd79c51bfd7ba41f00eb0c98cc00b77b66ee5c000976c2a01da1288afabc2a04&quot;}</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src4"><p>SHA-256　<code>26ff0739e245f73de87e0edc2b5cda8072a5bdb70bcbf1727f29d82d77d18226</code></p><pre>{&quot;dispatch&quot;: {&quot;m1024&quot;: {&quot;archive_round&quot;: 127, &quot;evaluation_archive_round&quot;: 54}, &quot;m128&quot;: {&quot;archive_round&quot;: 9, &quot;evaluation_archive_round&quot;: 9}, &quot;m8&quot;: {&quot;archive_round&quot;: 60, &quot;evaluation_archive_round&quot;: 60}}, &quot;ledger&quot;: &quot;forge-humming-h200-dispatch-v1/gate-up-w4a8/dd79c51bfd7ba41f00eb0c98cc00b77b66ee5c000976c2a01da1288afabc2a04&quot;}</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src5"><p>SHA-256　<code>2ea7d46828f51cf21d006c8d97d477600363e50083e35226df62f7a75960e28a</code></p><pre>{&quot;dispatch&quot;: {&quot;m1024&quot;: {&quot;archive_round&quot;: 49, &quot;evaluation_archive_round&quot;: 49}, &quot;m128&quot;: {&quot;archive_round&quot;: 56, &quot;evaluation_archive_round&quot;: 56}, &quot;m8&quot;: {&quot;archive_round&quot;: 51, &quot;evaluation_archive_round&quot;: 51}}, &quot;ledger&quot;: &quot;forge-humming-h200-dispatch-v1/gate-up-w4a8/dd79c51bfd7ba41f00eb0c98cc00b77b66ee5c000976c2a01da1288afabc2a04&quot;}</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src6"><p>SHA-256　<code>3d8738303a9d05feaaa94776d425fc84f837f11fccc0365a8735492ed9c0dcc8</code></p><pre>{&quot;dispatch&quot;: {&quot;m1024&quot;: {&quot;archive_round&quot;: 127, &quot;evaluation_archive_round&quot;: 54}, &quot;m128&quot;: {&quot;archive_round&quot;: 56, &quot;evaluation_archive_round&quot;: 56}, &quot;m8&quot;: {&quot;archive_round&quot;: 55, &quot;evaluation_archive_round&quot;: 55}}, &quot;ledger&quot;: &quot;forge-humming-h200-dispatch-v1/gate-up-w4a8/dd79c51bfd7ba41f00eb0c98cc00b77b66ee5c000976c2a01da1288afabc2a04&quot;}</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src7"><p>SHA-256　<code>43ecd3911a8b7be25b399e6efb8945581e98258cd54778329ee126ac20262a7d</code></p><pre>{&quot;dispatch&quot;: {&quot;m1024&quot;: {&quot;archive_round&quot;: 127, &quot;evaluation_archive_round&quot;: 54}, &quot;m128&quot;: {&quot;archive_round&quot;: 52, &quot;evaluation_archive_round&quot;: 52}, &quot;m8&quot;: {&quot;archive_round&quot;: 50, &quot;evaluation_archive_round&quot;: 50}}, &quot;ledger&quot;: &quot;forge-humming-h200-dispatch-v1/gate-up-w4a8/dd79c51bfd7ba41f00eb0c98cc00b77b66ee5c000976c2a01da1288afabc2a04&quot;}</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src8"><p>SHA-256　<code>451b40640df3e61fdbf1e290ae0fdf37ee5f89bac7aadd06e85b47d62c473601</code></p><pre>{&quot;dispatch&quot;: {&quot;m1024&quot;: {&quot;archive_round&quot;: 8, &quot;evaluation_archive_round&quot;: 8}, &quot;m128&quot;: {&quot;archive_round&quot;: 8, &quot;evaluation_archive_round&quot;: 8}, &quot;m8&quot;: {&quot;archive_round&quot;: 8, &quot;evaluation_archive_round&quot;: 8}}, &quot;ledger&quot;: &quot;forge-humming-h200-dispatch-v1/gate-up-w4a8/dd79c51bfd7ba41f00eb0c98cc00b77b66ee5c000976c2a01da1288afabc2a04&quot;}</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src9"><p>SHA-256　<code>48907356cd0a77a6fc3b4e99bd643158ec69791f9af127c47fdd28f9184d90d9</code></p><pre>{&quot;dispatch&quot;: {&quot;m1024&quot;: {&quot;archive_round&quot;: 43, &quot;evaluation_archive_round&quot;: 43}, &quot;m128&quot;: {&quot;archive_round&quot;: 43, &quot;evaluation_archive_round&quot;: 43}, &quot;m8&quot;: {&quot;archive_round&quot;: 43, &quot;evaluation_archive_round&quot;: 43}}, &quot;ledger&quot;: &quot;forge-humming-h200-dispatch-v1/gate-up-w4a8/dd79c51bfd7ba41f00eb0c98cc00b77b66ee5c000976c2a01da1288afabc2a04&quot;}</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src10"><p>SHA-256　<code>53194ba43b3669f548729939e93516ed3fc86e99f3536f0f3386ed5dd4b505aa</code></p><pre>{&quot;dispatch&quot;: {&quot;m1024&quot;: {&quot;archive_round&quot;: 127, &quot;evaluation_archive_round&quot;: 54}, &quot;m128&quot;: {&quot;archive_round&quot;: 14, &quot;evaluation_archive_round&quot;: 14}, &quot;m8&quot;: {&quot;archive_round&quot;: 50, &quot;evaluation_archive_round&quot;: 50}}, &quot;ledger&quot;: &quot;forge-humming-h200-dispatch-v1/gate-up-w4a8/dd79c51bfd7ba41f00eb0c98cc00b77b66ee5c000976c2a01da1288afabc2a04&quot;}</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src11"><p>SHA-256　<code>64b0f78fa89545711bf7d5a3100149c941d10842873746042a350376001a004b</code></p><pre>{&quot;dispatch&quot;: {&quot;m1024&quot;: {&quot;archive_round&quot;: 5, &quot;evaluation_archive_round&quot;: 5}, &quot;m128&quot;: {&quot;archive_round&quot;: 5, &quot;evaluation_archive_round&quot;: 5}, &quot;m8&quot;: {&quot;archive_round&quot;: 5, &quot;evaluation_archive_round&quot;: 5}}, &quot;ledger&quot;: &quot;forge-humming-h200-dispatch-v1/gate-up-w4a8/dd79c51bfd7ba41f00eb0c98cc00b77b66ee5c000976c2a01da1288afabc2a04&quot;}</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src12"><p>SHA-256　<code>659611c36e76d9a54e026ec56ac985bb1487a5ea323cb1937d596f4a91add1bb</code></p><pre>{&quot;dispatch&quot;: {&quot;m1024&quot;: {&quot;archive_round&quot;: 11, &quot;evaluation_archive_round&quot;: 11}, &quot;m128&quot;: {&quot;archive_round&quot;: 56, &quot;evaluation_archive_round&quot;: 56}, &quot;m8&quot;: {&quot;archive_round&quot;: 50, &quot;evaluation_archive_round&quot;: 50}}, &quot;ledger&quot;: &quot;forge-humming-h200-dispatch-v1/gate-up-w4a8/dd79c51bfd7ba41f00eb0c98cc00b77b66ee5c000976c2a01da1288afabc2a04&quot;}</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src13"><p>SHA-256　<code>6b336b1aa406bec79983ef884442e07d9ac8ea26934282b8f97aee1613ad7cd7</code></p><pre>{&quot;dispatch&quot;: {&quot;m1024&quot;: {&quot;archive_round&quot;: 127, &quot;evaluation_archive_round&quot;: 54}, &quot;m128&quot;: {&quot;archive_round&quot;: 56, &quot;evaluation_archive_round&quot;: 56}, &quot;m8&quot;: {&quot;archive_round&quot;: 51, &quot;evaluation_archive_round&quot;: 51}}, &quot;ledger&quot;: &quot;forge-humming-h200-dispatch-v1/gate-up-w4a8/dd79c51bfd7ba41f00eb0c98cc00b77b66ee5c000976c2a01da1288afabc2a04&quot;}</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src14"><p>SHA-256　<code>7770753f99118f4e5014f30e77eca2376c50b41aeb8f24890f6c5c0d1666bdae</code></p><pre>{&quot;dispatch&quot;: {&quot;m1024&quot;: {&quot;archive_round&quot;: 6, &quot;evaluation_archive_round&quot;: 6}, &quot;m128&quot;: {&quot;archive_round&quot;: 52, &quot;evaluation_archive_round&quot;: 52}, &quot;m8&quot;: {&quot;archive_round&quot;: 50, &quot;evaluation_archive_round&quot;: 50}}, &quot;ledger&quot;: &quot;forge-humming-h200-dispatch-v1/gate-up-w4a8/dd79c51bfd7ba41f00eb0c98cc00b77b66ee5c000976c2a01da1288afabc2a04&quot;}</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src15"><p>SHA-256　<code>784e3ead74ceaa1cd7f043ea6d7baa047cae5758d9a099c81b99adda26ac3dea</code></p><pre>{&quot;dispatch&quot;: {&quot;m1024&quot;: {&quot;archive_round&quot;: 21, &quot;evaluation_archive_round&quot;: 21}, &quot;m128&quot;: {&quot;archive_round&quot;: 39, &quot;evaluation_archive_round&quot;: 39}, &quot;m8&quot;: {&quot;archive_round&quot;: 27, &quot;evaluation_archive_round&quot;: 27}}, &quot;ledger&quot;: &quot;forge-humming-h200-dispatch-v1/gate-up-w4a8/dd79c51bfd7ba41f00eb0c98cc00b77b66ee5c000976c2a01da1288afabc2a04&quot;}</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src16"><p>SHA-256　<code>78ee8572fc6d0084bbedfe4da9ec2c7fb34eb45121918f6c3ed4ccdbe5b73fdc</code></p><pre>{&quot;dispatch&quot;: {&quot;m1024&quot;: {&quot;archive_round&quot;: 127, &quot;evaluation_archive_round&quot;: 54}, &quot;m128&quot;: {&quot;archive_round&quot;: 56, &quot;evaluation_archive_round&quot;: 56}, &quot;m8&quot;: {&quot;archive_round&quot;: 35, &quot;evaluation_archive_round&quot;: 35}}, &quot;ledger&quot;: &quot;forge-humming-h200-dispatch-v1/gate-up-w4a8/dd79c51bfd7ba41f00eb0c98cc00b77b66ee5c000976c2a01da1288afabc2a04&quot;}</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src17"><p>SHA-256　<code>84b7ece187d29dc10789f5e554fc2b681b1195d7cef5595bef4808ec4196d9ce</code></p><pre>{&quot;dispatch&quot;: {&quot;m1024&quot;: {&quot;archive_round&quot;: 17, &quot;evaluation_archive_round&quot;: 17}, &quot;m128&quot;: {&quot;archive_round&quot;: 17, &quot;evaluation_archive_round&quot;: 17}, &quot;m8&quot;: {&quot;archive_round&quot;: 17, &quot;evaluation_archive_round&quot;: 17}}, &quot;ledger&quot;: &quot;forge-humming-h200-dispatch-v1/gate-up-w4a8/dd79c51bfd7ba41f00eb0c98cc00b77b66ee5c000976c2a01da1288afabc2a04&quot;}</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src18"><p>SHA-256　<code>9bacf4bdefc0b3c59c7477bc39387cd0ff88dcf504531e2829655231a626e7b7</code></p><pre>{&quot;dispatch&quot;: {&quot;m1024&quot;: {&quot;archive_round&quot;: 5, &quot;evaluation_archive_round&quot;: 5}, &quot;m128&quot;: {&quot;archive_round&quot;: 56, &quot;evaluation_archive_round&quot;: 56}, &quot;m8&quot;: {&quot;archive_round&quot;: 50, &quot;evaluation_archive_round&quot;: 50}}, &quot;ledger&quot;: &quot;forge-humming-h200-dispatch-v1/gate-up-w4a8/dd79c51bfd7ba41f00eb0c98cc00b77b66ee5c000976c2a01da1288afabc2a04&quot;}</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src19"><p>SHA-256　<code>9bec51f99926022b239c61e203d02d11759711f537047f54ce6ab19bb936490a</code></p><pre>{&quot;dispatch&quot;: {&quot;m1024&quot;: {&quot;archive_round&quot;: 1, &quot;evaluation_archive_round&quot;: 1}, &quot;m128&quot;: {&quot;archive_round&quot;: 39, &quot;evaluation_archive_round&quot;: 39}, &quot;m8&quot;: {&quot;archive_round&quot;: 1, &quot;evaluation_archive_round&quot;: 1}}, &quot;ledger&quot;: &quot;forge-humming-h200-dispatch-v1/gate-up-w4a8/dd79c51bfd7ba41f00eb0c98cc00b77b66ee5c000976c2a01da1288afabc2a04&quot;}</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src20"><p>SHA-256　<code>a1e0f6c2b4791041f541c1d0a1da3bfb8216dc86dfcc6e16be6c85f9e55b3852</code></p><pre>{&quot;dispatch&quot;: {&quot;m1024&quot;: {&quot;archive_round&quot;: 35, &quot;evaluation_archive_round&quot;: 35}, &quot;m128&quot;: {&quot;archive_round&quot;: 35, &quot;evaluation_archive_round&quot;: 35}, &quot;m8&quot;: {&quot;archive_round&quot;: 35, &quot;evaluation_archive_round&quot;: 35}}, &quot;ledger&quot;: &quot;forge-humming-h200-dispatch-v1/gate-up-w4a8/dd79c51bfd7ba41f00eb0c98cc00b77b66ee5c000976c2a01da1288afabc2a04&quot;}</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src21"><p>SHA-256　<code>a50e08f1b719c63117dde49cbbfdc11dec93c63cc8fa2e426bac26a564cdcf3a</code></p><pre>{&quot;dispatch&quot;: {&quot;m1024&quot;: {&quot;archive_round&quot;: 1, &quot;evaluation_archive_round&quot;: 1}, &quot;m128&quot;: {&quot;archive_round&quot;: 39, &quot;evaluation_archive_round&quot;: 39}, &quot;m8&quot;: {&quot;archive_round&quot;: 50, &quot;evaluation_archive_round&quot;: 50}}, &quot;ledger&quot;: &quot;forge-humming-h200-dispatch-v1/gate-up-w4a8/dd79c51bfd7ba41f00eb0c98cc00b77b66ee5c000976c2a01da1288afabc2a04&quot;}</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src22"><p>SHA-256　<code>ace1b33ed06b36f1531d6b4ff1202ff6ac47d3e0a9991ce463381ed9e2d0cd90</code></p><pre>{&quot;dispatch&quot;: {&quot;m1024&quot;: {&quot;archive_round&quot;: 8, &quot;evaluation_archive_round&quot;: 8}, &quot;m128&quot;: {&quot;archive_round&quot;: 35, &quot;evaluation_archive_round&quot;: 35}, &quot;m8&quot;: {&quot;archive_round&quot;: 40, &quot;evaluation_archive_round&quot;: 40}}, &quot;ledger&quot;: &quot;forge-humming-h200-dispatch-v1/gate-up-w4a8/dd79c51bfd7ba41f00eb0c98cc00b77b66ee5c000976c2a01da1288afabc2a04&quot;}</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src23"><p>SHA-256　<code>b7c95dafa096b60b597144428d1ddd509e582b95832a80d7766e96fd2d071068</code></p><pre>{&quot;dispatch&quot;: {&quot;m1024&quot;: {&quot;archive_round&quot;: 12, &quot;evaluation_archive_round&quot;: 12}, &quot;m128&quot;: {&quot;archive_round&quot;: 12, &quot;evaluation_archive_round&quot;: 12}, &quot;m8&quot;: {&quot;archive_round&quot;: 12, &quot;evaluation_archive_round&quot;: 12}}, &quot;ledger&quot;: &quot;forge-humming-h200-dispatch-v1/gate-up-w4a8/dd79c51bfd7ba41f00eb0c98cc00b77b66ee5c000976c2a01da1288afabc2a04&quot;}</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src24"><p>SHA-256　<code>bc2c11fcb608ae251415e8b508bbd2f196d1536f70ff11d85ad17fc937e520cb</code></p><pre>{&quot;dispatch&quot;: {&quot;m1024&quot;: {&quot;archive_round&quot;: 1, &quot;evaluation_archive_round&quot;: 1}, &quot;m128&quot;: {&quot;archive_round&quot;: 1, &quot;evaluation_archive_round&quot;: 1}, &quot;m8&quot;: {&quot;archive_round&quot;: 1, &quot;evaluation_archive_round&quot;: 1}}, &quot;ledger&quot;: &quot;forge-humming-h200-dispatch-v1/gate-up-w4a8/dd79c51bfd7ba41f00eb0c98cc00b77b66ee5c000976c2a01da1288afabc2a04&quot;}</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src25"><p>SHA-256　<code>c04bea5298c58c3897b0072149fe3d98b48fe0ad303b93326249e863ce981913</code></p><pre>{&quot;dispatch&quot;: {&quot;m1024&quot;: {&quot;archive_round&quot;: 39, &quot;evaluation_archive_round&quot;: 39}, &quot;m128&quot;: {&quot;archive_round&quot;: 39, &quot;evaluation_archive_round&quot;: 39}, &quot;m8&quot;: {&quot;archive_round&quot;: 39, &quot;evaluation_archive_round&quot;: 39}}, &quot;ledger&quot;: &quot;forge-humming-h200-dispatch-v1/gate-up-w4a8/dd79c51bfd7ba41f00eb0c98cc00b77b66ee5c000976c2a01da1288afabc2a04&quot;}</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src26"><p>SHA-256　<code>d7dcf015f15ab027911e11128bbea8141caa7c746ffb24c39d2ae5ada23c8eb9</code></p><pre>{&quot;dispatch&quot;: {&quot;m1024&quot;: {&quot;archive_round&quot;: 1, &quot;evaluation_archive_round&quot;: 1}, &quot;m128&quot;: {&quot;archive_round&quot;: 52, &quot;evaluation_archive_round&quot;: 52}, &quot;m8&quot;: {&quot;archive_round&quot;: 50, &quot;evaluation_archive_round&quot;: 50}}, &quot;ledger&quot;: &quot;forge-humming-h200-dispatch-v1/gate-up-w4a8/dd79c51bfd7ba41f00eb0c98cc00b77b66ee5c000976c2a01da1288afabc2a04&quot;}</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src27"><p>SHA-256　<code>e0c3b225f9d01cf04bbcfc1b9f3202d508acfbacfea966e76ac7b92fde6abe49</code></p><pre>{&quot;dispatch&quot;: {&quot;m1024&quot;: {&quot;archive_round&quot;: 127, &quot;evaluation_archive_round&quot;: 54}, &quot;m128&quot;: {&quot;archive_round&quot;: 56, &quot;evaluation_archive_round&quot;: 56}, &quot;m8&quot;: {&quot;archive_round&quot;: 41, &quot;evaluation_archive_round&quot;: 41}}, &quot;ledger&quot;: &quot;forge-humming-h200-dispatch-v1/gate-up-w4a8/dd79c51bfd7ba41f00eb0c98cc00b77b66ee5c000976c2a01da1288afabc2a04&quot;}</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src28"><p>SHA-256　<code>eb99d9f371da2965cb990f35a246d141494a6b8515f97fd9ec1bf41d84733b5d</code></p><pre>{&quot;dispatch&quot;: {&quot;m1024&quot;: {&quot;archive_round&quot;: 40, &quot;evaluation_archive_round&quot;: 40}, &quot;m128&quot;: {&quot;archive_round&quot;: 56, &quot;evaluation_archive_round&quot;: 56}, &quot;m8&quot;: {&quot;archive_round&quot;: 60, &quot;evaluation_archive_round&quot;: 60}}, &quot;ledger&quot;: &quot;forge-humming-h200-dispatch-v1/gate-up-w4a8/dd79c51bfd7ba41f00eb0c98cc00b77b66ee5c000976c2a01da1288afabc2a04&quot;}</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src29"><p>SHA-256　<code>f67292410d4ce3f9adfbc9ad748e92339b91878709de05c2a52637674e9a5487</code></p><pre>{&quot;dispatch&quot;: {&quot;m1024&quot;: {&quot;archive_round&quot;: 51, &quot;evaluation_archive_round&quot;: 51}, &quot;m128&quot;: {&quot;archive_round&quot;: 51, &quot;evaluation_archive_round&quot;: 51}, &quot;m8&quot;: {&quot;archive_round&quot;: 51, &quot;evaluation_archive_round&quot;: 51}}, &quot;ledger&quot;: &quot;forge-humming-h200-dispatch-v1/gate-up-w4a8/dd79c51bfd7ba41f00eb0c98cc00b77b66ee5c000976c2a01da1288afabc2a04&quot;}</pre><a href="#ledger">返回测量账本</a></article><details><summary>当前工作机制与历史版本</summary><pre>{
+  &quot;versions&quot;: [
+    &quot;9a9fe3134c928cd37446&quot;,
+    &quot;bdde81783bdec9f12af6&quot;
+  ],
+  &quot;program&quot;: {
+    &quot;nodes&quot;: [
+      {
+        &quot;count&quot;: 1,
+        &quot;op&quot;: &quot;expert&quot;,
+        &quot;parent&quot;: -1
+      }
+    ],
+    &quot;prompt&quot;: &quot;&quot;,
+    &quot;score&quot;: 0,
+    &quot;window&quot;: 64
+  },
+  &quot;pending&quot;: null
+}</pre></details><details><summary>累计经验</summary><pre>[
+  {
+    &quot;delayed&quot;: {
+      &quot;residual&quot;: [
+        null
+      ],
+      &quot;total&quot;: [
+        0.05717397985008343
+      ],
+      &quot;trial&quot;: 49,
+      &quot;winner&quot;: &quot;new&quot;
+    },
+    &quot;from_version&quot;: &quot;9a9fe3134c928cd37446&quot;,
+    &quot;hypothesis&quot;: &quot;An untried layout or a shared dispatch is more valuable than another neighborhood search.&quot;,
+    &quot;id&quot;: &quot;knowledge&quot;,
+    &quot;local&quot;: {
+      &quot;residual&quot;: [
+        0.010464278718359355,
+        0.018412602720766346
+      ],
+      &quot;total&quot;: [
+        0.010464278718359355,
+        0.018412602720766346
+      ],
+      &quot;trial&quot;: 25,
+      &quot;winner&quot;: &quot;new&quot;
+    },
+    &quot;panel&quot;: &quot;council&quot;,
+    &quot;patch&quot;: {
+      &quot;base&quot;: &quot;9a9fe3134c928cd37446&quot;,
+      &quot;changes&quot;: [
+        {
+          &quot;after&quot;: &quot;expert&quot;,
+          &quot;before&quot;: &quot;mutate&quot;,
+          &quot;path&quot;: &quot;nodes.0.op&quot;,
+          &quot;scope&quot;: &quot;search&quot;
+        }
+      ],
+      &quot;mode&quot;: &quot;swap&quot;,
+      &quot;request&quot;: null,
+      &quot;rollback&quot;: &quot;9a9fe3134c928cd37446&quot;,
+      &quot;target&quot;: &quot;bdde81783bdec9f12af6&quot;
+    },
+    &quot;problem&quot;: &quot;coverage&quot;,
+    &quot;program&quot;: {
+      &quot;nodes&quot;: [
+        {
+          &quot;count&quot;: 1,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1
+        }
+      ],
+      &quot;prompt&quot;: &quot;&quot;,
+      &quot;score&quot;: 0,
+      &quot;window&quot;: 64
+    },
+    &quot;result&quot;: &quot;retain&quot;,
+    &quot;review&quot;: 24,
+    &quot;sources&quot;: [
+      &quot;forgekernel&quot;,
+      &quot;simple&quot;
+    ]
+  }
+]</pre></details><details><summary>环境与运行选项</summary><pre>{
+  &quot;assets&quot;: &quot;dd7866e2f8862e2b4bbc&quot;,
+  &quot;engine&quot;: &quot;63b00e460e1941e24237&quot;,
+  &quot;fingerprint&quot;: &quot;forge-humming-h200-dispatch-v1/gate-up-w4a8/dd79c51bfd7ba41f00eb0c98cc00b77b66ee5c000976c2a01da1288afabc2a04&quot;,
+  &quot;options&quot;: {
+    &quot;agenda&quot;: null,
+    &quot;allow_tpe&quot;: false,
+    &quot;calls&quot;: 36,
+    &quot;critic_model&quot;: null,
+    &quot;designer_model&quot;: null,
+    &quot;dollars&quot;: null,
+    &quot;edits&quot;: &quot;both&quot;,
+    &quot;gpu_s&quot;: null,
+    &quot;grants&quot;: null,
+    &quot;mode&quot;: &quot;adaptive&quot;,
+    &quot;model&quot;: null,
+    &quot;panel&quot;: &quot;council&quot;,
+    &quot;program&quot;: null,
+    &quot;recipes&quot;: null,
+    &quot;seed&quot;: 11,
+    &quot;start&quot;: &quot;local&quot;,
+    &quot;tokens&quot;: 0,
+    &quot;wall_s&quot;: null
+  },
+  &quot;optuna&quot;: null,
+  &quot;plugins&quot;: {},
+  &quot;python&quot;: &quot;3.12.3&quot;,
+  &quot;task&quot;: &quot;archive&quot;
+}</pre></details></section><footer>本地生成 · 包含实验数据和源码，请保留在私有环境中。　<a href="#top">回到顶部 ↑</a></footer></main></body></html>

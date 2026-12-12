@@ -10,7 +10,9 @@ from pathlib import Path
 from random import Random
 from statistics import mean
 
-from .council import audit, designer, diagnose, domain
+from . import plugins
+from .council import audit, designer, diagnose, domain, refine, route
+from .edits import SCOPES, apply_edit, authorize
 from .working import FEATURES, OPS, best, digest, node, preset, synthesize, validate
 
 ASSETS = Path(__file__).with_name("assets")
@@ -20,12 +22,16 @@ DEFAULT = json.loads((ASSETS / "recipes.json").read_text())
 
 def build(change, current, history, space):
     p = deepcopy(current)
+    if "edit" in change:
+        return apply_edit(current, change["edit"], space)[0]
     if "preset" in change:
         p = preset(change["preset"])
     elif "program" in change:
         p = deepcopy(change["program"])
     elif "window" in change:
-        if current["score"] == 0 and not any(n["op"] in ("tpe", "model") for n in p["nodes"]):
+        if current["score"] == 0 and all(
+            n["op"] in ("random", "mutate", "expert") for n in p["nodes"]
+        ):
             return
         p["window"] = change["window"]
     elif change.get("learn"):
@@ -49,9 +55,9 @@ def build(change, current, history, space):
     return validate(p, space) if p != current else None
 
 
-def sources(ids):
+def sources(ids, studies=STUDIES):
     return [
-        {"id": i, "finding": STUDIES[i]["finding"], "caveat": STUDIES[i]["caveat"]} for i in ids
+        {"id": i, "finding": studies[i]["finding"], "caveat": studies[i]["caveat"]} for i in ids
     ]
 
 
@@ -78,28 +84,68 @@ def choose_plan(report, experience, bridge, remaining):
 class Board:
     """Independent domain, workflow, empirical-design and cost decisions with shared evidence."""
 
-    def __init__(self, recipes=None, allow_tpe=False):
+    def __init__(self, recipes=None, allow_tpe=False, grants=SCOPES, panel="council", edits="both"):
+        self.grants, self.panel = grants, panel
+        self.edits = edits
+        self.studies = STUDIES.copy()
         self.recipes = DEFAULT + (recipes or [])
+        for r in recipes or []:
+            for card in r.get("evidence", []):
+                if card["id"] in self.studies or not all(
+                    isinstance(card.get(k), str) and card[k]
+                    for k in ("id", "title", "finding", "caveat", "url")
+                ):
+                    raise ValueError("duplicate or incomplete study")
+                self.studies[card["id"]] = card
         ids = [r["id"] for r in self.recipes]
-        if len(set(ids)) != len(ids) or set(ids) & {"model", "reuse", "probe"}:
+        if len(set(ids)) != len(ids) or set(ids) & {
+            "model",
+            "reuse",
+            "probe",
+            "change-line",
+            "noise",
+            "repair",
+            "reflect",
+            "widen",
+            "swap-mcts",
+            "swap-greedy",
+            "swap-anneal",
+        }:
             raise ValueError("recipe ids must be unique and non-reserved")
         for recipe in self.recipes:
             if not 0 < recipe["prior"] < 1 or not recipe["sources"]:
                 raise ValueError("expected a prior probability and sources")
-            sources(recipe["sources"])
+            sources(recipe["sources"], self.studies)
+            if set(recipe.get("when", {})) - {"problems", "tasks", "min_history"}:
+                raise ValueError("unknown recipe precondition")
         self.allow_tpe = allow_tpe
 
-    def investigate(self, task, state, request, remaining, seed, bridge, ask=None, inspect=None):
+    def investigate(
+        self,
+        task,
+        state,
+        request,
+        remaining,
+        seed,
+        bridge,
+        ask=None,
+        inspect=None,
+        instruction=None,
+        critique=None,
+    ):
         history, current = state["history"], state["program"]
         credit = state["credit"]
         # The diagnostic agent sees evidence IDs, then pulls a failure only if needed.
         problem = request["problem"]
         diagnosis = diagnose(task, history, request, inspect)
+        panel, teams = route(self.panel, credit, remaining, seed)
         plan = choose_plan(request, credit, bridge, remaining)
         # Reserve a delayed comparison and at least one ordinary step, even if it might lose.
         price = plan["calls"] + 2 * plan["follow"]
         review = dict(
             diagnosis=diagnosis,
+            panel=panel,
+            teams=teams,
             plan=plan,
             bids=[],
             meta=digest(credit),
@@ -110,27 +156,72 @@ class Board:
             review["reason"] = "insufficient budget for both comparisons"
             return review
         rng = Random(seed)
-        candidates = self.recipes.copy()
-        advice = domain(task, history, diagnosis)
-        invented = designer(task, history, diagnosis, advice, credit)
-        if invented:
-            candidates.append(invented)
-        review["advice"] = advice
-        # A previously confirmed program competes as a complete individual, not an automatic edit.
-        for e in reversed(credit):
-            if e["result"] == "retain" and e["program"] != current:
+        if instruction is not None:
+            edit = dict(instruction["edit"])
+            edit.setdefault("base", digest(current))
+            try:
+                program, patch = apply_edit(current, edit, task.space, self.grants)
+                if self.edits not in ("both", patch["mode"]):
+                    raise ValueError("mode outside grants")
+            except (ValueError, TypeError, KeyError) as exc:
+                review.update(
+                    reason="edit rejected", veto={"agenda": str(exc)[:200]}, instruction=instruction
+                )
+                return review
+            selected = dict(
+                id="agenda-" + digest(instruction),
+                owner="experiment",
+                hypothesis=instruction["hypothesis"],
+                sources=instruction.get("sources", ["chill"]),
+                program=program,
+                version=digest(program),
+                patch=patch,
+            )
+            review.update(
+                decision="challenge",
+                panel="agenda",
+                selected=selected,
+                research=sources(selected["sources"], self.studies),
+            )
+            return review
+        if panel == "solo":
+            # Single proposer. Without inference, use the cheap domain intervention.
+            candidates = [] if ask else [r for r in self.recipes if r["id"] == "knowledge"]
+            advice = {}
+        else:
+            candidates = self.recipes.copy()
+            advice = domain(task, history, diagnosis)
+            invented = designer(task, history, diagnosis, advice, credit)
+            if invented:
+                candidates.append(invented)
+            review["advice"] = advice
+            # A previously confirmed program competes as a complete individual, not an automatic edit.
+            for e in reversed(credit):
+                if e["result"] == "retain" and e["program"] != current:
+                    candidates.append(
+                        dict(
+                            id="reuse",
+                            owner="archivist",
+                            sources=["gepa", "cig"],
+                            prior=0.62,
+                            hypothesis="Transfer a confirmed earlier policy",
+                            change={"program": e["program"]},
+                        )
+                    )
+                    break
+
+            candidates.extend(refine(current, request, history))
+            for op in ("mcts", "greedy", "anneal"):
                 candidates.append(
                     dict(
-                        id="reuse",
-                        owner="archivist",
-                        sources=["gepa", "cig"],
-                        prior=0.62,
-                        hypothesis="Transfer a confirmed earlier policy",
-                        change={"program": e["program"]},
+                        id="swap-" + op,
+                        owner="search",
+                        prior=0.5,
+                        sources=["simple"],
+                        hypothesis=f"Replace the lead operator with {op}, preserving the rest of the graph.",
+                        change={"edit": dict(mode="swap", base=digest(current), node=0, search=op)},
                     )
                 )
-                break
-
         if ask:
             ctx = dict(
                 task=task.name,
@@ -140,21 +231,28 @@ class Board:
                 advice=advice,
                 current=current,
                 features=sorted(FEATURES),
-                ops=sorted(OPS - {"tpe"}),
-                studies=sources(["gepa", "mass", "simple"]),
+                ops=sorted((OPS - {"tpe"}) | plugins.names()),
+                grants=sorted(self.grants),
+                base=digest(current),
+                studies=sources(
+                    ["gepa", "mass", "simple"] + [k for k in self.studies if k not in STUDIES][:3],
+                    self.studies,
+                ),
                 recent=history[-4:],
                 outcomes=[(e["id"], e["result"]) for e in credit[-6:]],
             )
             proposal = ask(
                 "designer",
                 "Design a new search team. Return JSON {hypothesis,program}. "
-                "Match current program schema. parent=-1 or earlier node index. count 1-16 "
+                "Or return {hypothesis,edit} with mode point, base, line (1-based), before and after for Python score functions. Match current program schema. parent=-1 or earlier node index. count 1-16 "
                 "(model=1). window 2-512. score is a feature name, number, [op,a,b] with "
                 "op +,-,*,max,min or [is,knob,value]. Use prompt to direct a model worker.",
                 ctx,
                 seed,
             )
-            if proposal and isinstance(proposal.get("program"), dict):
+            if proposal and (
+                isinstance(proposal.get("program"), dict) or isinstance(proposal.get("edit"), dict)
+            ):
                 candidates.append(
                     dict(
                         id="model",
@@ -162,23 +260,37 @@ class Board:
                         sources=["gepa", "mass"],
                         hypothesis=str(proposal.get("hypothesis", ""))[:300],
                         prior=0.68,
-                        change={"program": proposal["program"]},
+                        change={"edit": proposal["edit"]}
+                        if "edit" in proposal
+                        else {"program": proposal["program"]},
                     )
                 )
 
         # Contextual beta bandit. Wins and failures update both the identity and the cost
         # of intervening. Near contexts (different symptom) receive reduced weight.
-        candidates, review["audit"] = audit(history, diagnosis, credit, candidates, remaining)
+        if panel == "council":
+            candidates, review["audit"] = audit(history, diagnosis, credit, candidates, remaining)
         for r in candidates:
             action = r["id"]
+            when = r.get("when", {})
+            if (
+                len(history) < when.get("min_history", 1)
+                or problem not in when.get("problems", [problem])
+                or task.name not in when.get("tasks", [task.name])
+            ):
+                continue
             if action == "density" and (not self.allow_tpe or len(history) < 6):
                 continue
             try:
                 program = build(r["change"], current, history, task.space)
-            except (ValueError, TypeError, RecursionError, OverflowError) as exc:
-                if action != "model":
-                    raise
-                review["veto"] = str(exc)[:120]
+                if program:
+                    patch = authorize(
+                        current, program, task.space, self.grants, r["change"].get("edit")
+                    )
+                    if self.edits not in ("both", patch["mode"]):
+                        raise ValueError("mode outside grants")
+            except (ValueError, TypeError, KeyError, RecursionError, OverflowError) as exc:
+                review.setdefault("veto", {})[action] = str(exc)[:120]
                 continue
             if not program:
                 continue
@@ -210,6 +322,7 @@ class Board:
                     hypothesis=r["hypothesis"],
                     program=program,
                     version=digest(program),
+                    patch=patch,
                     sources=r["sources"],
                     posterior=[a, b],
                     utility=utility,
@@ -223,10 +336,36 @@ class Board:
         keep = 0.24 + 0.24 * price / remaining + 0.05 * losses + min(0.18, trend)
         review["roster"] = sorted({bid["owner"] for bid in review["bids"]})
         review["keep"] = keep
+        # An independent reviewer can veto, but cannot invent new executable actions.
+        if critique and panel == "council" and review["bids"]:
+            choices = sorted(review["bids"], key=lambda b: -b["utility"])[:3]
+            judgement = critique(
+                "critic",
+                "Independently test the causal explanation against the evidence. "
+                "Return JSON with veto (list of proposal ids) and reason. Never propose code.",
+                dict(
+                    diagnosis=diagnosis,
+                    plan=plan,
+                    alternatives=choices,
+                    price=price,
+                    failures=[
+                        e["id"] for e in credit[-6:] if e["result"] in ("reject", "rollback")
+                    ],
+                ),
+                seed,
+            )
+            if judgement and isinstance(judgement.get("veto"), list):
+                veto = [b["id"] for b in choices if b["id"] in judgement["veto"]]
+                review["critique"] = dict(veto=veto, reason=str(judgement.get("reason", ""))[:500])
+                review["bids"] = [b for b in review["bids"] if b["id"] not in veto]
         if review["bids"]:
             top = max(review["bids"], key=lambda q: q["utility"])
             if top["utility"] > keep:
-                review.update(decision="challenge", selected=top, research=sources(top["sources"]))
+                review.update(
+                    decision="challenge",
+                    selected=top,
+                    research=sources(top["sources"], self.studies),
+                )
                 return review
         review["reason"] = "continue has higher estimated utility"
         return review

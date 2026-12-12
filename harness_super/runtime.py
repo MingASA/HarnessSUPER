@@ -11,10 +11,12 @@ from importlib.metadata import version
 from pathlib import Path
 from statistics import median
 
+from . import plugins
 from .contracts import Observation, Task
+from .edits import SCOPES, authorize
 from .journal import Journal, events, manifest, read, snapshot
 from .local_model import LocalModel, ModelConfig
-from .meta import STUDIES, Board
+from .meta import Board
 from .trials import decide, run_pair
 from .working import best, digest, preset, propose, report, subseed, valid_config, validate
 
@@ -33,8 +35,20 @@ class Options:
     model: dict | None = None
     program: dict | None = None
     recipes: list | None = None
+    grants: list[str] | None = None
+    panel: str = "council"
+    edits: str = "both"
+    agenda: list | None = None
+    designer_model: dict | None = None
+    critic_model: dict | None = None
 
     def __post_init__(self):
+        if (
+            type(self.seed) is not int
+            or type(self.tokens) is not int
+            or type(self.calls) is not int
+        ):
+            raise ValueError("seed, calls and tokens must be integers")
         if self.mode not in {"fixed", "pair", "adaptive"}:
             raise ValueError("unknown intervention mode")
         if (
@@ -46,7 +60,21 @@ class Options:
             )
         ):
             raise ValueError("need at least 3 calls and finite nonnegative budgets")
-        if self.model and not self.tokens:
+        if self.edits not in ("point", "swap", "both"):
+            raise ValueError("unknown edit mode")
+        if self.panel not in ("council", "solo", "auto"):
+            raise ValueError("unknown research panel")
+        if self.grants is not None and not set(self.grants) <= SCOPES:
+            raise ValueError("invalid grant")
+        if self.agenda is not None:
+            if self.mode == "fixed":
+                raise ValueError("fixed runs do not admit interventions")
+            times = [e["at"] for e in self.agenda]
+            if any(type(i) is not int or i < 0 for i in times) or times != sorted(set(times)):
+                raise ValueError(
+                    "agenda requires strictly increasing nonnegative ordinary-step indices"
+                )
+        if (self.critic_model or self.designer_model or self.model) and not self.tokens:
             raise ValueError("set a positive token budget for local inference")
 
 
@@ -71,6 +99,10 @@ def engine_version():
                         "local_model.py",
                         "journal.py",
                         "council.py",
+                        "search.py",
+                        "edits.py",
+                        "policy_code.py",
+                        "plugins.py",
                     )
                 ),
                 *here.glob("assets/*.json"),
@@ -94,18 +126,35 @@ def check(program, task, model, options):
 class Session:
     def __init__(self, j: Journal, task: Task, options: Options):
         self.j, self.task, self.o = j, task, options
-        self.board = Board(options.recipes, options.allow_tpe)
+        if options.allow_tpe:
+            from importlib.util import find_spec
+
+            if find_spec("optuna") is None:
+                raise ValueError("install the optional search dependency optuna for --allow-tpe")
+        self.grants = SCOPES if options.grants is None else set(options.grants)
+        self.board = Board(
+            options.recipes, options.allow_tpe, self.grants, options.panel, options.edits
+        )
         self.model = LocalModel(ModelConfig(**options.model)) if options.model else None
+        self.designer = (
+            LocalModel(ModelConfig(**options.designer_model))
+            if options.designer_model
+            else self.model
+        )
+        self.critic = (
+            LocalModel(ModelConfig(**options.critic_model)) if options.critic_model else None
+        )
         self.ask = self.request if self.model else None
         self.missing_replies = 0
         self.info = dict(
             python=platform.python_version(),
+            plugins=plugins.versions(),
             optuna=version("optuna") if options.allow_tpe else None,
             task=task.name,
             fingerprint=task.fingerprint,
             engine=engine_version(),
             options=asdict(options),
-            assets=digest(STUDIES),
+            assets=digest(self.board.studies),
         )
 
     def setup(self, resume, learn, fork, checkpoint):
@@ -117,10 +166,13 @@ class Session:
             check(state["program"], self.task, self.model, self.o)
             if state["pending"]:
                 check(state["pending"]["old"], self.task, self.model, self.o)
-            self.j.record("resume", dict(checkpoint=state["checkpoint"], usage=self.j.usage()))
+            if not next(events(self.j.db, "finish"), None):
+                self.j.record("resume", dict(checkpoint=state["checkpoint"], usage=self.j.usage()))
             return state
         if prior:
             raise ValueError("run directory already in use; choose --resume or a fresh directory")
+        if fork and (self.o.program is not None or self.o.start != "local"):
+            raise ValueError("fork inherits the current policy; use --agenda to challenge it")
         program = self.o.program if self.o.program is not None else preset(self.o.start)
         check(program, self.task, self.model, self.o)
         state = dict(
@@ -142,6 +194,7 @@ class Session:
                 if (
                     info["fingerprint"] != self.task.fingerprint
                     or info["engine"] != self.info["engine"]
+                    or info.get("plugins") != self.info["plugins"]
                 ):
                     raise ValueError("incompatible experience or checkpoint")
                 prior_state = snapshot(db, checkpoint)
@@ -190,7 +243,18 @@ class Session:
 
     def request(self, role, instruction, context, seed):
         self.limits()
-        tokens, cost = self.model.reserve(instruction, context)
+        client = {"designer": self.designer, "worker": self.model, "critic": self.critic}[role]
+        if role in ("worker", "designer") and context.get("recent"):
+            # Trace summarization is cheap, but let a specialist see a concrete program as well.
+            recent = context["recent"]
+            chosen = min(
+                (h for h in recent if h["valid"] and "artifact" in h),
+                key=lambda h: h["us"],
+                default=None,
+            )
+            if chosen:
+                context = {**context, "source_excerpt": self.j.source(chosen["artifact"])[:2000]}
+        tokens, cost = client.reserve(instruction, context)
         u = self.j.meter
         if u["tokens"] + tokens > self.o.tokens or (
             self.o.dollars is not None and u["dollars"] + cost > self.o.dollars
@@ -207,13 +271,14 @@ class Session:
             "model_reserve",
             dict(
                 role=role,
+                model=client.config.model,
                 seed=seed,
                 tokens=tokens,
                 cost=cost,
                 prompt=digest([instruction, context]),
             ),
         )
-        answer = self.model.ask(instruction, context, seed)
+        answer = client.ask(instruction, context, seed)
         u["tokens"] += answer.input_tokens + answer.output_tokens - tokens
         u["dollars"] = max(0.0, u["dollars"] - cost + answer.dollars)
         self.j.record("reply", dict(ticket=ticket, **asdict(answer)))
@@ -264,6 +329,8 @@ class Session:
 
     def take(self, history, program, seed, phase, arm, t):
         x, messages = propose(self.task, history, program, seed, self.ask)
+        if any(m.get("failed") for m in messages["messages"]):
+            self.missing_replies += 1
         obs = self.measure(
             x,
             subseed(seed, "input"),
@@ -300,7 +367,7 @@ class Session:
             self.j.record("pair", dict(trial=pre, repeat=i, **data))
             results.append(data)
         if self.missing_replies != unavailable:
-            self.j.record("censor", dict(trial=pre, reason="incomplete model evidence"))
+            self.j.record("censor", dict(trial=pre, reason="incomplete model or worker evidence"))
             return dict(trial=pre, winner="censored"), state["history"]
         winner = decide(results, plan)
         return dict(
@@ -328,6 +395,10 @@ class Session:
         selected = review["selected"]
         old, new = state["program"], selected["program"]
         plan = review["plan"]
+        check(new, self.task, self.model, self.o)
+        patch = authorize(old, new, self.task.space, self.grants, selected["patch"].get("request"))
+        if patch != selected["patch"] or self.o.edits not in ("both", patch["mode"]):
+            raise ValueError("proposal no longer matches the reviewed change")
         summary, path = self.trial(state, old, new, plan, seed, "local")
         state["history"] = path
         state["last"] = {}
@@ -336,6 +407,8 @@ class Session:
             problem=review["diagnosis"]["primary"],
             review=review_id,
             from_version=digest(old),
+            panel=review["panel"],
+            patch=patch,
             program=new,
             local=summary,
             hypothesis=selected["hypothesis"],
@@ -374,6 +447,17 @@ class Session:
     def left(self):
         return self.o.calls - self.j.meter["calls"] - 2
 
+    def affordable(self):
+        # Wall/GPU caps are soft between calls. Lower the reviewer budget using
+        # observed amortized cost, keeping the final two measurements in reserve.
+        u = self.j.usage()
+        estimates = [self.left]
+        for key in ("wall_s", "gpu_s"):
+            cap = getattr(self.o, key)
+            if cap is not None and u[key] > 0:
+                estimates.append(int((cap - u[key]) * u["calls"] / u[key]) - 2)
+        return max(0, min(estimates))
+
     def optimize(self, state):
         history = state["history"]
         if not history:
@@ -396,17 +480,32 @@ class Session:
                 continue
             history = state["history"]
             req = report(self.task, history, state["last"])
-            if self.o.mode != "fixed" and not state["cooldown"] and req["problem"] != "progress":
+            queued = next((e for e in self.o.agenda or [] if e["at"] == state["step"]), None)
+            due = queued and state.get("last_agenda") != state["step"]
+            autonomous = (
+                self.o.agenda is None and not state["cooldown"] and req["problem"] != "progress"
+            )
+            if self.o.mode != "fixed" and (due or autonomous):
+                if due:
+                    state["last_agenda"] = state["step"]
                 review = self.board.investigate(
                     self.task,
                     state,
                     req,
-                    self.left,
+                    self.affordable(),
                     subseed(seed, "board"),
                     self.o.mode == "adaptive",
-                    self.ask,
+                    self.request if self.designer else None,
                     self.j.get,
+                    queued,
+                    self.request if self.critic else None,
                 )
+                if review.get("selected"):
+                    try:
+                        check(review["selected"]["program"], self.task, self.model, self.o)
+                    except ValueError as exc:
+                        review.update(decision="continue", reason=str(exc))
+                        review.pop("selected")
                 review_id = self.j.record("review", dict(checkpoint=state["checkpoint"], **review))
                 if review["decision"] == "challenge":
                     self.challenge(state, review, review_id, subseed(seed, "test"))
@@ -512,6 +611,10 @@ def run(task, directory, options=None, *, resume=False, learn=None, fork=None, c
             summary = dict(
                 status="incomplete", reason=str(exc), checkpoint=snapshot(j.db)["checkpoint"]
             )
+        if s.o.agenda is not None:
+            summary["unreached"] = [
+                e["at"] for e in s.o.agenda if e["at"] > state.get("last_agenda", -1)
+            ]
         usage = j.usage()
         overshoot = {
             k: usage[k] - getattr(s.o, k)

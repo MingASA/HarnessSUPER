@@ -1,0 +1,18 @@
+[
+  {
+    "id": "restart-with-uct",
+    "owner": "search",
+    "sources": ["dac", "simple"],
+    "evidence": [{
+      "id": "dac",
+      "title": "Automated Dynamic Algorithm Configuration",
+      "url": "https://arxiv.org/abs/2205.13881",
+      "finding": "根据求解中的内部状态更换算法配置，可以把干预时机纳入优化。",
+      "caveat": "将该思想用于切换到 UCT 是本项目的假设。原论文没有验证这里的算子配置空间。"
+    }],
+    "when": {"problems": ["plateau", "coverage"], "min_history": 4},
+    "change": {"preset": "mcts"},
+    "hypothesis": "At a plateau, allocate trials over distinct parameter prefixes.",
+    "prior": 0.58
+  }
+]

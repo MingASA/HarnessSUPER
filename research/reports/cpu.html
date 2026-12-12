@@ -1,0 +1,4839 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>HarnessSUPER · 运行报告</title><style>
+*{box-sizing:border-box}body{margin:0;color:#153036;background:#f1f5f3;font:15px/1.65 system-ui,sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+main,nav{max-width:1136px;margin:auto;padding:0 22px}main{padding-block:28px 68px}
+header{background:#153036;color:white}nav,.key,.bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px}
+nav{padding-block:14px}nav a{color:#c7e8df;font-size:14px}nav b{font-size:19px;margin-right:auto}nav i{color:#75e6c9;font-style:normal}
+a{color:#00695a;text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3,p{margin:.5em 0}h1{font-size:clamp(24px,4vw,36px);line-height:1.3}h2{font-size:20px}h3{font-size:16px}
+small,.note,footer,.key{color:#50656b;font-size:13px}
+.tag{padding:3px 10px;border-radius:6px;background:#e7f4ef;color:#007863;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px}
+section,.card,.case{background:white;border:1px solid #d8e3e0;border-radius:14px;padding:18px 22px}
+section,.grid,footer{margin-top:18px}.card strong{display:block;font-size:28px}
+.card:first-child{background:#153036;color:#9cebd4}.card:first-child small{color:#cde2dd}
+.warn{border-left:4px solid #ce7250;background:#fff5ee;padding:9px 14px}
+.bar{height:10px;border-radius:5px;overflow:hidden;margin:14px 0 8px;gap:0;align-items:stretch}
+.main{--c:#007863}.fork{--c:#ce7250}.test{--c:#5753b6}.miss{--c:#908b86}
+.bar span,.key b{background:var(--c)}.key b{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+svg{display:block;min-width:600px;width:100%}svg text{font-size:13px;fill:#50656b}
+circle{fill:var(--c);stroke:white;stroke-width:1.3}svg a:hover circle,svg a:focus circle{stroke:#112728;stroke-width:3}
+details{margin:.4em 0}summary{cursor:pointer;color:#15574c;font-weight:600;padding:6px 0}
+.case{padding:10px 16px;margin:12px 0;background:#fcfefd}.case[open]>summary{border-bottom:1px solid #d8e3e0}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{text-align:left;padding:9px 10px;white-space:nowrap;border-bottom:1px solid #d8e3e0;vertical-align:top}
+th{font-size:12px;color:#50656b;background:#f0f6f4}td a{font-weight:600}
+td details,td summary{margin:0;padding:0}td details{max-width:370px;white-space:normal}tr:hover{background:#f6faf8}tr:target{background:#fff0be}
+tr:target,.src:target{scroll-margin-top:24px}.src{display:none}.src:target{display:block}
+code,pre{font:13px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+pre{background:#102b32;color:#daefe8;border-radius:9px;padding:16px;white-space:pre-wrap;overflow:auto;max-height:480px}
+input{accent-color:#007863}label{cursor:pointer;margin-right:14px;white-space:nowrap}
+#kept:checked~div tbody tr:not(.main):not(:target),#other:checked~div tbody tr:not(.fork):not(:target),
+#failed:checked~div tbody tr:not(.bad):not(:target){display:none}
+@media(max-width:660px){section,main,nav,.card{padding-inline:12px}.grid{grid-template-columns:1fr 1fr}.card strong{font-size:22px}}
+</style><body><header><nav><b>Harness<i>SUPER</i></b><a href="#trend">搜索轨迹</a><a href="#reviews">干预与学习</a><a href="#ledger">测量账本</a><a href="#code">代码与版本</a></nav></header><main id="top"><small>运行报告　/　已完成　/　检查点 #101</small><h1>CPU　/　adaptive · local　/　种子 7</h1><div class="grid"><div class="card"><small>候选相对初始方案</small><strong>9.250×</strong><small>末次复核</small></div><div class="card"><small>评测调用</small><strong>36 / 36</strong><small>包含分支与复核</small></div><div class="card"><small>研究层评议</small><strong>8</strong><small>1 次分支实验</small></div><div class="card"><small>运行耗时</small><strong>7.50 s</strong><small>GPU 占用 0.000 s</small></div></div><p class="note">模型调用 0 次　·　0 tokens　·　计费 0.000000 USD</p><p>复核初始 <a href="#e103">#103</a>　514.280 µs　→　复核候选 <a href="#e105">#105</a>　55.596 µs　·　最终导出 <a href="#e105">#105</a>。该比值衡量代码或分派方案的变化，无法单独归因于研究层。</p><section id="trend"><h2>每次调用带来了什么</h2><div class="bar"><span class="main" style="flex:21"></span><span class="fork" style="flex:13"></span><span class="test" style="flex:2"></span><span class="miss" style="flex:0"></span></div><div class="key"><span><b class="main"></b>进入主线 21</span><span><b class="fork"></b>未进入主线 13</span><span><b class="test"></b>末次复核 2</span></div><div class="scroll"><svg viewBox="0 0 990 260" role="group" aria-label="时延与测量次数"><path d="M80 222.0H962" stroke="#dde8e4"/><text x="70" y="226.0" text-anchor="end">38.61</text><path d="M80 172.0H962" stroke="#dde8e4"/><text x="70" y="176.0" text-anchor="end">86.54</text><path d="M80 122.0H962" stroke="#dde8e4"/><text x="70" y="126.0" text-anchor="end">194</text><path d="M80 72.0H962" stroke="#dde8e4"/><text x="70" y="76.0" text-anchor="end">434.7</text><path d="M80 22.0H962" stroke="#dde8e4"/><text x="70" y="26.0" text-anchor="end">974.3</text><text x="80.0" y="249" text-anchor="middle">1</text><text x="180.8" y="249" text-anchor="middle">5</text><text x="306.8" y="249" text-anchor="middle">10</text><text x="432.8" y="249" text-anchor="middle">15</text><text x="558.8" y="249" text-anchor="middle">20</text><text x="684.8" y="249" text-anchor="middle">25</text><text x="810.8" y="249" text-anchor="middle">30</text><text x="936.8" y="249" text-anchor="middle">35</text><text x="962.0" y="249" text-anchor="middle">36</text><path d="M80.0 35.8H105.2V64.9H155.6V74.5H206.0V196.1H231.2V202.2H609.2V208.2H962.0" fill="none" stroke="#007863" stroke-width="2.5"/><a href="#e3"><title>第 1 次 · 进入主线 · 779.8095 µs · #3</title><circle class="main" cx="80.0" cy="35.8" r="5"/></a><a href="#e6"><title>第 2 次 · 进入主线 · 487.7575 µs · #6</title><circle class="main" cx="105.2" cy="64.9" r="5"/></a><a href="#e9"><title>第 3 次 · 进入主线 · 646.3417 µs · #9</title><circle class="main" cx="130.4" cy="47.4" r="5"/></a><a href="#e12"><title>第 4 次 · 进入主线 · 417.7660 µs · #12</title><circle class="main" cx="155.6" cy="74.5" r="5"/></a><a href="#e17"><title>第 5 次 · 未进入主线 · 482.7165 µs · #17</title><circle class="fork" cx="180.8" cy="65.5" r="5"/></a><a href="#e19"><title>第 6 次 · 进入主线 · 58.6082 µs · #19</title><circle class="main" cx="206.0" cy="196.1" r="5"/></a><a href="#e21"><title>第 7 次 · 进入主线 · 53.1845 µs · #21</title><circle class="main" cx="231.2" cy="202.2" r="5"/></a><a href="#e23"><title>第 8 次 · 未进入主线 · 49.7245 µs · #23</title><circle class="fork" cx="256.4" cy="206.3" r="5"/></a><a href="#e25"><title>第 9 次 · 未进入主线 · 438.8337 µs · #25</title><circle class="fork" cx="281.6" cy="71.4" r="5"/></a><a href="#e28"><title>第 10 次 · 未进入主线 · 63.7478 µs · #28</title><circle class="fork" cx="306.8" cy="190.9" r="5"/></a><a href="#e30"><title>第 11 次 · 未进入主线 · 49.5480 µs · #30</title><circle class="fork" cx="332.0" cy="206.6" r="5"/></a><a href="#e32"><title>第 12 次 · 未进入主线 · 54.5947 µs · #32</title><circle class="fork" cx="357.2" cy="200.5" r="5"/></a><a href="#e34"><title>第 13 次 · 未进入主线 · 59.9327 µs · #34</title><circle class="fork" cx="382.4" cy="194.8" r="5"/></a><a href="#e36"><title>第 14 次 · 未进入主线 · 48.7847 µs · #36</title><circle class="fork" cx="407.6" cy="207.5" r="5"/></a><a href="#e39"><title>第 15 次 · 未进入主线 · 48.7695 µs · #39</title><circle class="fork" cx="432.8" cy="207.5" r="5"/></a><a href="#e41"><title>第 16 次 · 未进入主线 · 497.1683 µs · #41</title><circle class="fork" cx="458.0" cy="63.7" r="5"/></a><a href="#e43"><title>第 17 次 · 未进入主线 · 411.3958 µs · #43</title><circle class="fork" cx="483.2" cy="75.4" r="5"/></a><a href="#e45"><title>第 18 次 · 未进入主线 · 49.1612 µs · #45</title><circle class="fork" cx="508.4" cy="207.0" r="5"/></a><a href="#e47"><title>第 19 次 · 未进入主线 · 58.7417 µs · #47</title><circle class="fork" cx="533.6" cy="196.0" r="5"/></a><a href="#e51"><title>第 20 次 · 进入主线 · 62.5260 µs · #51</title><circle class="main" cx="558.8" cy="192.1" r="5"/></a><a href="#e54"><title>第 21 次 · 进入主线 · 109.7315 µs · #54</title><circle class="main" cx="584.0" cy="157.3" r="5"/></a><a href="#e58"><title>第 22 次 · 进入主线 · 48.2433 µs · #58</title><circle class="main" cx="609.2" cy="208.2" r="5"/></a><a href="#e61"><title>第 23 次 · 进入主线 · 54.3843 µs · #61</title><circle class="main" cx="634.4" cy="200.8" r="5"/></a><a href="#e65"><title>第 24 次 · 进入主线 · 102.3295 µs · #65</title><circle class="main" cx="659.6" cy="161.6" r="5"/></a><a href="#e68"><title>第 25 次 · 进入主线 · 62.4368 µs · #68</title><circle class="main" cx="684.8" cy="192.2" r="5"/></a><a href="#e72"><title>第 26 次 · 进入主线 · 167.2995 µs · #72</title><circle class="main" cx="710.0" cy="131.2" r="5"/></a><a href="#e75"><title>第 27 次 · 进入主线 · 77.0617 µs · #75</title><circle class="main" cx="735.2" cy="179.2" r="5"/></a><a href="#e79"><title>第 28 次 · 进入主线 · 499.3633 µs · #79</title><circle class="main" cx="760.4" cy="63.4" r="5"/></a><a href="#e82"><title>第 29 次 · 进入主线 · 80.6157 µs · #82</title><circle class="main" cx="785.6" cy="176.4" r="5"/></a><a href="#e86"><title>第 30 次 · 进入主线 · 503.8967 µs · #86</title><circle class="main" cx="810.8" cy="62.8" r="5"/></a><a href="#e89"><title>第 31 次 · 进入主线 · 68.6520 µs · #89</title><circle class="main" cx="836.0" cy="186.3" r="5"/></a><a href="#e93"><title>第 32 次 · 进入主线 · 106.5240 µs · #93</title><circle class="main" cx="861.2" cy="159.1" r="5"/></a><a href="#e96"><title>第 33 次 · 进入主线 · 66.7320 µs · #96</title><circle class="main" cx="886.4" cy="188.1" r="5"/></a><a href="#e100"><title>第 34 次 · 进入主线 · 50.0180 µs · #100</title><circle class="main" cx="911.6" cy="206.0" r="5"/></a><a href="#e103"><title>第 35 次 · 末次复核 · 514.2795 µs · #103</title><circle class="test" cx="936.8" cy="61.6" r="5"/></a><a href="#e105"><title>第 36 次 · 末次复核 · 55.5955 µs · #105</title><circle class="test" cx="962.0" cy="199.4" r="5"/></a></svg></div><p class="note">横轴为本次运行的调用次序，纵轴为时延（µs，对数刻度），越低越好。阶梯线按最终检查点回看主线最低时延，分支取舍发生在实验结束后。点击计时点查看证据。无效和缺测调用仍占预算。</p></section><section id="reviews"><h2>干预与学习</h2><details class="case" open><summary>#14　部分参数未探索　<span class="tag">沿用旧机制，接收新首步</span></summary><p>工作层证据　<a href="#e3">#3</a>　<a href="#e6">#6</a>　<a href="#e9">#9</a>　<a href="#e12">#12</a></p><p><b>knowledge</b>　An untried layout or a shared dispatch is more valuable than another neighborhood search.</p><p class="note">参考机制　forgekernel / simple</p><p>整体或算法切换　·　search　·　council</p><details><summary>查看变更前后与回滚版本</summary><pre>{
+  &quot;base&quot;: &quot;9a9fe3134c928cd37446&quot;,
+  &quot;changes&quot;: [
+    {
+      &quot;after&quot;: &quot;expert&quot;,
+      &quot;before&quot;: &quot;mutate&quot;,
+      &quot;path&quot;: &quot;nodes.0.op&quot;,
+      &quot;scope&quot;: &quot;search&quot;
+    }
+  ],
+  &quot;mode&quot;: &quot;swap&quot;,
+  &quot;request&quot;: null,
+  &quot;rollback&quot;: &quot;9a9fe3134c928cd37446&quot;,
+  &quot;target&quot;: &quot;bdde81783bdec9f12af6&quot;
+}</pre></details><h3>实验 #15 · 终点对数改进 · 每臂 2 步</h3><p class="note">预设门槛 0.1337　处理结果为移交首步。正数偏向新机制，对数差不等于整次任务的加速比。</p><p>总差 = 首步项 + 剩余项。移交臂共享新机制的第一次测量，之后由旧机制继续。首步项比较移交与旧机制，剩余项比较新机制与移交。</p><div class="scroll"><table><thead><tr><th>重复</th><th>旧机制</th><th>新机制</th><th>移交臂</th><th>总差</th><th>首步项</th><th>剩余项</th></tr></thead><tbody><tr><td>1</td><td>+0.0000<br><a href="#e17">#17</a> <a href="#e25">#25</a></td><td>+2.1284<br><a href="#e19">#19</a> <a href="#e23">#23</a></td><td>+2.0612<br><a href="#e19">#19</a> <a href="#e21">#21</a></td><td><b>+2.1284</b></td><td><b>+2.0612</b></td><td><b>+0.0673</b></td></tr><tr><td>2</td><td>+2.1320<br><a href="#e30">#30</a> <a href="#e34">#34</a></td><td>+2.0350<br><a href="#e28">#28</a> <a href="#e32">#32</a></td><td>+2.1475<br><a href="#e28">#28</a> <a href="#e36">#36</a></td><td><b>-0.0970</b></td><td><b>+0.0155</b></td><td><b>-0.1125</b></td></tr><tr><td>3</td><td>+0.0154<br><a href="#e41">#41</a> <a href="#e43">#43</a></td><td>+2.1478<br><a href="#e39">#39</a> <a href="#e45">#45</a></td><td>+2.1478<br><a href="#e39">#39</a> <a href="#e47">#47</a></td><td><b>+2.1325</b></td><td><b>+2.1325</b></td><td><b>+0.0000</b></td></tr></tbody></table></div><details><summary>逐步时延曲线、随机种子与执行次序</summary><pre>[
+  {
+    &quot;curves&quot;: {
+      &quot;new&quot;: [
+        58.608249901,
+        49.724499945
+      ],
+      &quot;old&quot;: [
+        417.765999941,
+        417.765999941
+      ],
+      &quot;transfer&quot;: [
+        58.608249901,
+        53.184499961
+      ]
+    },
+    &quot;first&quot;: 2.0611544672405433,
+    &quot;ids&quot;: {
+      &quot;new&quot;: [
+        19,
+        23
+      ],
+      &quot;old&quot;: [
+        17,
+        25
+      ],
+      &quot;transfer&quot;: [
+        19,
+        21
+      ]
+    },
+    &quot;invalid&quot;: {
+      &quot;new&quot;: 0,
+      &quot;old&quot;: 0,
+      &quot;transfer&quot;: 0
+    },
+    &quot;order&quot;: [
+      [
+        &quot;old&quot;,
+        &quot;new&quot;
+      ],
+      [
+        &quot;transfer&quot;,
+        &quot;new&quot;,
+        &quot;old&quot;
+      ]
+    ],
+    &quot;paths&quot;: {
+      &quot;new&quot;: [
+        {
+          &quot;bk&quot;: 32,
+          &quot;bm&quot;: 8,
+          &quot;bn&quot;: 128,
+          &quot;schedule&quot;: 1
+        },
+        {
+          &quot;bk&quot;: 32,
+          &quot;bm&quot;: 4,
+          &quot;bn&quot;: 128,
+          &quot;schedule&quot;: 1
+        }
+      ],
+      &quot;old&quot;: [
+        {
+          &quot;bk&quot;: 64,
+          &quot;bm&quot;: 32,
+          &quot;bn&quot;: 128,
+          &quot;schedule&quot;: 0
+        },
+        {
+          &quot;bk&quot;: 64,
+          &quot;bm&quot;: 8,
+          &quot;bn&quot;: 128,
+          &quot;schedule&quot;: 0
+        }
+      ],
+      &quot;transfer&quot;: [
+        {
+          &quot;bk&quot;: 32,
+          &quot;bm&quot;: 8,
+          &quot;bn&quot;: 128,
+          &quot;schedule&quot;: 1
+        },
+        {
+          &quot;bk&quot;: 32,
+          &quot;bm&quot;: 4,
+          &quot;bn&quot;: 128,
+          &quot;schedule&quot;: 1
+        }
+      ]
+    },
+    &quot;repeat&quot;: 0,
+    &quot;residual&quot;: 0.06726923149998765,
+    &quot;scores&quot;: {
+      &quot;new&quot;: 2.128423698740531,
+      &quot;old&quot;: 0.0,
+      &quot;transfer&quot;: 2.0611544672405433
+    },
+    &quot;seed&quot;: 410710069,
+    &quot;total&quot;: 2.128423698740531,
+    &quot;trial&quot;: 15
+  },
+  {
+    &quot;curves&quot;: {
+      &quot;new&quot;: [
+        63.747750005,
+        54.59474994
+      ],
+      &quot;old&quot;: [
+        49.547999993,
+        49.547999993
+      ],
+      &quot;transfer&quot;: [
+        63.747750005,
+        48.784749993
+      ]
+    },
+    &quot;first&quot;: 0.015524132673362612,
+    &quot;ids&quot;: {
+      &quot;new&quot;: [
+        28,
+        32
+      ],
+      &quot;old&quot;: [
+        30,
+        34
+      ],
+      &quot;transfer&quot;: [
+        28,
+        36
+      ]
+    },
+    &quot;invalid&quot;: {
+      &quot;new&quot;: 0,
+      &quot;old&quot;: 0,
+      &quot;transfer&quot;: 0
+    },
+    &quot;order&quot;: [
+      [
+        &quot;new&quot;,
+        &quot;old&quot;
+      ],
+      [
+        &quot;new&quot;,
+        &quot;old&quot;,
+        &quot;transfer&quot;
+      ]
+    ],
+    &quot;paths&quot;: {
+      &quot;new&quot;: [
+        {
+          &quot;bk&quot;: 32,
+          &quot;bm&quot;: 8,
+          &quot;bn&quot;: 128,
+          &quot;schedule&quot;: 1
+        },
+        {
+          &quot;bk&quot;: 64,
+          &quot;bm&quot;: 8,
+          &quot;bn&quot;: 128,
+          &quot;schedule&quot;: 1
+        }
+      ],
+      &quot;old&quot;: [
+        {
+          &quot;bk&quot;: 64,
+          &quot;bm&quot;: 4,
+          &quot;bn&quot;: 128,
+          &quot;schedule&quot;: 1
+        },
+        {
+          &quot;bk&quot;: 32,
+          &quot;bm&quot;: 4,
+          &quot;bn&quot;: 128,
+          &quot;schedule&quot;: 1
+        }
+      ],
+      &quot;transfer&quot;: [
+        {
+          &quot;bk&quot;: 32,
+          &quot;bm&quot;: 8,
+          &quot;bn&quot;: 128,
+          &quot;schedule&quot;: 1
+        },
+        {
+          &quot;bk&quot;: 64,
+          &quot;bm&quot;: 8,
+          &quot;bn&quot;: 128,
+          &quot;schedule&quot;: 1
+        }
+      ]
+    },
+    &quot;repeat&quot;: 1,
+    &quot;residual&quot;: -0.11251995930530745,
+    &quot;scores&quot;: {
+      &quot;new&quot;: 2.034983743837123,
+      &quot;old&quot;: 2.131979570469068,
+      &quot;transfer&quot;: 2.1475037031424304
+    },
+    &quot;seed&quot;: 4227638744,
+    &quot;total&quot;: -0.09699582663194484,
+    &quot;trial&quot;: 15
+  },
+  {
+    &quot;curves&quot;: {
+      &quot;new&quot;: [
+        48.76950004,
+        48.76950004
+      ],
+      &quot;old&quot;: [
+        417.765999941,
+        411.395750007
+      ],
+      &quot;transfer&quot;: [
+        48.76950004,
+        48.76950004
+      ]
+    },
+    &quot;first&quot;: 2.1324505283186315,
+    &quot;ids&quot;: {
+      &quot;new&quot;: [
+        39,
+        45
+      ],
+      &quot;old&quot;: [
+        41,
+        43
+      ],
+      &quot;transfer&quot;: [
+        39,
+        47
+      ]
+    },
+    &quot;invalid&quot;: {
+      &quot;new&quot;: 0,
+      &quot;old&quot;: 0,
+      &quot;transfer&quot;: 0
+    },
+    &quot;order&quot;: [
+      [
+        &quot;new&quot;,
+        &quot;old&quot;
+      ],
+      [
+        &quot;old&quot;,
+        &quot;new&quot;,
+        &quot;transfer&quot;
+      ]
+    ],
+    &quot;paths&quot;: {
+      &quot;new&quot;: [
+        {
+          &quot;bk&quot;: 32,
+          &quot;bm&quot;: 8,
+          &quot;bn&quot;: 128,
+          &quot;schedule&quot;: 1
+        },
+        {
+          &quot;bk&quot;: 32,
+          &quot;bm&quot;: 4,
+          &quot;bn&quot;: 128,
+          &quot;schedule&quot;: 1
+        }
+      ],
+      &quot;old&quot;: [
+        {
+          &quot;bk&quot;: 64,
+          &quot;bm&quot;: 4,
+          &quot;bn&quot;: 64,
+          &quot;schedule&quot;: 0
+        },
+        {
+          &quot;bk&quot;: 64,
+          &quot;bm&quot;: 8,
+          &quot;bn&quot;: 128,
+          &quot;schedule&quot;: 0
+        }
+      ],
+      &quot;transfer&quot;: [
+        {
+          &quot;bk&quot;: 32,
+          &quot;bm&quot;: 8,
+          &quot;bn&quot;: 128,
+          &quot;schedule&quot;: 1
+        },
+        {
+          &quot;bk&quot;: 32,
+          &quot;bm&quot;: 4,
+          &quot;bn&quot;: 128,
+          &quot;schedule&quot;: 1
+        }
+      ]
+    },
+    &quot;repeat&quot;: 2,
+    &quot;residual&quot;: 0.0,
+    &quot;scores&quot;: {
+      &quot;new&quot;: 2.1478163487343767,
+      &quot;old&quot;: 0.015365820415745302,
+      &quot;transfer&quot;: 2.1478163487343767
+    },
+    &quot;seed&quot;: 3920870223,
+    &quot;total&quot;: 2.1324505283186315,
+    &quot;trial&quot;: 15
+  }
+]</pre></details><details><summary>原机制与候选机制</summary><pre>{
+  &quot;old&quot;: {
+    &quot;nodes&quot;: [
+      {
+        &quot;count&quot;: 1,
+        &quot;op&quot;: &quot;mutate&quot;,
+        &quot;parent&quot;: -1
+      }
+    ],
+    &quot;prompt&quot;: &quot;&quot;,
+    &quot;score&quot;: 0,
+    &quot;window&quot;: 64
+  },
+  &quot;new&quot;: {
+    &quot;nodes&quot;: [
+      {
+        &quot;count&quot;: 1,
+        &quot;op&quot;: &quot;expert&quot;,
+        &quot;parent&quot;: -1
+      }
+    ],
+    &quot;prompt&quot;: &quot;&quot;,
+    &quot;score&quot;: 0,
+    &quot;window&quot;: 64
+  }
+}</pre></details><p>下次评议前至少执行 2 步常规搜索。　经验指纹 <code>50daa38ed0d49d31118d</code></p><details><summary>诊断、候选报价与审查意见</summary><pre>{
+  &quot;advice&quot;: {
+    &quot;agent&quot;: &quot;domain&quot;,
+    &quot;axes&quot;: [
+      &quot;schedule&quot;,
+      &quot;bk&quot;
+    ],
+    &quot;proposal&quot;: {
+      &quot;bk&quot;: 32,
+      &quot;bm&quot;: 8,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 1
+    },
+    &quot;rationale&quot;: &quot;Check layout and tiling before changing topology.&quot;,
+    &quot;reference&quot;: 12,
+    &quot;untried&quot;: true
+  },
+  &quot;audit&quot;: {
+    &quot;agent&quot;: &quot;critic&quot;,
+    &quot;remaining&quot;: 30,
+    &quot;revisit&quot;: 0,
+    &quot;veto&quot;: {
+      &quot;density&quot;: &quot;few successful observations&quot;,
+      &quot;guard&quot;: &quot;no validity evidence&quot;
+    }
+  },
+  &quot;bids&quot;: [
+    {
+      &quot;hypothesis&quot;: &quot;An untried layout or a shared dispatch is more valuable than another neighborhood search.&quot;,
+      &quot;id&quot;: &quot;knowledge&quot;,
+      &quot;owner&quot;: &quot;domain&quot;,
+      &quot;patch&quot;: {
+        &quot;base&quot;: &quot;9a9fe3134c928cd37446&quot;,
+        &quot;changes&quot;: [
+          {
+            &quot;after&quot;: &quot;expert&quot;,
+            &quot;before&quot;: &quot;mutate&quot;,
+            &quot;path&quot;: &quot;nodes.0.op&quot;,
+            &quot;scope&quot;: &quot;search&quot;
+          }
+        ],
+        &quot;mode&quot;: &quot;swap&quot;,
+        &quot;request&quot;: null,
+        &quot;rollback&quot;: &quot;9a9fe3134c928cd37446&quot;,
+        &quot;target&quot;: &quot;bdde81783bdec9f12af6&quot;
+      },
+      &quot;posterior&quot;: [
+        4.55,
+        0.44999999999999984
+      ],
+      &quot;program&quot;: {
+        &quot;nodes&quot;: [
+          {
+            &quot;count&quot;: 1,
+            &quot;op&quot;: &quot;expert&quot;,
+            &quot;parent&quot;: -1
+          }
+        ],
+        &quot;prompt&quot;: &quot;&quot;,
+        &quot;score&quot;: 0,
+        &quot;window&quot;: 64
+      },
+      &quot;sources&quot;: [
+        &quot;forgekernel&quot;,
+        &quot;simple&quot;
+      ],
+      &quot;utility&quot;: 0.9311465765720692,
+      &quot;version&quot;: &quot;bdde81783bdec9f12af6&quot;
+    },
+    {
+      &quot;hypothesis&quot;: &quot;The incumbent&#x27;s neighborhood is too small. Spend one action on an unconstrained restart.&quot;,
+      &quot;id&quot;: &quot;restart&quot;,
+      &quot;owner&quot;: &quot;search&quot;,
+      &quot;patch&quot;: {
+        &quot;base&quot;: &quot;9a9fe3134c928cd37446&quot;,
+        &quot;changes&quot;: [
+          {
+            &quot;after&quot;: &quot;random&quot;,
+            &quot;before&quot;: &quot;mutate&quot;,
+            &quot;path&quot;: &quot;nodes.0.op&quot;,
+            &quot;scope&quot;: &quot;search&quot;
+          }
+        ],
+        &quot;mode&quot;: &quot;swap&quot;,
+        &quot;request&quot;: null,
+        &quot;rollback&quot;: &quot;9a9fe3134c928cd37446&quot;,
+        &quot;target&quot;: &quot;e336e65a130e2f3bdb11&quot;
+      },
+      &quot;posterior&quot;: [
+        2.15,
+        2.8500000000000005
+      ],
+      &quot;program&quot;: {
+        &quot;nodes&quot;: [
+          {
+            &quot;count&quot;: 1,
+            &quot;op&quot;: &quot;random&quot;,
+            &quot;parent&quot;: -1
+          }
+        ],
+        &quot;prompt&quot;: &quot;&quot;,
+        &quot;score&quot;: 0,
+        &quot;window&quot;: 64
+      },
+      &quot;sources&quot;: [
+        &quot;simple&quot;,
+        &quot;teams&quot;
+      ],
+      &quot;utility&quot;: 0.44109931934956476,
+      &quot;version&quot;: &quot;e336e65a130e2f3bdb11&quot;
+    },
+    {
+      &quot;hypothesis&quot;: &quot;Link an explorer to a recombination worker and let the incumbent compete.&quot;,
+      &quot;id&quot;: &quot;combine&quot;,
+      &quot;owner&quot;: &quot;designer&quot;,
+      &quot;patch&quot;: {
+        &quot;base&quot;: &quot;9a9fe3134c928cd37446&quot;,
+        &quot;changes&quot;: [
+          {
+            &quot;after&quot;: [
+              &quot;+&quot;,
+              &quot;fit&quot;,
+              [
+                &quot;*&quot;,
+                0.15,
+                &quot;rarity&quot;
+              ]
+            ],
+            &quot;before&quot;: 0,
+            &quot;path&quot;: &quot;score&quot;,
+            &quot;scope&quot;: &quot;evolution&quot;
+          },
+          {
+            &quot;after&quot;: 4,
+            &quot;before&quot;: 1,
+            &quot;path&quot;: &quot;nodes.0.count&quot;,
+            &quot;scope&quot;: &quot;schedule&quot;
+          },
+          {
+            &quot;after&quot;: {
+              &quot;count&quot;: 4,
+              &quot;op&quot;: &quot;random&quot;,
+              &quot;parent&quot;: -1
+            },
+            &quot;before&quot;: null,
+            &quot;path&quot;: &quot;nodes.1&quot;,
+            &quot;scope&quot;: &quot;team&quot;
+          },
+          {
+            &quot;after&quot;: 4,
+            &quot;before&quot;: null,
+            &quot;path&quot;: &quot;nodes.1.count&quot;,
+            &quot;scope&quot;: &quot;schedule&quot;
+          },
+          {
+            &quot;after&quot;: -1,
+            &quot;before&quot;: null,
+            &quot;path&quot;: &quot;nodes.1.parent&quot;,
+            &quot;scope&quot;: &quot;topology&quot;
+          },
+          {
+            &quot;after&quot;: &quot;random&quot;,
+            &quot;before&quot;: null,
+            &quot;path&quot;: &quot;nodes.1.op&quot;,
+            &quot;scope&quot;: &quot;search&quot;
+          },
+          {
+            &quot;after&quot;: {
+              &quot;count&quot;: 4,
+              &quot;op&quot;: &quot;cross&quot;,
+              &quot;parent&quot;: 1
+            },
+            &quot;before&quot;: null,
+            &quot;path&quot;: &quot;nodes.2&quot;,
+            &quot;scope&quot;: &quot;team&quot;
+          },
+          {
+            &quot;after&quot;: 4,
+            &quot;before&quot;: null,
+            &quot;path&quot;: &quot;nodes.2.count&quot;,
+            &quot;scope&quot;: &quot;schedule&quot;
+          },
+          {
+            &quot;after&quot;: 1,
+            &quot;before&quot;: null,
+            &quot;path&quot;: &quot;nodes.2.parent&quot;,
+            &quot;scope&quot;: &quot;topology&quot;
+          },
+          {
+            &quot;after&quot;: &quot;cross&quot;,
+            &quot;before&quot;: null,
+            &quot;path&quot;: &quot;nodes.2.op&quot;,
+            &quot;scope&quot;: &quot;search&quot;
+          }
+        ],
+        &quot;mode&quot;: &quot;swap&quot;,
+        &quot;request&quot;: null,
+        &quot;rollback&quot;: &quot;9a9fe3134c928cd37446&quot;,
+        &quot;target&quot;: &quot;cc1a3d016150df44b779&quot;
+      },
+      &quot;posterior&quot;: [
+        2.6,
+        2.4
+      ],
+      &quot;program&quot;: {
+        &quot;nodes&quot;: [
+          {
+            &quot;count&quot;: 4,
+            &quot;op&quot;: &quot;mutate&quot;,
+            &quot;parent&quot;: -1
+          },
+          {
+            &quot;count&quot;: 4,
+            &quot;op&quot;: &quot;random&quot;,
+            &quot;parent&quot;: -1
+          },
+          {
+            &quot;count&quot;: 4,
+            &quot;op&quot;: &quot;cross&quot;,
+            &quot;parent&quot;: 1
+          }
+        ],
+        &quot;prompt&quot;: &quot;&quot;,
+        &quot;score&quot;: [
+          &quot;+&quot;,
+          &quot;fit&quot;,
+          [
+            &quot;*&quot;,
+            0.15,
+            &quot;rarity&quot;
+          ]
+        ],
+        &quot;window&quot;: 64
+      },
+      &quot;sources&quot;: [
+        &quot;aflow&quot;,
+        &quot;gdesigner&quot;,
+        &quot;teams&quot;
+      ],
+      &quot;utility&quot;: 0.5947978996946519,
+      &quot;version&quot;: &quot;cc1a3d016150df44b779&quot;
+    },
+    {
+      &quot;hypothesis&quot;: &quot;Observed knob interactions predict latency better than single-coordinate edits.&quot;,
+      &quot;id&quot;: &quot;induce&quot;,
+      &quot;owner&quot;: &quot;scientist&quot;,
+      &quot;patch&quot;: {
+        &quot;base&quot;: &quot;9a9fe3134c928cd37446&quot;,
+        &quot;changes&quot;: [
+          {
+            &quot;after&quot;: [
+              &quot;+&quot;,
+              [
+                &quot;+&quot;,
+                [
+                  &quot;+&quot;,
+                  [
+                    &quot;+&quot;,
+                    [
+                      &quot;+&quot;,
+                      [
+                        &quot;+&quot;,
+                        &quot;fit&quot;,
+                        [
+                          &quot;*&quot;,
+                          0.18,
+                          &quot;rarity&quot;
+                        ]
+                      ],
+                      [
+                        &quot;*&quot;,
+                        0.11404,
+                        [
+                          &quot;*&quot;,
+                          [
+                            &quot;is&quot;,
+                            &quot;bm&quot;,
+                            4
+                          ],
+                          [
+                            &quot;is&quot;,
+                            &quot;bn&quot;,
+                            128
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      &quot;*&quot;,
+                      0.11404,
+                      [
+                        &quot;*&quot;,
+                        [
+                          &quot;is&quot;,
+                          &quot;bm&quot;,
+                          4
+                        ],
+                        [
+                          &quot;is&quot;,
+                          &quot;schedule&quot;,
+                          0
+                        ]
+                      ]
+                    ]
+                  ],
+                  [
+                    &quot;*&quot;,
+                    -0.1062,
+                    [
+                      &quot;*&quot;,
+                      [
+                        &quot;is&quot;,
+                        &quot;bk&quot;,
+                        128
+                      ],
+                      [
+                        &quot;is&quot;,
+                        &quot;bm&quot;,
+                        1
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  &quot;*&quot;,
+                  -0.1062,
+                  [
+                    &quot;*&quot;,
+                    [
+                      &quot;is&quot;,
+                      &quot;bm&quot;,
+                      1
+                    ],
+                    [
+                      &quot;is&quot;,
+                      &quot;bn&quot;,
+                      128
+                    ]
+                  ]
+                ]
+              ],
+              [
+                &quot;*&quot;,
+                -0.1062,
+                [
+                  &quot;*&quot;,
+                  [
+                    &quot;is&quot;,
+                    &quot;bm&quot;,
+                    1
+                  ],
+                  [
+                    &quot;is&quot;,
+                    &quot;schedule&quot;,
+                    0
+                  ]
+                ]
+              ]
+            ],
+            &quot;before&quot;: 0,
+            &quot;path&quot;: &quot;score&quot;,
+            &quot;scope&quot;: &quot;evolution&quot;
+          },
+          {
+            &quot;after&quot;: {
+              &quot;count&quot;: 8,
+              &quot;op&quot;: &quot;random&quot;,
+              &quot;parent&quot;: -1
+            },
+            &quot;before&quot;: null,
+            &quot;path&quot;: &quot;nodes.1&quot;,
+            &quot;scope&quot;: &quot;team&quot;
+          },
+          {
+            &quot;after&quot;: 8,
+            &quot;before&quot;: null,
+            &quot;path&quot;: &quot;nodes.1.count&quot;,
+            &quot;scope&quot;: &quot;schedule&quot;
+          },
+          {
+            &quot;after&quot;: -1,
+            &quot;before&quot;: null,
+            &quot;path&quot;: &quot;nodes.1.parent&quot;,
+            &quot;scope&quot;: &quot;topology&quot;
+          },
+          {
+            &quot;after&quot;: &quot;random&quot;,
+            &quot;before&quot;: null,
+            &quot;path&quot;: &quot;nodes.1.op&quot;,
+            &quot;scope&quot;: &quot;search&quot;
+          }
+        ],
+        &quot;mode&quot;: &quot;swap&quot;,
+        &quot;request&quot;: null,
+        &quot;rollback&quot;: &quot;9a9fe3134c928cd37446&quot;,
+        &quot;target&quot;: &quot;4f594c2652f6ce4f188d&quot;
+      },
+      &quot;posterior&quot;: [
+        2.75,
+        2.25
+      ],
+      &quot;program&quot;: {
+        &quot;nodes&quot;: [
+          {
+            &quot;count&quot;: 1,
+            &quot;op&quot;: &quot;mutate&quot;,
+            &quot;parent&quot;: -1
+          },
+          {
+            &quot;count&quot;: 8,
+            &quot;op&quot;: &quot;random&quot;,
+            &quot;parent&quot;: -1
+          }
+        ],
+        &quot;prompt&quot;: &quot;&quot;,
+        &quot;score&quot;: [
+          &quot;+&quot;,
+          [
+            &quot;+&quot;,
+            [
+              &quot;+&quot;,
+              [
+                &quot;+&quot;,
+                [
+                  &quot;+&quot;,
+                  [
+                    &quot;+&quot;,
+                    &quot;fit&quot;,
+                    [
+                      &quot;*&quot;,
+                      0.18,
+                      &quot;rarity&quot;
+                    ]
+                  ],
+                  [
+                    &quot;*&quot;,
+                    0.11404,
+                    [
+                      &quot;*&quot;,
+                      [
+                        &quot;is&quot;,
+                        &quot;bm&quot;,
+                        4
+                      ],
+                      [
+                        &quot;is&quot;,
+                        &quot;bn&quot;,
+                        128
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  &quot;*&quot;,
+                  0.11404,
+                  [
+                    &quot;*&quot;,
+                    [
+                      &quot;is&quot;,
+                      &quot;bm&quot;,
+                      4
+                    ],
+                    [
+                      &quot;is&quot;,
+                      &quot;schedule&quot;,
+                      0
+                    ]
+                  ]
+                ]
+              ],
+              [
+                &quot;*&quot;,
+                -0.1062,
+                [
+                  &quot;*&quot;,
+                  [
+                    &quot;is&quot;,
+                    &quot;bk&quot;,
+                    128
+                  ],
+                  [
+                    &quot;is&quot;,
+                    &quot;bm&quot;,
+                    1
+                  ]
+                ]
+              ]
+            ],
+            [
+              &quot;*&quot;,
+              -0.1062,
+              [
+                &quot;*&quot;,
+                [
+                  &quot;is&quot;,
+                  &quot;bm&quot;,
+                  1
+                ],
+                [
+                  &quot;is&quot;,
+                  &quot;bn&quot;,
+                  128
+                ]
+              ]
+            ]
+          ],
+          [
+            &quot;*&quot;,
+            -0.1062,
+            [
+              &quot;*&quot;,
+              [
+                &quot;is&quot;,
+                &quot;bm&quot;,
+                1
+              ],
+              [
+                &quot;is&quot;,
+                &quot;schedule&quot;,
+                0
+              ]
+            ]
+          ]
+        ],
+        &quot;window&quot;: 64
+      },
+      &quot;sources&quot;: [
+        &quot;gepa&quot;,
+        &quot;hyperagents&quot;,
+        &quot;metaharness&quot;
+      ],
+      &quot;utility&quot;: 0.43861689399059567,
+      &quot;version&quot;: &quot;4f594c2652f6ce4f188d&quot;
+    },
+    {
+      &quot;hypothesis&quot;: &quot;Dislodge the incumbent on bn and measure marginal progress.&quot;,
+      &quot;id&quot;: &quot;probe&quot;,
+      &quot;owner&quot;: &quot;designer&quot;,
+      &quot;patch&quot;: {
+        &quot;base&quot;: &quot;9a9fe3134c928cd37446&quot;,
+        &quot;changes&quot;: [
+          {
+            &quot;after&quot;: 6,
+            &quot;before&quot;: 64,
+            &quot;path&quot;: &quot;window&quot;,
+            &quot;scope&quot;: &quot;memory&quot;
+          },
+          {
+            &quot;after&quot;: [
+              &quot;-&quot;,
+              [
+                &quot;+&quot;,
+                &quot;rarity&quot;,
+                [
+                  &quot;*&quot;,
+                  0.25,
+                  &quot;prior&quot;
+                ]
+              ],
+              [
+                &quot;is&quot;,
+                &quot;bn&quot;,
+                128
+              ]
+            ],
+            &quot;before&quot;: 0,
+            &quot;path&quot;: &quot;score&quot;,
+            &quot;scope&quot;: &quot;evolution&quot;
+          },
+          {
+            &quot;after&quot;: 8,
+            &quot;before&quot;: 1,
+            &quot;path&quot;: &quot;nodes.0.count&quot;,
+            &quot;scope&quot;: &quot;schedule&quot;
+          }
+        ],
+        &quot;mode&quot;: &quot;swap&quot;,
+        &quot;request&quot;: null,
+        &quot;rollback&quot;: &quot;9a9fe3134c928cd37446&quot;,
+        &quot;target&quot;: &quot;283196be47abeb5f85fe&quot;
+      },
+      &quot;posterior&quot;: [
+        2.6500000000000004,
+        2.3499999999999996
+      ],
+      &quot;program&quot;: {
+        &quot;nodes&quot;: [
+          {
+            &quot;count&quot;: 8,
+            &quot;op&quot;: &quot;mutate&quot;,
+            &quot;parent&quot;: -1
+          }
+        ],
+        &quot;prompt&quot;: &quot;&quot;,
+        &quot;score&quot;: [
+          &quot;-&quot;,
+          [
+            &quot;+&quot;,
+            &quot;rarity&quot;,
+            [
+              &quot;*&quot;,
+              0.25,
+              &quot;prior&quot;
+            ]
+          ],
+          [
+            &quot;is&quot;,
+            &quot;bn&quot;,
+            128
+          ]
+        ],
+        &quot;window&quot;: 6
+      },
+      &quot;sources&quot;: [
+        &quot;mass&quot;,
+        &quot;teams&quot;,
+        &quot;gepa&quot;
+      ],
+      &quot;utility&quot;: 0.4191549352514953,
+      &quot;version&quot;: &quot;283196be47abeb5f85fe&quot;
+    },
+    {
+      &quot;hypothesis&quot;: &quot;Prefer stable incumbents during exploration.&quot;,
+      &quot;id&quot;: &quot;noise&quot;,
+      &quot;owner&quot;: &quot;critic&quot;,
+      &quot;patch&quot;: {
+        &quot;base&quot;: &quot;9a9fe3134c928cd37446&quot;,
+        &quot;changes&quot;: [
+          {
+            &quot;after&quot;: &quot;conservative&quot;,
+            &quot;before&quot;: &quot;median&quot;,
+            &quot;path&quot;: &quot;estimate&quot;,
+            &quot;scope&quot;: &quot;evaluation&quot;
+          }
+        ],
+        &quot;mode&quot;: &quot;point&quot;,
+        &quot;request&quot;: {
+          &quot;after&quot;: &quot;conservative&quot;,
+          &quot;base&quot;: &quot;9a9fe3134c928cd37446&quot;,
+          &quot;before&quot;: &quot;median&quot;,
+          &quot;mode&quot;: &quot;point&quot;,
+          &quot;path&quot;: &quot;estimate&quot;
+        },
+        &quot;rollback&quot;: &quot;9a9fe3134c928cd37446&quot;,
+        &quot;target&quot;: &quot;00e4fabca933347ab2e0&quot;
+      },
+      &quot;posterior&quot;: [
+        3.95,
+        1.0499999999999998
+      ],
+      &quot;program&quot;: {
+        &quot;estimate&quot;: &quot;conservative&quot;,
+        &quot;nodes&quot;: [
+          {
+            &quot;count&quot;: 1,
+            &quot;op&quot;: &quot;mutate&quot;,
+            &quot;parent&quot;: -1
+          }
+        ],
+        &quot;prompt&quot;: &quot;&quot;,
+        &quot;score&quot;: 0,
+        &quot;window&quot;: 64
+      },
+      &quot;sources&quot;: [
+        &quot;simple&quot;
+      ],
+      &quot;utility&quot;: 0.7595089920198761,
+      &quot;version&quot;: &quot;00e4fabca933347ab2e0&quot;
+    },
+    {
+      &quot;hypothesis&quot;: &quot;Replace the lead operator with mcts, preserving the rest of the graph.&quot;,
+      &quot;id&quot;: &quot;swap-mcts&quot;,
+      &quot;owner&quot;: &quot;search&quot;,
+      &quot;patch&quot;: {
+        &quot;base&quot;: &quot;9a9fe3134c928cd37446&quot;,
+        &quot;changes&quot;: [
+          {
+            &quot;after&quot;: &quot;mcts&quot;,
+            &quot;before&quot;: &quot;mutate&quot;,
+            &quot;path&quot;: &quot;nodes.0.op&quot;,
+            &quot;scope&quot;: &quot;search&quot;
+          }
+        ],
+        &quot;mode&quot;: &quot;swap&quot;,
+        &quot;request&quot;: {
+          &quot;base&quot;: &quot;9a9fe3134c928cd37446&quot;,
+          &quot;mode&quot;: &quot;swap&quot;,
+          &quot;node&quot;: 0,
+          &quot;search&quot;: &quot;mcts&quot;
+        },
+        &quot;rollback&quot;: &quot;9a9fe3134c928cd37446&quot;,
+        &quot;target&quot;: &quot;97c0dd748e4542931497&quot;
+      },
+      &quot;posterior&quot;: [
+        2.5,
+        2.5
+      ],
+      &quot;program&quot;: {
+        &quot;nodes&quot;: [
+          {
+            &quot;count&quot;: 1,
+            &quot;op&quot;: &quot;mcts&quot;,
+            &quot;parent&quot;: -1
+          }
+        ],
+        &quot;prompt&quot;: &quot;&quot;,
+        &quot;score&quot;: 0,
+        &quot;window&quot;: 64
+      },
+      &quot;sources&quot;: [
+        &quot;simple&quot;
+      ],
+      &quot;utility&quot;: 0.3875318440687735,
+      &quot;version&quot;: &quot;97c0dd748e4542931497&quot;
+    },
+    {
+      &quot;hypothesis&quot;: &quot;Replace the lead operator with greedy, preserving the rest of the graph.&quot;,
+      &quot;id&quot;: &quot;swap-greedy&quot;,
+      &quot;owner&quot;: &quot;search&quot;,
+      &quot;patch&quot;: {
+        &quot;base&quot;: &quot;9a9fe3134c928cd37446&quot;,
+        &quot;changes&quot;: [
+          {
+            &quot;after&quot;: &quot;greedy&quot;,
+            &quot;before&quot;: &quot;mutate&quot;,
+            &quot;path&quot;: &quot;nodes.0.op&quot;,
+            &quot;scope&quot;: &quot;search&quot;
+          }
+        ],
+        &quot;mode&quot;: &quot;swap&quot;,
+        &quot;request&quot;: {
+          &quot;base&quot;: &quot;9a9fe3134c928cd37446&quot;,
+          &quot;mode&quot;: &quot;swap&quot;,
+          &quot;node&quot;: 0,
+          &quot;search&quot;: &quot;greedy&quot;
+        },
+        &quot;rollback&quot;: &quot;9a9fe3134c928cd37446&quot;,
+        &quot;target&quot;: &quot;eacb4b9d57f639917480&quot;
+      },
+      &quot;posterior&quot;: [
+        2.5,
+        2.5
+      ],
+      &quot;program&quot;: {
+        &quot;nodes&quot;: [
+          {
+            &quot;count&quot;: 1,
+            &quot;op&quot;: &quot;greedy&quot;,
+            &quot;parent&quot;: -1
+          }
+        ],
+        &quot;prompt&quot;: &quot;&quot;,
+        &quot;score&quot;: 0,
+        &quot;window&quot;: 64
+      },
+      &quot;sources&quot;: [
+        &quot;simple&quot;
+      ],
+      &quot;utility&quot;: 0.4605227957277947,
+      &quot;version&quot;: &quot;eacb4b9d57f639917480&quot;
+    },
+    {
+      &quot;hypothesis&quot;: &quot;Replace the lead operator with anneal, preserving the rest of the graph.&quot;,
+      &quot;id&quot;: &quot;swap-anneal&quot;,
+      &quot;owner&quot;: &quot;search&quot;,
+      &quot;patch&quot;: {
+        &quot;base&quot;: &quot;9a9fe3134c928cd37446&quot;,
+        &quot;changes&quot;: [
+          {
+            &quot;after&quot;: &quot;anneal&quot;,
+            &quot;before&quot;: &quot;mutate&quot;,
+            &quot;path&quot;: &quot;nodes.0.op&quot;,
+            &quot;scope&quot;: &quot;search&quot;
+          }
+        ],
+        &quot;mode&quot;: &quot;swap&quot;,
+        &quot;request&quot;: {
+          &quot;base&quot;: &quot;9a9fe3134c928cd37446&quot;,
+          &quot;mode&quot;: &quot;swap&quot;,
+          &quot;node&quot;: 0,
+          &quot;search&quot;: &quot;anneal&quot;
+        },
+        &quot;rollback&quot;: &quot;9a9fe3134c928cd37446&quot;,
+        &quot;target&quot;: &quot;6767b922b9f3430adb2c&quot;
+      },
+      &quot;posterior&quot;: [
+        2.5,
+        2.5
+      ],
+      &quot;program&quot;: {
+        &quot;nodes&quot;: [
+          {
+            &quot;count&quot;: 1,
+            &quot;op&quot;: &quot;anneal&quot;,
+            &quot;parent&quot;: -1
+          }
+        ],
+        &quot;prompt&quot;: &quot;&quot;,
+        &quot;score&quot;: 0,
+        &quot;window&quot;: 64
+      },
+      &quot;sources&quot;: [
+        &quot;simple&quot;
+      ],
+      &quot;utility&quot;: 0.4882745217262974,
+      &quot;version&quot;: &quot;6767b922b9f3430adb2c&quot;
+    }
+  ],
+  &quot;checkpoint&quot;: 13,
+  &quot;decision&quot;: &quot;challenge&quot;,
+  &quot;diagnosis&quot;: {
+    &quot;alternative&quot;: &quot;a profitable local refinement&quot;,
+    &quot;coverage&quot;: {
+      &quot;bk&quot;: 0.4,
+      &quot;bm&quot;: 0.6,
+      &quot;bn&quot;: 0.2,
+      &quot;schedule&quot;: 0.5
+    },
+    &quot;evidence&quot;: [
+      3,
+      6,
+      9,
+      12
+    ],
+    &quot;hypothesis&quot;: &quot;blind search axis&quot;,
+    &quot;invalid&quot;: 0,
+    &quot;primary&quot;: &quot;coverage&quot;,
+    &quot;request&quot;: [
+      &quot;probe an untouched axis&quot;
+    ],
+    &quot;sources&quot;: [
+      &quot;boxbox&quot;,
+      &quot;autosaddler&quot;,
+      &quot;cig&quot;
+    ]
+  },
+  &quot;keep&quot;: 0.5880000000000001,
+  &quot;meta&quot;: &quot;4f53cda18c2baa0c0354&quot;,
+  &quot;panel&quot;: &quot;council&quot;,
+  &quot;plan&quot;: {
+    &quot;bridge&quot;: true,
+    &quot;calls&quot;: 15,
+    &quot;evidence&quot;: [
+      &quot;simple&quot;,
+      &quot;chill&quot;
+    ],
+    &quot;follow&quot;: 3,
+    &quot;horizon&quot;: 2,
+    &quot;margin&quot;: 0.1337033087844967,
+    &quot;metric&quot;: &quot;endpoint&quot;,
+    &quot;repeats&quot;: 3
+  },
+  &quot;research&quot;: [
+    {
+      &quot;caveat&quot;: &quot;硬件和形状限定经验适用范围。换代要超过噪声，原始验收基准仍需保留。&quot;,
+      &quot;finding&quot;: &quot;从参考实现的硬件行为提炼知识，将同时通过正确性和性能验证的候选作为下一代参考。&quot;,
+      &quot;id&quot;: &quot;forgekernel&quot;
+    },
+    {
+      &quot;caveat&quot;: &quot;结论有任务边界。比较算法时固定知识、候选空间和预算，另测选择偏差。&quot;,
+      &quot;finding&quot;: &quot;在论文考察的任务中，简单搜索具竞争力。领域知识和空间会影响结果，高方差下可逐级扩充验证。&quot;,
+      &quot;id&quot;: &quot;simple&quot;
+    }
+  ],
+  &quot;roster&quot;: [
+    &quot;critic&quot;,
+    &quot;designer&quot;,
+    &quot;domain&quot;,
+    &quot;scientist&quot;,
+    &quot;search&quot;
+  ],
+  &quot;selected&quot;: {
+    &quot;hypothesis&quot;: &quot;An untried layout or a shared dispatch is more valuable than another neighborhood search.&quot;,
+    &quot;id&quot;: &quot;knowledge&quot;,
+    &quot;owner&quot;: &quot;domain&quot;,
+    &quot;patch&quot;: {
+      &quot;base&quot;: &quot;9a9fe3134c928cd37446&quot;,
+      &quot;changes&quot;: [
+        {
+          &quot;after&quot;: &quot;expert&quot;,
+          &quot;before&quot;: &quot;mutate&quot;,
+          &quot;path&quot;: &quot;nodes.0.op&quot;,
+          &quot;scope&quot;: &quot;search&quot;
+        }
+      ],
+      &quot;mode&quot;: &quot;swap&quot;,
+      &quot;request&quot;: null,
+      &quot;rollback&quot;: &quot;9a9fe3134c928cd37446&quot;,
+      &quot;target&quot;: &quot;bdde81783bdec9f12af6&quot;
+    },
+    &quot;posterior&quot;: [
+      4.55,
+      0.44999999999999984
+    ],
+    &quot;program&quot;: {
+      &quot;nodes&quot;: [
+        {
+          &quot;count&quot;: 1,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1
+        }
+      ],
+      &quot;prompt&quot;: &quot;&quot;,
+      &quot;score&quot;: 0,
+      &quot;window&quot;: 64
+    },
+    &quot;sources&quot;: [
+      &quot;forgekernel&quot;,
+      &quot;simple&quot;
+    ],
+    &quot;utility&quot;: 0.9311465765720692,
+    &quot;version&quot;: &quot;bdde81783bdec9f12af6&quot;
+  },
+  &quot;sources&quot;: [
+    &quot;meta2&quot;,
+    &quot;hyperagents&quot;
+  ],
+  &quot;teams&quot;: {
+    &quot;council&quot;: {
+      &quot;failure&quot;: 1,
+      &quot;score&quot;: 0.6157994619725637,
+      &quot;success&quot;: 1
+    },
+    &quot;solo&quot;: {
+      &quot;failure&quot;: 1,
+      &quot;score&quot;: 0.958803599154692,
+      &quot;success&quot;: 1
+    }
+  }
+}</pre></details></details><details class="case"><summary>#56　进展停滞　<span class="tag">继续搜索</span></summary><p>工作层证据　<a href="#e12">#12</a>　<a href="#e19">#19</a>　<a href="#e21">#21</a>　<a href="#e51">#51</a>　<a href="#e54">#54</a></p><p>insufficient budget for both comparisons</p><details><summary>诊断、候选报价与审查意见</summary><pre>{
+  &quot;bids&quot;: [],
+  &quot;checkpoint&quot;: 55,
+  &quot;decision&quot;: &quot;continue&quot;,
+  &quot;diagnosis&quot;: {
+    &quot;alternative&quot;: &quot;noise or task saturation&quot;,
+    &quot;coverage&quot;: {
+      &quot;bk&quot;: 0.6,
+      &quot;bm&quot;: 0.6,
+      &quot;bn&quot;: 0.4,
+      &quot;schedule&quot;: 1.0
+    },
+    &quot;evidence&quot;: [
+      12,
+      19,
+      21,
+      51,
+      54
+    ],
+    &quot;hypothesis&quot;: &quot;local optimum&quot;,
+    &quot;invalid&quot;: 0,
+    &quot;primary&quot;: &quot;plateau&quot;,
+    &quot;request&quot;: [
+      &quot;challenge the search policy&quot;
+    ],
+    &quot;sources&quot;: [
+      &quot;boxbox&quot;,
+      &quot;autosaddler&quot;,
+      &quot;cig&quot;
+    ]
+  },
+  &quot;meta&quot;: &quot;50daa38ed0d49d31118d&quot;,
+  &quot;panel&quot;: &quot;solo&quot;,
+  &quot;plan&quot;: {
+    &quot;bridge&quot;: true,
+    &quot;calls&quot;: 10,
+    &quot;evidence&quot;: [
+      &quot;simple&quot;,
+      &quot;chill&quot;
+    ],
+    &quot;follow&quot;: 3,
+    &quot;horizon&quot;: 2,
+    &quot;margin&quot;: 0.0457409717173805,
+    &quot;metric&quot;: &quot;area&quot;,
+    &quot;repeats&quot;: 2
+  },
+  &quot;reason&quot;: &quot;insufficient budget for both comparisons&quot;,
+  &quot;sources&quot;: [
+    &quot;meta2&quot;,
+    &quot;hyperagents&quot;
+  ],
+  &quot;teams&quot;: {
+    &quot;council&quot;: {
+      &quot;failure&quot;: 1.65,
+      &quot;score&quot;: 0.12048679128928982,
+      &quot;success&quot;: 1.35
+    },
+    &quot;solo&quot;: {
+      &quot;failure&quot;: 1,
+      &quot;score&quot;: 0.7952707186537771,
+      &quot;success&quot;: 1
+    }
+  }
+}</pre></details></details><details class="case"><summary>#63　部分参数未探索　<span class="tag">继续搜索</span></summary><p>工作层证据　<a href="#e21">#21</a>　<a href="#e51">#51</a>　<a href="#e54">#54</a>　<a href="#e58">#58</a>　<a href="#e61">#61</a></p><p>insufficient budget for both comparisons</p><details><summary>诊断、候选报价与审查意见</summary><pre>{
+  &quot;bids&quot;: [],
+  &quot;checkpoint&quot;: 62,
+  &quot;decision&quot;: &quot;continue&quot;,
+  &quot;diagnosis&quot;: {
+    &quot;alternative&quot;: &quot;a profitable local refinement&quot;,
+    &quot;coverage&quot;: {
+      &quot;bk&quot;: 0.6,
+      &quot;bm&quot;: 0.8,
+      &quot;bn&quot;: 0.4,
+      &quot;schedule&quot;: 1.0
+    },
+    &quot;evidence&quot;: [
+      21,
+      51,
+      54,
+      58,
+      61
+    ],
+    &quot;hypothesis&quot;: &quot;blind search axis&quot;,
+    &quot;invalid&quot;: 0,
+    &quot;primary&quot;: &quot;coverage&quot;,
+    &quot;request&quot;: [
+      &quot;probe an untouched axis&quot;
+    ],
+    &quot;sources&quot;: [
+      &quot;boxbox&quot;,
+      &quot;autosaddler&quot;,
+      &quot;cig&quot;
+    ]
+  },
+  &quot;meta&quot;: &quot;50daa38ed0d49d31118d&quot;,
+  &quot;panel&quot;: &quot;council&quot;,
+  &quot;plan&quot;: {
+    &quot;bridge&quot;: true,
+    &quot;calls&quot;: 10,
+    &quot;evidence&quot;: [
+      &quot;simple&quot;,
+      &quot;chill&quot;
+    ],
+    &quot;follow&quot;: 3,
+    &quot;horizon&quot;: 2,
+    &quot;margin&quot;: 0.0457409717173805,
+    &quot;metric&quot;: &quot;area&quot;,
+    &quot;repeats&quot;: 2
+  },
+  &quot;reason&quot;: &quot;insufficient budget for both comparisons&quot;,
+  &quot;sources&quot;: [
+    &quot;meta2&quot;,
+    &quot;hyperagents&quot;
+  ],
+  &quot;teams&quot;: {
+    &quot;council&quot;: {
+      &quot;failure&quot;: 1.65,
+      &quot;score&quot;: 0.7633028237392514,
+      &quot;success&quot;: 1.35
+    },
+    &quot;solo&quot;: {
+      &quot;failure&quot;: 1,
+      &quot;score&quot;: 0.5134871322603538,
+      &quot;success&quot;: 1
+    }
+  }
+}</pre></details></details><details class="case"><summary>#70　进展停滞　<span class="tag">继续搜索</span></summary><p>工作层证据　<a href="#e54">#54</a>　<a href="#e58">#58</a>　<a href="#e61">#61</a>　<a href="#e65">#65</a>　<a href="#e68">#68</a></p><p>insufficient budget for both comparisons</p><details><summary>诊断、候选报价与审查意见</summary><pre>{
+  &quot;bids&quot;: [],
+  &quot;checkpoint&quot;: 69,
+  &quot;decision&quot;: &quot;continue&quot;,
+  &quot;diagnosis&quot;: {
+    &quot;alternative&quot;: &quot;noise or task saturation&quot;,
+    &quot;coverage&quot;: {
+      &quot;bk&quot;: 0.8,
+      &quot;bm&quot;: 0.8,
+      &quot;bn&quot;: 0.4,
+      &quot;schedule&quot;: 0.5
+    },
+    &quot;evidence&quot;: [
+      54,
+      58,
+      61,
+      65,
+      68
+    ],
+    &quot;hypothesis&quot;: &quot;local optimum&quot;,
+    &quot;invalid&quot;: 0,
+    &quot;primary&quot;: &quot;plateau&quot;,
+    &quot;request&quot;: [
+      &quot;challenge the search policy&quot;
+    ],
+    &quot;sources&quot;: [
+      &quot;boxbox&quot;,
+      &quot;autosaddler&quot;,
+      &quot;cig&quot;
+    ]
+  },
+  &quot;meta&quot;: &quot;50daa38ed0d49d31118d&quot;,
+  &quot;panel&quot;: &quot;solo&quot;,
+  &quot;plan&quot;: {
+    &quot;bridge&quot;: true,
+    &quot;calls&quot;: 10,
+    &quot;evidence&quot;: [
+      &quot;simple&quot;,
+      &quot;chill&quot;
+    ],
+    &quot;follow&quot;: 3,
+    &quot;horizon&quot;: 2,
+    &quot;margin&quot;: 0.03267386346726288,
+    &quot;metric&quot;: &quot;area&quot;,
+    &quot;repeats&quot;: 2
+  },
+  &quot;reason&quot;: &quot;insufficient budget for both comparisons&quot;,
+  &quot;sources&quot;: [
+    &quot;meta2&quot;,
+    &quot;hyperagents&quot;
+  ],
+  &quot;teams&quot;: {
+    &quot;council&quot;: {
+      &quot;failure&quot;: 1.65,
+      &quot;score&quot;: 0.31891852743362414,
+      &quot;success&quot;: 1.35
+    },
+    &quot;solo&quot;: {
+      &quot;failure&quot;: 1,
+      &quot;score&quot;: 0.36573800934509476,
+      &quot;success&quot;: 1
+    }
+  }
+}</pre></details></details><details class="case"><summary>#77　工作层求助　<span class="tag">继续搜索</span></summary><p>工作层证据　<a href="#e61">#61</a>　<a href="#e65">#65</a>　<a href="#e68">#68</a>　<a href="#e72">#72</a>　<a href="#e75">#75</a></p><p>insufficient budget for both comparisons</p><details><summary>诊断、候选报价与审查意见</summary><pre>{
+  &quot;bids&quot;: [],
+  &quot;checkpoint&quot;: 76,
+  &quot;decision&quot;: &quot;continue&quot;,
+  &quot;diagnosis&quot;: {
+    &quot;alternative&quot;: &quot;insufficient worker budget&quot;,
+    &quot;coverage&quot;: {
+      &quot;bk&quot;: 0.8,
+      &quot;bm&quot;: 0.8,
+      &quot;bn&quot;: 0.8,
+      &quot;schedule&quot;: 0.5
+    },
+    &quot;evidence&quot;: [
+      61,
+      65,
+      68,
+      72,
+      75
+    ],
+    &quot;hypothesis&quot;: &quot;proposal exhaustion&quot;,
+    &quot;invalid&quot;: 0,
+    &quot;primary&quot;: &quot;worker&quot;,
+    &quot;request&quot;: [
+      &quot;replace or repair generator&quot;
+    ],
+    &quot;sources&quot;: [
+      &quot;boxbox&quot;,
+      &quot;autosaddler&quot;,
+      &quot;cig&quot;
+    ]
+  },
+  &quot;meta&quot;: &quot;50daa38ed0d49d31118d&quot;,
+  &quot;panel&quot;: &quot;solo&quot;,
+  &quot;plan&quot;: {
+    &quot;bridge&quot;: true,
+    &quot;calls&quot;: 10,
+    &quot;evidence&quot;: [
+      &quot;simple&quot;,
+      &quot;chill&quot;
+    ],
+    &quot;follow&quot;: 3,
+    &quot;horizon&quot;: 2,
+    &quot;margin&quot;: 0.04625835571375518,
+    &quot;metric&quot;: &quot;area&quot;,
+    &quot;repeats&quot;: 2
+  },
+  &quot;reason&quot;: &quot;insufficient budget for both comparisons&quot;,
+  &quot;sources&quot;: [
+    &quot;meta2&quot;,
+    &quot;hyperagents&quot;
+  ],
+  &quot;teams&quot;: {
+    &quot;council&quot;: {
+      &quot;failure&quot;: 1.65,
+      &quot;score&quot;: 0.3790687611093526,
+      &quot;success&quot;: 1.35
+    },
+    &quot;solo&quot;: {
+      &quot;failure&quot;: 1,
+      &quot;score&quot;: 0.53536830654936,
+      &quot;success&quot;: 1
+    }
+  }
+}</pre></details></details><details class="case"><summary>#84　进展停滞　<span class="tag">继续搜索</span></summary><p>工作层证据　<a href="#e68">#68</a>　<a href="#e72">#72</a>　<a href="#e75">#75</a>　<a href="#e79">#79</a>　<a href="#e82">#82</a></p><p>insufficient budget for both comparisons</p><details><summary>诊断、候选报价与审查意见</summary><pre>{
+  &quot;bids&quot;: [],
+  &quot;checkpoint&quot;: 83,
+  &quot;decision&quot;: &quot;continue&quot;,
+  &quot;diagnosis&quot;: {
+    &quot;alternative&quot;: &quot;noise or task saturation&quot;,
+    &quot;coverage&quot;: {
+      &quot;bk&quot;: 0.6,
+      &quot;bm&quot;: 1.0,
+      &quot;bn&quot;: 0.8,
+      &quot;schedule&quot;: 1.0
+    },
+    &quot;evidence&quot;: [
+      68,
+      72,
+      75,
+      79,
+      82
+    ],
+    &quot;hypothesis&quot;: &quot;local optimum&quot;,
+    &quot;invalid&quot;: 0,
+    &quot;primary&quot;: &quot;plateau&quot;,
+    &quot;request&quot;: [
+      &quot;challenge the search policy&quot;
+    ],
+    &quot;sources&quot;: [
+      &quot;boxbox&quot;,
+      &quot;autosaddler&quot;,
+      &quot;cig&quot;
+    ]
+  },
+  &quot;meta&quot;: &quot;50daa38ed0d49d31118d&quot;,
+  &quot;panel&quot;: &quot;solo&quot;,
+  &quot;plan&quot;: {
+    &quot;bridge&quot;: true,
+    &quot;calls&quot;: 10,
+    &quot;evidence&quot;: [
+      &quot;simple&quot;,
+      &quot;chill&quot;
+    ],
+    &quot;follow&quot;: 3,
+    &quot;horizon&quot;: 2,
+    &quot;margin&quot;: 0.04625835571375518,
+    &quot;metric&quot;: &quot;area&quot;,
+    &quot;repeats&quot;: 2
+  },
+  &quot;reason&quot;: &quot;insufficient budget for both comparisons&quot;,
+  &quot;sources&quot;: [
+    &quot;meta2&quot;,
+    &quot;hyperagents&quot;
+  ],
+  &quot;teams&quot;: {
+    &quot;council&quot;: {
+      &quot;failure&quot;: 1.65,
+      &quot;score&quot;: 0.5117343393944523,
+      &quot;success&quot;: 1.35
+    },
+    &quot;solo&quot;: {
+      &quot;failure&quot;: 1,
+      &quot;score&quot;: 0.9534666089680741,
+      &quot;success&quot;: 1
+    }
+  }
+}</pre></details></details><details class="case"><summary>#91　工作层求助　<span class="tag">继续搜索</span></summary><p>工作层证据　<a href="#e75">#75</a>　<a href="#e79">#79</a>　<a href="#e82">#82</a>　<a href="#e86">#86</a>　<a href="#e89">#89</a></p><p>insufficient budget for both comparisons</p><details><summary>诊断、候选报价与审查意见</summary><pre>{
+  &quot;bids&quot;: [],
+  &quot;checkpoint&quot;: 90,
+  &quot;decision&quot;: &quot;continue&quot;,
+  &quot;diagnosis&quot;: {
+    &quot;alternative&quot;: &quot;insufficient worker budget&quot;,
+    &quot;coverage&quot;: {
+      &quot;bk&quot;: 0.6,
+      &quot;bm&quot;: 0.8,
+      &quot;bn&quot;: 0.8,
+      &quot;schedule&quot;: 1.0
+    },
+    &quot;evidence&quot;: [
+      75,
+      79,
+      82,
+      86,
+      89
+    ],
+    &quot;hypothesis&quot;: &quot;proposal exhaustion&quot;,
+    &quot;invalid&quot;: 0,
+    &quot;primary&quot;: &quot;worker&quot;,
+    &quot;request&quot;: [
+      &quot;replace or repair generator&quot;
+    ],
+    &quot;sources&quot;: [
+      &quot;boxbox&quot;,
+      &quot;autosaddler&quot;,
+      &quot;cig&quot;
+    ]
+  },
+  &quot;meta&quot;: &quot;50daa38ed0d49d31118d&quot;,
+  &quot;panel&quot;: &quot;solo&quot;,
+  &quot;plan&quot;: {
+    &quot;bridge&quot;: true,
+    &quot;calls&quot;: 10,
+    &quot;evidence&quot;: [
+      &quot;simple&quot;,
+      &quot;chill&quot;
+    ],
+    &quot;follow&quot;: 3,
+    &quot;horizon&quot;: 2,
+    &quot;margin&quot;: 0.0614985745951605,
+    &quot;metric&quot;: &quot;area&quot;,
+    &quot;repeats&quot;: 2
+  },
+  &quot;reason&quot;: &quot;insufficient budget for both comparisons&quot;,
+  &quot;sources&quot;: [
+    &quot;meta2&quot;,
+    &quot;hyperagents&quot;
+  ],
+  &quot;teams&quot;: {
+    &quot;council&quot;: {
+      &quot;failure&quot;: 1.65,
+      &quot;score&quot;: -0.04066860987922604,
+      &quot;success&quot;: 1.35
+    },
+    &quot;solo&quot;: {
+      &quot;failure&quot;: 1,
+      &quot;score&quot;: 0.16592844843123533,
+      &quot;success&quot;: 1
+    }
+  }
+}</pre></details></details><details class="case"><summary>#98　进展停滞　<span class="tag">继续搜索</span></summary><p>工作层证据　<a href="#e82">#82</a>　<a href="#e86">#86</a>　<a href="#e89">#89</a>　<a href="#e93">#93</a>　<a href="#e96">#96</a></p><p>insufficient budget for both comparisons</p><details><summary>诊断、候选报价与审查意见</summary><pre>{
+  &quot;bids&quot;: [],
+  &quot;checkpoint&quot;: 97,
+  &quot;decision&quot;: &quot;continue&quot;,
+  &quot;diagnosis&quot;: {
+    &quot;alternative&quot;: &quot;noise or task saturation&quot;,
+    &quot;coverage&quot;: {
+      &quot;bk&quot;: 0.6,
+      &quot;bm&quot;: 0.6,
+      &quot;bn&quot;: 1.0,
+      &quot;schedule&quot;: 1.0
+    },
+    &quot;evidence&quot;: [
+      82,
+      86,
+      89,
+      93,
+      96
+    ],
+    &quot;hypothesis&quot;: &quot;local optimum&quot;,
+    &quot;invalid&quot;: 0,
+    &quot;primary&quot;: &quot;plateau&quot;,
+    &quot;request&quot;: [
+      &quot;challenge the search policy&quot;
+    ],
+    &quot;sources&quot;: [
+      &quot;boxbox&quot;,
+      &quot;autosaddler&quot;,
+      &quot;cig&quot;
+    ]
+  },
+  &quot;meta&quot;: &quot;50daa38ed0d49d31118d&quot;,
+  &quot;panel&quot;: &quot;solo&quot;,
+  &quot;plan&quot;: {
+    &quot;bridge&quot;: true,
+    &quot;calls&quot;: 10,
+    &quot;evidence&quot;: [
+      &quot;simple&quot;,
+      &quot;chill&quot;
+    ],
+    &quot;follow&quot;: 3,
+    &quot;horizon&quot;: 2,
+    &quot;margin&quot;: 0.0614985745951605,
+    &quot;metric&quot;: &quot;area&quot;,
+    &quot;repeats&quot;: 2
+  },
+  &quot;reason&quot;: &quot;insufficient budget for both comparisons&quot;,
+  &quot;sources&quot;: [
+    &quot;meta2&quot;,
+    &quot;hyperagents&quot;
+  ],
+  &quot;teams&quot;: {
+    &quot;council&quot;: {
+      &quot;failure&quot;: 1.65,
+      &quot;score&quot;: 0.1129198842301525,
+      &quot;success&quot;: 1.35
+    },
+    &quot;solo&quot;: {
+      &quot;failure&quot;: 1,
+      &quot;score&quot;: 0.8837596234709867,
+      &quot;success&quot;: 1
+    }
+  }
+}</pre></details></details></section><section id="ledger"><h2>测量账本</h2><p class="note">展开配置查看实际样本、分支、输入种子与提议记录。锚点指向的记录会保留显示。</p><input type="radio" name="filter" id="all" checked><label for="all">全部</label><input type="radio" name="filter" id="kept" ><label for="kept">主线</label><input type="radio" name="filter" id="other" ><label for="other">未进入主线</label><input type="radio" name="filter" id="failed" ><label for="failed">无效或缺测</label><div class="scroll"><table><thead><tr><th>调用</th><th>事件</th><th>去向</th><th>来源</th><th>时延/µs</th><th>配置与证据</th><th>产物</th></tr></thead><tbody><tr id="e3" class="main"><td>1</td><td>#3</td><td>进入主线</td><td>初始测量</td><td><b>779.809</b></td><td><details><summary>bk=128　bm=1　bn=128　schedule=0</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;config&quot;: {
+      &quot;bk&quot;: 128,
+      &quot;bm&quot;: 1,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 0
+    },
+    &quot;phase&quot;: &quot;initial&quot;,
+    &quot;seed&quot;: 8880295
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;f41ecec6361c50793c6b20c3d68ac452e1fa19cffd74a21c2208a6217eab1e87&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 128,
+      &quot;bm&quot;: 1,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 0
+    },
+    &quot;detail&quot;: &quot;FP64 oracle passed, CPU FP32 GEMM (80, 128, 96)&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.11386114167337355,
+    &quot;samples_us&quot;: [
+      2549.933749947,
+      953.482249997,
+      702.356500028,
+      950.441499981,
+      1521.260749996,
+      779.809499932,
+      736.730000085,
+      718.079749959,
+      691.019499982
+    ],
+    &quot;ticket&quot;: 2,
+    &quot;us&quot;: 779.809499932,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 1,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.2436912900002426
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src25">查看</a></td></tr><tr id="e6" class="main"><td>2</td><td>#6</td><td>进入主线</td><td>常规搜索</td><td><b>487.757</b></td><td><details><summary>bk=128　bm=4　bn=128　schedule=0</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;active&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 128,
+      &quot;bm&quot;: 4,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 0
+    },
+    &quot;phase&quot;: &quot;ordinary&quot;,
+    &quot;search_seed&quot;: 101652986,
+    &quot;seed&quot;: 2654769931,
+    &quot;t&quot;: 0,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;bk&quot;: 128,
+            &quot;bm&quot;: 4,
+            &quot;bn&quot;: 128,
+            &quot;schedule&quot;: 0
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;9a9fe3134c928cd37446&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;342fcd187775f5e625446525422ee6b32985dc5e50121232f1d5ec4137e86967&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 128,
+      &quot;bm&quot;: 4,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 0
+    },
+    &quot;detail&quot;: &quot;FP64 oracle passed, CPU FP32 GEMM (80, 128, 96)&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.017861334920675914,
+    &quot;samples_us&quot;: [
+      487.188999955,
+      551.695750005,
+      496.469500035,
+      483.160750036,
+      487.757499968,
+      475.524750073,
+      489.704249958,
+      476.42574998,
+      529.22375005
+    ],
+    &quot;ticket&quot;: 5,
+    &quot;us&quot;: 487.757499968,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 2,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.4408962080001402
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src2">查看</a></td></tr><tr id="e9" class="main"><td>3</td><td>#9</td><td>进入主线</td><td>常规搜索</td><td><b>646.342</b></td><td><details><summary>bk=128　bm=8　bn=128　schedule=0</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;active&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 128,
+      &quot;bm&quot;: 8,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 0
+    },
+    &quot;phase&quot;: &quot;ordinary&quot;,
+    &quot;search_seed&quot;: 1077056977,
+    &quot;seed&quot;: 1815527570,
+    &quot;t&quot;: 1,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;bk&quot;: 128,
+            &quot;bm&quot;: 8,
+            &quot;bn&quot;: 128,
+            &quot;schedule&quot;: 0
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;9a9fe3134c928cd37446&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;8c8e0cdd4a342e32f807b614224286c359859476cdd6c75200a55cc01dc8c2dd&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 128,
+      &quot;bm&quot;: 8,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 0
+    },
+    &quot;detail&quot;: &quot;FP64 oracle passed, CPU FP32 GEMM (80, 128, 96)&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.10028208754827383,
+    &quot;samples_us&quot;: [
+      595.413000042,
+      813.809249962,
+      677.987250015,
+      711.158249942,
+      565.17500002,
+      616.85049991,
+      563.254250096,
+      1009.015750014,
+      646.341749984
+    ],
+    &quot;ticket&quot;: 8,
+    &quot;us&quot;: 646.341749984,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 3,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.6754422590001923
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src11">查看</a></td></tr><tr id="e12" class="main"><td>4</td><td>#12</td><td>进入主线</td><td>常规搜索</td><td><b>417.766</b></td><td><details><summary>bk=64　bm=4　bn=128　schedule=0</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;active&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 64,
+      &quot;bm&quot;: 4,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 0
+    },
+    &quot;phase&quot;: &quot;ordinary&quot;,
+    &quot;search_seed&quot;: 2821543506,
+    &quot;seed&quot;: 70485706,
+    &quot;t&quot;: 2,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;bk&quot;: 64,
+            &quot;bm&quot;: 4,
+            &quot;bn&quot;: 128,
+            &quot;schedule&quot;: 0
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;9a9fe3134c928cd37446&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;c0b7555a63db8a370169b0c5533aa437ee34e432427c737419813b3d75550ecf&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 64,
+      &quot;bm&quot;: 4,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 0
+    },
+    &quot;detail&quot;: &quot;FP64 oracle passed, CPU FP32 GEMM (80, 128, 96)&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.03342122123622288,
+    &quot;samples_us&quot;: [
+      413.727000023,
+      411.824249909,
+      401.560249998,
+      403.803750032,
+      589.407999996,
+      630.433750075,
+      449.021750001,
+      417.765999941,
+      419.424750021
+    ],
+    &quot;ticket&quot;: 11,
+    &quot;us&quot;: 417.765999941,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 4,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.8698887180003112
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src19">查看</a></td></tr><tr id="e17" class="fork"><td>5</td><td>#17</td><td>未进入主线</td><td>旧机制 · 实验 #15</td><td><b>482.716</b></td><td><details><summary>bk=64　bm=32　bn=128　schedule=0</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;old&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 64,
+      &quot;bm&quot;: 32,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 0
+    },
+    &quot;phase&quot;: 15,
+    &quot;search_seed&quot;: 426961660,
+    &quot;seed&quot;: 3014438664,
+    &quot;t&quot;: 0,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;bk&quot;: 64,
+            &quot;bm&quot;: 32,
+            &quot;bn&quot;: 128,
+            &quot;schedule&quot;: 0
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;9a9fe3134c928cd37446&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;928f41f2af6637514fc867ac6b2264cb2ca1ee4a8719b6f94b14884691fa4dae&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 64,
+      &quot;bm&quot;: 32,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 0
+    },
+    &quot;detail&quot;: &quot;FP64 oracle passed, CPU FP32 GEMM (80, 128, 96)&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.03745676812062208,
+    &quot;samples_us&quot;: [
+      499.577250025,
+      517.589499964,
+      473.17924998,
+      457.423750049,
+      465.532750013,
+      458.120499957,
+      500.797499967,
+      553.209750024,
+      482.71649996
+    ],
+    &quot;ticket&quot;: 16,
+    &quot;us&quot;: 482.71649996,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 5,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 1.093520749000163
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src13">查看</a></td></tr><tr id="e19" class="main"><td>6</td><td>#19</td><td>进入主线</td><td>新机制 · 实验 #15</td><td><b>58.608</b></td><td><details><summary>bk=32　bm=8　bn=128　schedule=1</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;new&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 32,
+      &quot;bm&quot;: 8,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 1
+    },
+    &quot;phase&quot;: 15,
+    &quot;search_seed&quot;: 426961660,
+    &quot;seed&quot;: 3014438664,
+    &quot;t&quot;: 0,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;bk&quot;: 32,
+            &quot;bm&quot;: 8,
+            &quot;bn&quot;: 128,
+            &quot;schedule&quot;: 1
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;bdde81783bdec9f12af6&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;11fc61770f7777b54cfa011d866b34bc1d01ee5c5f604e763c308429c37c7b1e&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 32,
+      &quot;bm&quot;: 8,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 1
+    },
+    &quot;detail&quot;: &quot;FP64 oracle passed, CPU FP32 GEMM (80, 128, 96)&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.015377526312803664,
+    &quot;samples_us&quot;: [
+      58.197250041,
+      59.198500026,
+      58.608249901,
+      58.283250041,
+      64.736750005,
+      68.372250098,
+      60.499499909,
+      57.706999996,
+      57.577500002
+    ],
+    &quot;ticket&quot;: 18,
+    &quot;us&quot;: 58.608249901,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 6,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 1.3052170840001054
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src0">查看</a></td></tr><tr id="e21" class="main"><td>7</td><td>#21</td><td>进入主线</td><td>移交首步 · 实验 #15</td><td><b>53.184</b></td><td><details><summary>bk=32　bm=4　bn=128　schedule=1</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;transfer&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 32,
+      &quot;bm&quot;: 4,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 1
+    },
+    &quot;phase&quot;: 15,
+    &quot;search_seed&quot;: 3404366665,
+    &quot;seed&quot;: 3511485625,
+    &quot;t&quot;: 1,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;bk&quot;: 32,
+            &quot;bm&quot;: 4,
+            &quot;bn&quot;: 128,
+            &quot;schedule&quot;: 1
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;9a9fe3134c928cd37446&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;4b32dca8d02d73ef5af923e0078376c2693006d2bd4706711a17589fc11f81a2&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 32,
+      &quot;bm&quot;: 4,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 1
+    },
+    &quot;detail&quot;: &quot;FP64 oracle passed, CPU FP32 GEMM (80, 128, 96)&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.011817351831095054,
+    &quot;samples_us&quot;: [
+      56.816499978,
+      51.622000001,
+      53.812999909,
+      55.142249948,
+      54.019499999,
+      53.184499961,
+      53.008500004,
+      52.88174998,
+      53.013250067
+    ],
+    &quot;ticket&quot;: 20,
+    &quot;us&quot;: 53.184499961,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 7,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 1.4921598070000073
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src5">查看</a></td></tr><tr id="e23" class="fork"><td>8</td><td>#23</td><td>未进入主线</td><td>新机制 · 实验 #15</td><td><b>49.724</b></td><td><details><summary>bk=32　bm=4　bn=128　schedule=1</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;new&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 32,
+      &quot;bm&quot;: 4,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 1
+    },
+    &quot;phase&quot;: 15,
+    &quot;search_seed&quot;: 3404366665,
+    &quot;seed&quot;: 3511485625,
+    &quot;t&quot;: 1,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;bk&quot;: 32,
+            &quot;bm&quot;: 4,
+            &quot;bn&quot;: 128,
+            &quot;schedule&quot;: 1
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;bdde81783bdec9f12af6&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;4b32dca8d02d73ef5af923e0078376c2693006d2bd4706711a17589fc11f81a2&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 32,
+      &quot;bm&quot;: 4,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 1
+    },
+    &quot;detail&quot;: &quot;FP64 oracle passed, CPU FP32 GEMM (80, 128, 96)&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.0026294881023363305,
+    &quot;samples_us&quot;: [
+      54.388749959,
+      49.593749964,
+      49.620250024,
+      49.650999927,
+      49.622000006,
+      55.551750052,
+      49.724499945,
+      62.535499978,
+      53.376250094
+    ],
+    &quot;ticket&quot;: 22,
+    &quot;us&quot;: 49.724499945,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 8,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 1.6765843289999793
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src5">查看</a></td></tr><tr id="e25" class="fork"><td>9</td><td>#25</td><td>未进入主线</td><td>旧机制 · 实验 #15</td><td><b>438.834</b></td><td><details><summary>bk=64　bm=8　bn=128　schedule=0</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;old&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 64,
+      &quot;bm&quot;: 8,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 0
+    },
+    &quot;phase&quot;: 15,
+    &quot;search_seed&quot;: 3404366665,
+    &quot;seed&quot;: 3511485625,
+    &quot;t&quot;: 1,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;bk&quot;: 64,
+            &quot;bm&quot;: 8,
+            &quot;bn&quot;: 128,
+            &quot;schedule&quot;: 0
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;9a9fe3134c928cd37446&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;4d34663167e043bdb50922d5fac5f765368686694d4a32a1c783094dd3c8772c&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 64,
+      &quot;bm&quot;: 8,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 0
+    },
+    &quot;detail&quot;: &quot;FP64 oracle passed, CPU FP32 GEMM (80, 128, 96)&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.02061429856673439,
+    &quot;samples_us&quot;: [
+      429.787500025,
+      434.308749959,
+      457.471749996,
+      428.610749964,
+      438.833749968,
+      428.079250014,
+      455.054999975,
+      443.163499995,
+      441.987250042
+    ],
+    &quot;ticket&quot;: 24,
+    &quot;us&quot;: 438.833749968,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 9,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 1.8646258369999487
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src6">查看</a></td></tr><tr id="e28" class="fork"><td>10</td><td>#28</td><td>未进入主线</td><td>新机制 · 实验 #15</td><td><b>63.748</b></td><td><details><summary>bk=32　bm=8　bn=128　schedule=1</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;new&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 32,
+      &quot;bm&quot;: 8,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 1
+    },
+    &quot;phase&quot;: 15,
+    &quot;search_seed&quot;: 3978864420,
+    &quot;seed&quot;: 607794720,
+    &quot;t&quot;: 0,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;bk&quot;: 32,
+            &quot;bm&quot;: 8,
+            &quot;bn&quot;: 128,
+            &quot;schedule&quot;: 1
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;bdde81783bdec9f12af6&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;11fc61770f7777b54cfa011d866b34bc1d01ee5c5f604e763c308429c37c7b1e&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 32,
+      &quot;bm&quot;: 8,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 1
+    },
+    &quot;detail&quot;: &quot;FP64 oracle passed, CPU FP32 GEMM (80, 128, 96)&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.014259327582992441,
+    &quot;samples_us&quot;: [
+      62.816750074,
+      63.111250029,
+      75.280500027,
+      77.397749919,
+      64.656750055,
+      65.32750001,
+      63.747750005,
+      63.243,
+      63.610999973
+    ],
+    &quot;ticket&quot;: 27,
+    &quot;us&quot;: 63.747750005,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 10,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 2.0942726349999248
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src0">查看</a></td></tr><tr id="e30" class="fork"><td>11</td><td>#30</td><td>未进入主线</td><td>旧机制 · 实验 #15</td><td><b>49.548</b></td><td><details><summary>bk=64　bm=4　bn=128　schedule=1</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;old&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 64,
+      &quot;bm&quot;: 4,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 1
+    },
+    &quot;phase&quot;: 15,
+    &quot;search_seed&quot;: 3978864420,
+    &quot;seed&quot;: 607794720,
+    &quot;t&quot;: 0,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;bk&quot;: 64,
+            &quot;bm&quot;: 4,
+            &quot;bn&quot;: 128,
+            &quot;schedule&quot;: 1
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;9a9fe3134c928cd37446&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;b141d5c1b66e189530d5473b8a1bde59dbf815af0b1bcd8683c16449a7da04e5&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 64,
+      &quot;bm&quot;: 4,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 1
+    },
+    &quot;detail&quot;: &quot;FP64 oracle passed, CPU FP32 GEMM (80, 128, 96)&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.014798780517954132,
+    &quot;samples_us&quot;: [
+      50.056249961,
+      49.547999993,
+      49.300499995,
+      49.095000008,
+      53.560999959,
+      72.13050003,
+      48.814750016,
+      51.12249994,
+      48.473499987
+    ],
+    &quot;ticket&quot;: 29,
+    &quot;us&quot;: 49.547999993,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 11,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 2.2943773360002524
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src18">查看</a></td></tr><tr id="e32" class="fork"><td>12</td><td>#32</td><td>未进入主线</td><td>新机制 · 实验 #15</td><td><b>54.595</b></td><td><details><summary>bk=64　bm=8　bn=128　schedule=1</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;new&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 64,
+      &quot;bm&quot;: 8,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 1
+    },
+    &quot;phase&quot;: 15,
+    &quot;search_seed&quot;: 2904786093,
+    &quot;seed&quot;: 638361176,
+    &quot;t&quot;: 1,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;bk&quot;: 64,
+            &quot;bm&quot;: 8,
+            &quot;bn&quot;: 128,
+            &quot;schedule&quot;: 1
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;bdde81783bdec9f12af6&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;8669591f26c3dae9b6a9025b9e32035a1af94058303312aea3ee1b834351ab0e&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 64,
+      &quot;bm&quot;: 8,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 1
+    },
+    &quot;detail&quot;: &quot;FP64 oracle passed, CPU FP32 GEMM (80, 128, 96)&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.033931833464498136,
+    &quot;samples_us&quot;: [
+      61.795000079,
+      76.024999998,
+      57.866250017,
+      54.59474994,
+      53.316750041,
+      53.155500041,
+      52.742249977,
+      52.929500043,
+      61.427749984
+    ],
+    &quot;ticket&quot;: 31,
+    &quot;us&quot;: 54.59474994,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 12,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 2.494522235000204
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src10">查看</a></td></tr><tr id="e34" class="fork"><td>13</td><td>#34</td><td>未进入主线</td><td>旧机制 · 实验 #15</td><td><b>59.933</b></td><td><details><summary>bk=32　bm=4　bn=128　schedule=1</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;old&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 32,
+      &quot;bm&quot;: 4,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 1
+    },
+    &quot;phase&quot;: 15,
+    &quot;search_seed&quot;: 2904786093,
+    &quot;seed&quot;: 638361176,
+    &quot;t&quot;: 1,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;bk&quot;: 32,
+            &quot;bm&quot;: 4,
+            &quot;bn&quot;: 128,
+            &quot;schedule&quot;: 1
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;9a9fe3134c928cd37446&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;4b32dca8d02d73ef5af923e0078376c2693006d2bd4706711a17589fc11f81a2&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 32,
+      &quot;bm&quot;: 4,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 1
+    },
+    &quot;detail&quot;: &quot;FP64 oracle passed, CPU FP32 GEMM (80, 128, 96)&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.03242384027583945,
+    &quot;samples_us&quot;: [
+      58.318250012,
+      57.989500078,
+      57.96149992,
+      60.899250002,
+      83.160250028,
+      68.707500077,
+      68.530250019,
+      59.849500076,
+      59.932749991
+    ],
+    &quot;ticket&quot;: 33,
+    &quot;us&quot;: 59.932749991,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 13,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 2.6850379150000663
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src5">查看</a></td></tr><tr id="e36" class="fork"><td>14</td><td>#36</td><td>未进入主线</td><td>移交首步 · 实验 #15</td><td><b>48.785</b></td><td><details><summary>bk=64　bm=8　bn=128　schedule=1</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;transfer&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 64,
+      &quot;bm&quot;: 8,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 1
+    },
+    &quot;phase&quot;: 15,
+    &quot;search_seed&quot;: 2904786093,
+    &quot;seed&quot;: 638361176,
+    &quot;t&quot;: 1,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;bk&quot;: 64,
+            &quot;bm&quot;: 8,
+            &quot;bn&quot;: 128,
+            &quot;schedule&quot;: 1
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;9a9fe3134c928cd37446&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;8669591f26c3dae9b6a9025b9e32035a1af94058303312aea3ee1b834351ab0e&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 64,
+      &quot;bm&quot;: 8,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 1
+    },
+    &quot;detail&quot;: &quot;FP64 oracle passed, CPU FP32 GEMM (80, 128, 96)&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.000199855426160797,
+    &quot;samples_us&quot;: [
+      52.614749961,
+      49.200499916,
+      48.783750003,
+      48.775000096,
+      48.777499956,
+      48.906249958,
+      48.78125003,
+      48.784749993,
+      53.133999927
+    ],
+    &quot;ticket&quot;: 35,
+    &quot;us&quot;: 48.784749993,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 14,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 2.883738984000047
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src10">查看</a></td></tr><tr id="e39" class="fork"><td>15</td><td>#39</td><td>未进入主线</td><td>新机制 · 实验 #15</td><td><b>48.770</b></td><td><details><summary>bk=32　bm=8　bn=128　schedule=1</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;new&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 32,
+      &quot;bm&quot;: 8,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 1
+    },
+    &quot;phase&quot;: 15,
+    &quot;search_seed&quot;: 1346809717,
+    &quot;seed&quot;: 2062526167,
+    &quot;t&quot;: 0,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;bk&quot;: 32,
+            &quot;bm&quot;: 8,
+            &quot;bn&quot;: 128,
+            &quot;schedule&quot;: 1
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;bdde81783bdec9f12af6&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;11fc61770f7777b54cfa011d866b34bc1d01ee5c5f604e763c308429c37c7b1e&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 32,
+      &quot;bm&quot;: 8,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 1
+    },
+    &quot;detail&quot;: &quot;FP64 oracle passed, CPU FP32 GEMM (80, 128, 96)&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.006648624544726756,
+    &quot;samples_us&quot;: [
+      51.668999959,
+      53.660749927,
+      57.138249986,
+      48.575250048,
+      48.351750024,
+      48.564500048,
+      48.445249945,
+      48.76950004,
+      48.906250072
+    ],
+    &quot;ticket&quot;: 38,
+    &quot;us&quot;: 48.76950004,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 15,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 3.0694754660003127
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src0">查看</a></td></tr><tr id="e41" class="fork"><td>16</td><td>#41</td><td>未进入主线</td><td>旧机制 · 实验 #15</td><td><b>497.168</b></td><td><details><summary>bk=64　bm=4　bn=64　schedule=0</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;old&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 64,
+      &quot;bm&quot;: 4,
+      &quot;bn&quot;: 64,
+      &quot;schedule&quot;: 0
+    },
+    &quot;phase&quot;: 15,
+    &quot;search_seed&quot;: 1346809717,
+    &quot;seed&quot;: 2062526167,
+    &quot;t&quot;: 0,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;bk&quot;: 64,
+            &quot;bm&quot;: 4,
+            &quot;bn&quot;: 64,
+            &quot;schedule&quot;: 0
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;9a9fe3134c928cd37446&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;4d523e66b343bbdb54c2bd6b10ef4b68909536922486176b2fa727ee14fc72c2&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 64,
+      &quot;bm&quot;: 4,
+      &quot;bn&quot;: 64,
+      &quot;schedule&quot;: 0
+    },
+    &quot;detail&quot;: &quot;FP64 oracle passed, CPU FP32 GEMM (80, 128, 96)&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.048145170258388235,
+    &quot;samples_us&quot;: [
+      419.771499992,
+      451.618500051,
+      497.168250035,
+      912.75449995,
+      507.583749936,
+      514.514499969,
+      605.807250054,
+      480.308000078,
+      473.23199999
+    ],
+    &quot;ticket&quot;: 40,
+    &quot;us&quot;: 497.168250035,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 16,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 3.2499316180001188
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src7">查看</a></td></tr><tr id="e43" class="fork"><td>17</td><td>#43</td><td>未进入主线</td><td>旧机制 · 实验 #15</td><td><b>411.396</b></td><td><details><summary>bk=64　bm=8　bn=128　schedule=0</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;old&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 64,
+      &quot;bm&quot;: 8,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 0
+    },
+    &quot;phase&quot;: 15,
+    &quot;search_seed&quot;: 3908760274,
+    &quot;seed&quot;: 1676825009,
+    &quot;t&quot;: 1,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;bk&quot;: 64,
+            &quot;bm&quot;: 8,
+            &quot;bn&quot;: 128,
+            &quot;schedule&quot;: 0
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;9a9fe3134c928cd37446&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;4d34663167e043bdb50922d5fac5f765368686694d4a32a1c783094dd3c8772c&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 64,
+      &quot;bm&quot;: 8,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 0
+    },
+    &quot;detail&quot;: &quot;FP64 oracle passed, CPU FP32 GEMM (80, 128, 96)&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.04954110491577324,
+    &quot;samples_us&quot;: [
+      391.51375006,
+      391.014749994,
+      644.650250024,
+      395.639249973,
+      406.320500019,
+      411.395750007,
+      530.961749973,
+      438.780500076,
+      558.058500019
+    ],
+    &quot;ticket&quot;: 42,
+    &quot;us&quot;: 411.395750007,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 17,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 3.4246861520000493
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src6">查看</a></td></tr><tr id="e45" class="fork"><td>18</td><td>#45</td><td>未进入主线</td><td>新机制 · 实验 #15</td><td><b>49.161</b></td><td><details><summary>bk=32　bm=4　bn=128　schedule=1</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;new&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 32,
+      &quot;bm&quot;: 4,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 1
+    },
+    &quot;phase&quot;: 15,
+    &quot;search_seed&quot;: 3908760274,
+    &quot;seed&quot;: 1676825009,
+    &quot;t&quot;: 1,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;bk&quot;: 32,
+            &quot;bm&quot;: 4,
+            &quot;bn&quot;: 128,
+            &quot;schedule&quot;: 1
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;bdde81783bdec9f12af6&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;4b32dca8d02d73ef5af923e0078376c2693006d2bd4706711a17589fc11f81a2&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 32,
+      &quot;bm&quot;: 4,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 1
+    },
+    &quot;detail&quot;: &quot;FP64 oracle passed, CPU FP32 GEMM (80, 128, 96)&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.002588418826329345,
+    &quot;samples_us&quot;: [
+      49.00600004,
+      52.450499993,
+      49.16124999,
+      49.037999929,
+      49.065249982,
+      49.034000085,
+      49.200000035,
+      49.777250069,
+      49.546750006
+    ],
+    &quot;ticket&quot;: 44,
+    &quot;us&quot;: 49.16124999,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 18,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 3.6076365710000573
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src5">查看</a></td></tr><tr id="e47" class="fork"><td>19</td><td>#47</td><td>未进入主线</td><td>移交首步 · 实验 #15</td><td><b>58.742</b></td><td><details><summary>bk=32　bm=4　bn=128　schedule=1</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;transfer&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 32,
+      &quot;bm&quot;: 4,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 1
+    },
+    &quot;phase&quot;: 15,
+    &quot;search_seed&quot;: 3908760274,
+    &quot;seed&quot;: 1676825009,
+    &quot;t&quot;: 1,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;bk&quot;: 32,
+            &quot;bm&quot;: 4,
+            &quot;bn&quot;: 128,
+            &quot;schedule&quot;: 1
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;9a9fe3134c928cd37446&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;4b32dca8d02d73ef5af923e0078376c2693006d2bd4706711a17589fc11f81a2&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 32,
+      &quot;bm&quot;: 4,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 1
+    },
+    &quot;detail&quot;: &quot;FP64 oracle passed, CPU FP32 GEMM (80, 128, 96)&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.017351373113204716,
+    &quot;samples_us&quot;: [
+      58.741749967,
+      65.819750034,
+      67.974999979,
+      60.530000042,
+      60.395499986,
+      57.81699997,
+      57.782999988,
+      57.722499946,
+      57.743250068
+    ],
+    &quot;ticket&quot;: 46,
+    &quot;us&quot;: 58.741749967,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 19,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 3.805864761000066
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src5">查看</a></td></tr><tr id="e51" class="main"><td>20</td><td>#51</td><td>进入主线</td><td>常规搜索</td><td><b>62.526</b></td><td><details><summary>bk=128　bm=4　bn=128　schedule=1</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;active&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 128,
+      &quot;bm&quot;: 4,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 1
+    },
+    &quot;phase&quot;: &quot;ordinary&quot;,
+    &quot;search_seed&quot;: 3844293473,
+    &quot;seed&quot;: 3355770423,
+    &quot;t&quot;: 3,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;bk&quot;: 128,
+            &quot;bm&quot;: 4,
+            &quot;bn&quot;: 128,
+            &quot;schedule&quot;: 1
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;9a9fe3134c928cd37446&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;d453973da0ccec01e08ce61ffa387b030d9ff535952926f5dfc2d0374b75e623&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 128,
+      &quot;bm&quot;: 4,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 1
+    },
+    &quot;detail&quot;: &quot;FP64 oracle passed, CPU FP32 GEMM (80, 128, 96)&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.02287048585869025,
+    &quot;samples_us&quot;: [
+      62.985499994,
+      59.491249999,
+      64.745500026,
+      59.478250023,
+      63.501999989,
+      60.183250071,
+      61.378750047,
+      63.955999963,
+      62.525999965
+    ],
+    &quot;ticket&quot;: 50,
+    &quot;us&quot;: 62.525999965,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 20,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 4.021929094999905
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src21">查看</a></td></tr><tr id="e54" class="main"><td>21</td><td>#54</td><td>进入主线</td><td>常规搜索</td><td><b>109.731</b></td><td><details><summary>bk=32　bm=4　bn=16　schedule=1</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;active&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 32,
+      &quot;bm&quot;: 4,
+      &quot;bn&quot;: 16,
+      &quot;schedule&quot;: 1
+    },
+    &quot;phase&quot;: &quot;ordinary&quot;,
+    &quot;search_seed&quot;: 1031704751,
+    &quot;seed&quot;: 3850546767,
+    &quot;t&quot;: 4,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;bk&quot;: 32,
+            &quot;bm&quot;: 4,
+            &quot;bn&quot;: 16,
+            &quot;schedule&quot;: 1
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;9a9fe3134c928cd37446&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;82c6c3499f860af960f0c52af3e047b4ef7f17e5c8f504f2aabc1cac7862f740&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 32,
+      &quot;bm&quot;: 4,
+      &quot;bn&quot;: 16,
+      &quot;schedule&quot;: 1
+    },
+    &quot;detail&quot;: &quot;FP64 oracle passed, CPU FP32 GEMM (80, 128, 96)&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.06317010075819629,
+    &quot;samples_us&quot;: [
+      109.731499947,
+      103.071500007,
+      102.799750039,
+      105.818750058,
+      107.524249984,
+      256.193500036,
+      164.032999919,
+      145.996749893,
+      129.773250023
+    ],
+    &quot;ticket&quot;: 53,
+    &quot;us&quot;: 109.731499947,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 21,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 4.237001498000154
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src9">查看</a></td></tr><tr id="e58" class="main"><td>22</td><td>#58</td><td>进入主线</td><td>常规搜索</td><td><b>48.243</b></td><td><details><summary>bk=32　bm=16　bn=128　schedule=1</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;active&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 32,
+      &quot;bm&quot;: 16,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 1
+    },
+    &quot;phase&quot;: &quot;ordinary&quot;,
+    &quot;search_seed&quot;: 3354177071,
+    &quot;seed&quot;: 1319490482,
+    &quot;t&quot;: 5,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;bk&quot;: 32,
+            &quot;bm&quot;: 16,
+            &quot;bn&quot;: 128,
+            &quot;schedule&quot;: 1
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;9a9fe3134c928cd37446&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;1f5a74a729c1e1916c65907d86e47aef99f6b7d336031eb0a7c8857bdd12a593&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 32,
+      &quot;bm&quot;: 16,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 1
+    },
+    &quot;detail&quot;: &quot;FP64 oracle passed, CPU FP32 GEMM (80, 128, 96)&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.0006011187260178642,
+    &quot;samples_us&quot;: [
+      66.043249944,
+      48.225249998,
+      48.16149999,
+      48.272249956,
+      48.243250035,
+      48.235000008,
+      48.267250008,
+      47.292499971,
+      56.112249922
+    ],
+    &quot;ticket&quot;: 57,
+    &quot;us&quot;: 48.243250035,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 22,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 4.442007876999924
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src1">查看</a></td></tr><tr id="e61" class="main"><td>23</td><td>#61</td><td>进入主线</td><td>常规搜索</td><td><b>54.384</b></td><td><details><summary>bk=32　bm=32　bn=128　schedule=1</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;active&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 32,
+      &quot;bm&quot;: 32,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 1
+    },
+    &quot;phase&quot;: &quot;ordinary&quot;,
+    &quot;search_seed&quot;: 964924423,
+    &quot;seed&quot;: 2936851908,
+    &quot;t&quot;: 6,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;bk&quot;: 32,
+            &quot;bm&quot;: 32,
+            &quot;bn&quot;: 128,
+            &quot;schedule&quot;: 1
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;9a9fe3134c928cd37446&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;d19cd793372b886d36f05d14b342356fb43515707d47655eccc3a847a5cedc47&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 32,
+      &quot;bm&quot;: 32,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 1
+    },
+    &quot;detail&quot;: &quot;FP64 oracle passed, CPU FP32 GEMM (80, 128, 96)&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.023453482209633787,
+    &quot;samples_us&quot;: [
+      55.000999964,
+      51.755000072,
+      52.93175002,
+      53.40849998,
+      63.390250034,
+      57.352249996,
+      55.659750046,
+      54.384250006,
+      54.251750043
+    ],
+    &quot;ticket&quot;: 60,
+    &quot;us&quot;: 54.384250006,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 23,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 4.633085181000297
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src20">查看</a></td></tr><tr id="e65" class="main"><td>24</td><td>#65</td><td>进入主线</td><td>常规搜索</td><td><b>102.330</b></td><td><details><summary>bk=16　bm=8　bn=16　schedule=1</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;active&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 16,
+      &quot;bm&quot;: 8,
+      &quot;bn&quot;: 16,
+      &quot;schedule&quot;: 1
+    },
+    &quot;phase&quot;: &quot;ordinary&quot;,
+    &quot;search_seed&quot;: 3738815931,
+    &quot;seed&quot;: 1857212655,
+    &quot;t&quot;: 7,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;bk&quot;: 32,
+            &quot;bm&quot;: 16,
+            &quot;bn&quot;: 128,
+            &quot;schedule&quot;: 1
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 0,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: null,
+      &quot;winner&quot;: -1
+    },
+    &quot;version&quot;: &quot;9a9fe3134c928cd37446&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;9d98ab30fd1e07883ac770fd1ab05d435d844347c937a2a039400630835e39da&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 16,
+      &quot;bm&quot;: 8,
+      &quot;bn&quot;: 16,
+      &quot;schedule&quot;: 1
+    },
+    &quot;detail&quot;: &quot;FP64 oracle passed, CPU FP32 GEMM (80, 128, 96)&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.01633693173363144,
+    &quot;samples_us&quot;: [
+      100.503999988,
+      100.657749954,
+      101.620250007,
+      102.62249998,
+      102.964500002,
+      104.789500028,
+      108.0722501,
+      102.32950001,
+      99.908749917
+    ],
+    &quot;ticket&quot;: 64,
+    &quot;us&quot;: 102.32950001,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 24,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 4.8332423790002395
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src15">查看</a></td></tr><tr id="e68" class="main"><td>25</td><td>#68</td><td>进入主线</td><td>常规搜索</td><td><b>62.437</b></td><td><details><summary>bk=8　bm=16　bn=128　schedule=1</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;active&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 8,
+      &quot;bm&quot;: 16,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 1
+    },
+    &quot;phase&quot;: &quot;ordinary&quot;,
+    &quot;search_seed&quot;: 1335846670,
+    &quot;seed&quot;: 1529016376,
+    &quot;t&quot;: 8,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;bk&quot;: 8,
+            &quot;bm&quot;: 16,
+            &quot;bn&quot;: 128,
+            &quot;schedule&quot;: 1
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;9a9fe3134c928cd37446&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;9b1077e507a9088a47fcf81f57691b14efd1411c6f55b67fa50eb3ecb34b5374&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 8,
+      &quot;bm&quot;: 16,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 1
+    },
+    &quot;detail&quot;: &quot;FP64 oracle passed, CPU FP32 GEMM (80, 128, 96)&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.016004196342698875,
+    &quot;samples_us&quot;: [
+      62.937499933,
+      62.608250005,
+      62.105749976,
+      58.009249983,
+      58.327749912,
+      67.125499982,
+      71.702750006,
+      62.43675,
+      61.437499994
+    ],
+    &quot;ticket&quot;: 67,
+    &quot;us&quot;: 62.43675,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 25,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 5.036916291000125
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src14">查看</a></td></tr><tr id="e72" class="main"><td>26</td><td>#72</td><td>进入主线</td><td>常规搜索</td><td><b>167.300</b></td><td><details><summary>bk=32　bm=16　bn=8　schedule=1</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;active&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 32,
+      &quot;bm&quot;: 16,
+      &quot;bn&quot;: 8,
+      &quot;schedule&quot;: 1
+    },
+    &quot;phase&quot;: &quot;ordinary&quot;,
+    &quot;search_seed&quot;: 250166555,
+    &quot;seed&quot;: 1910186885,
+    &quot;t&quot;: 9,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;bk&quot;: 32,
+            &quot;bm&quot;: 16,
+            &quot;bn&quot;: 8,
+            &quot;schedule&quot;: 1
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;9a9fe3134c928cd37446&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;3bea60c02ee64394acc5b503ab6da276b532ff586e9bd440991bd2a7451cd3c0&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 32,
+      &quot;bm&quot;: 16,
+      &quot;bn&quot;: 8,
+      &quot;schedule&quot;: 1
+    },
+    &quot;detail&quot;: &quot;FP64 oracle passed, CPU FP32 GEMM (80, 128, 96)&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.02312917785687759,
+    &quot;samples_us&quot;: [
+      159.299749953,
+      153.756500026,
+      170.868499936,
+      163.0349999,
+      167.522999959,
+      174.176749965,
+      171.168999941,
+      167.299500049,
+      163.70000003
+    ],
+    &quot;ticket&quot;: 71,
+    &quot;us&quot;: 167.299500049,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 26,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 5.25503702900005
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src3">查看</a></td></tr><tr id="e75" class="main"><td>27</td><td>#75</td><td>进入主线</td><td>常规搜索</td><td><b>77.062</b></td><td><details><summary>bk=16　bm=4　bn=32　schedule=1</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;active&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 16,
+      &quot;bm&quot;: 4,
+      &quot;bn&quot;: 32,
+      &quot;schedule&quot;: 1
+    },
+    &quot;phase&quot;: &quot;ordinary&quot;,
+    &quot;search_seed&quot;: 3663469516,
+    &quot;seed&quot;: 2054909407,
+    &quot;t&quot;: 10,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;bk&quot;: 32,
+            &quot;bm&quot;: 16,
+            &quot;bn&quot;: 128,
+            &quot;schedule&quot;: 1
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 0,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: null,
+      &quot;winner&quot;: -1
+    },
+    &quot;version&quot;: &quot;9a9fe3134c928cd37446&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;b012e31b0a361ec2b6f32944f8c16158f0a67a7f7ce99d87be5f28ca76bf33ab&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 16,
+      &quot;bm&quot;: 4,
+      &quot;bn&quot;: 32,
+      &quot;schedule&quot;: 1
+    },
+    &quot;detail&quot;: &quot;FP64 oracle passed, CPU FP32 GEMM (80, 128, 96)&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.0328859637460877,
+    &quot;samples_us&quot;: [
+      77.37275007,
+      78.256249935,
+      81.900749933,
+      77.061749948,
+      73.765249908,
+      74.411000014,
+      92.350250043,
+      75.213000059,
+      74.527500033
+    ],
+    &quot;ticket&quot;: 74,
+    &quot;us&quot;: 77.061749948,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 27,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 5.44242128399992
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src17">查看</a></td></tr><tr id="e79" class="main"><td>28</td><td>#79</td><td>进入主线</td><td>常规搜索</td><td><b>499.363</b></td><td><details><summary>bk=8　bm=1　bn=16　schedule=0</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;active&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 8,
+      &quot;bm&quot;: 1,
+      &quot;bn&quot;: 16,
+      &quot;schedule&quot;: 0
+    },
+    &quot;phase&quot;: &quot;ordinary&quot;,
+    &quot;search_seed&quot;: 2289527591,
+    &quot;seed&quot;: 3672385717,
+    &quot;t&quot;: 11,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;bk&quot;: 32,
+            &quot;bm&quot;: 16,
+            &quot;bn&quot;: 128,
+            &quot;schedule&quot;: 1
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 0,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: null,
+      &quot;winner&quot;: -1
+    },
+    &quot;version&quot;: &quot;9a9fe3134c928cd37446&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;47f8ea32ec218ffc628b2e25c6ad5cb9bc309d56ee5f85b0eb4abaf7b131c362&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 8,
+      &quot;bm&quot;: 1,
+      &quot;bn&quot;: 16,
+      &quot;schedule&quot;: 0
+    },
+    &quot;detail&quot;: &quot;FP64 oracle passed, CPU FP32 GEMM (80, 128, 96)&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.04983095978378961,
+    &quot;samples_us&quot;: [
+      476.489250104,
+      473.71674998,
+      477.002000025,
+      716.530250088,
+      531.975999934,
+      528.386500037,
+      491.844750059,
+      524.247000044,
+      499.363250015
+    ],
+    &quot;ticket&quot;: 78,
+    &quot;us&quot;: 499.363250015,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 28,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 5.651774228000249
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src4">查看</a></td></tr><tr id="e82" class="main"><td>29</td><td>#82</td><td>进入主线</td><td>常规搜索</td><td><b>80.616</b></td><td><details><summary>bk=32　bm=16　bn=32　schedule=1</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;active&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 32,
+      &quot;bm&quot;: 16,
+      &quot;bn&quot;: 32,
+      &quot;schedule&quot;: 1
+    },
+    &quot;phase&quot;: &quot;ordinary&quot;,
+    &quot;search_seed&quot;: 3344865753,
+    &quot;seed&quot;: 250791975,
+    &quot;t&quot;: 12,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;bk&quot;: 32,
+            &quot;bm&quot;: 16,
+            &quot;bn&quot;: 32,
+            &quot;schedule&quot;: 1
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;9a9fe3134c928cd37446&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;a00b87c06dd61fdf60ceb3291c24be56f6459bd91a469524e6d0621408cb0d07&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 32,
+      &quot;bm&quot;: 16,
+      &quot;bn&quot;: 32,
+      &quot;schedule&quot;: 1
+    },
+    &quot;detail&quot;: &quot;FP64 oracle passed, CPU FP32 GEMM (80, 128, 96)&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.01653833150593066,
+    &quot;samples_us&quot;: [
+      87.688250005,
+      79.282499996,
+      79.218249994,
+      79.092499959,
+      81.933500041,
+      81.163999994,
+      82.051500044,
+      80.615749994,
+      80.349750078
+    ],
+    &quot;ticket&quot;: 81,
+    &quot;us&quot;: 80.615749994,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 29,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 5.863386347999949
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src16">查看</a></td></tr><tr id="e86" class="main"><td>30</td><td>#86</td><td>进入主线</td><td>常规搜索</td><td><b>503.897</b></td><td><details><summary>bk=32　bm=16　bn=128　schedule=0</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;active&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 32,
+      &quot;bm&quot;: 16,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 0
+    },
+    &quot;phase&quot;: &quot;ordinary&quot;,
+    &quot;search_seed&quot;: 2435256919,
+    &quot;seed&quot;: 929109954,
+    &quot;t&quot;: 13,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;bk&quot;: 32,
+            &quot;bm&quot;: 16,
+            &quot;bn&quot;: 128,
+            &quot;schedule&quot;: 0
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;9a9fe3134c928cd37446&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;e69135b03990aa758b82ddb5d0524e15508af589d6bdea1b189d59e176f31863&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 32,
+      &quot;bm&quot;: 16,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 0
+    },
+    &quot;detail&quot;: &quot;FP64 oracle passed, CPU FP32 GEMM (80, 128, 96)&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.02143345819443379,
+    &quot;samples_us&quot;: [
+      644.909750008,
+      708.60725009,
+      572.128500039,
+      510.824749995,
+      501.149499996,
+      493.096500009,
+      503.896749933,
+      500.531500052,
+      475.177499993
+    ],
+    &quot;ticket&quot;: 85,
+    &quot;us&quot;: 503.896749933,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 30,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 6.082967915000154
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src24">查看</a></td></tr><tr id="e89" class="main"><td>31</td><td>#89</td><td>进入主线</td><td>常规搜索</td><td><b>68.652</b></td><td><details><summary>bk=32　bm=1　bn=128　schedule=1</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;active&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 32,
+      &quot;bm&quot;: 1,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 1
+    },
+    &quot;phase&quot;: &quot;ordinary&quot;,
+    &quot;search_seed&quot;: 3549622499,
+    &quot;seed&quot;: 1407920548,
+    &quot;t&quot;: 14,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;bk&quot;: 32,
+            &quot;bm&quot;: 16,
+            &quot;bn&quot;: 128,
+            &quot;schedule&quot;: 1
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 0,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: null,
+      &quot;winner&quot;: -1
+    },
+    &quot;version&quot;: &quot;9a9fe3134c928cd37446&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;e11d7b9ddd47b187a6e9fe829e483f79574d9b2178d1761c0652111991147be9&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 32,
+      &quot;bm&quot;: 1,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 1
+    },
+    &quot;detail&quot;: &quot;FP64 oracle passed, CPU FP32 GEMM (80, 128, 96)&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.03074928729758025,
+    &quot;samples_us&quot;: [
+      65.670000026,
+      76.161249922,
+      70.267500064,
+      66.433500024,
+      67.509000019,
+      68.149750064,
+      72.913749932,
+      70.763000053,
+      68.651999982
+    ],
+    &quot;ticket&quot;: 88,
+    &quot;us&quot;: 68.651999982,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 31,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 6.286166281000078
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src23">查看</a></td></tr><tr id="e93" class="main"><td>32</td><td>#93</td><td>进入主线</td><td>常规搜索</td><td><b>106.524</b></td><td><details><summary>bk=32　bm=16　bn=16　schedule=1</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;active&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 32,
+      &quot;bm&quot;: 16,
+      &quot;bn&quot;: 16,
+      &quot;schedule&quot;: 1
+    },
+    &quot;phase&quot;: &quot;ordinary&quot;,
+    &quot;search_seed&quot;: 1829438542,
+    &quot;seed&quot;: 1609054465,
+    &quot;t&quot;: 15,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;bk&quot;: 32,
+            &quot;bm&quot;: 16,
+            &quot;bn&quot;: 16,
+            &quot;schedule&quot;: 1
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;9a9fe3134c928cd37446&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;5fca769f2dca1747ae60ae636a40f37491f7ec520e0222e813f764de242a0eaf&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 32,
+      &quot;bm&quot;: 16,
+      &quot;bn&quot;: 16,
+      &quot;schedule&quot;: 1
+    },
+    &quot;detail&quot;: &quot;FP64 oracle passed, CPU FP32 GEMM (80, 128, 96)&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.040918008603226586,
+    &quot;samples_us&quot;: [
+      115.09075,
+      103.142249941,
+      99.987749991,
+      102.165250041,
+      104.770999997,
+      113.217750027,
+      109.023500045,
+      106.523999989,
+      124.326750097
+    ],
+    &quot;ticket&quot;: 92,
+    &quot;us&quot;: 106.523999989,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 32,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 6.506445090999932
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src8">查看</a></td></tr><tr id="e96" class="main"><td>33</td><td>#96</td><td>进入主线</td><td>常规搜索</td><td><b>66.732</b></td><td><details><summary>bk=32　bm=16　bn=64　schedule=1</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;active&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 32,
+      &quot;bm&quot;: 16,
+      &quot;bn&quot;: 64,
+      &quot;schedule&quot;: 1
+    },
+    &quot;phase&quot;: &quot;ordinary&quot;,
+    &quot;search_seed&quot;: 2537694900,
+    &quot;seed&quot;: 418734134,
+    &quot;t&quot;: 16,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;bk&quot;: 32,
+            &quot;bm&quot;: 16,
+            &quot;bn&quot;: 64,
+            &quot;schedule&quot;: 1
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;9a9fe3134c928cd37446&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;8c964d3a97f56657c322dac10bc15c8dcf93b445f1e9983fdea382aba9ab67a2&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 32,
+      &quot;bm&quot;: 16,
+      &quot;bn&quot;: 64,
+      &quot;schedule&quot;: 1
+    },
+    &quot;detail&quot;: &quot;FP64 oracle passed, CPU FP32 GEMM (80, 128, 96)&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.04915183268210765,
+    &quot;samples_us&quot;: [
+      66.73200005,
+      60.617750023,
+      67.906750019,
+      62.034499933,
+      74.82174999,
+      63.133750018,
+      69.63424994,
+      63.451999949,
+      68.750249966
+    ],
+    &quot;ticket&quot;: 95,
+    &quot;us&quot;: 66.73200005,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 33,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 6.731071692000114
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src12">查看</a></td></tr><tr id="e100" class="main"><td>34</td><td>#100</td><td>进入主线</td><td>常规搜索</td><td><b>50.018</b></td><td><details><summary>bk=64　bm=16　bn=128　schedule=1</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;active&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 64,
+      &quot;bm&quot;: 16,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 1
+    },
+    &quot;phase&quot;: &quot;ordinary&quot;,
+    &quot;search_seed&quot;: 2833435986,
+    &quot;seed&quot;: 841854201,
+    &quot;t&quot;: 17,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;bk&quot;: 64,
+            &quot;bm&quot;: 16,
+            &quot;bn&quot;: 128,
+            &quot;schedule&quot;: 1
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;9a9fe3134c928cd37446&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;dd08d4c5badf663368ed34937172675a0e81514c6f72572d54a90709c77ab3a2&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 64,
+      &quot;bm&quot;: 16,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 1
+    },
+    &quot;detail&quot;: &quot;FP64 oracle passed, CPU FP32 GEMM (80, 128, 96)&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.01317026033995598,
+    &quot;samples_us&quot;: [
+      49.249000085,
+      51.062750003,
+      49.321999995,
+      49.359249942,
+      49.463749974,
+      52.817000096,
+      50.018000024,
+      50.591499985,
+      50.224500001
+    ],
+    &quot;ticket&quot;: 99,
+    &quot;us&quot;: 50.018000024,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 34,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 7.023419188999924
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src22">查看</a></td></tr><tr id="e103" class="test"><td>35</td><td>#103</td><td>末次复核</td><td>复核初始</td><td><b>514.280</b></td><td><details><summary>bk=128　bm=1　bn=128　schedule=0</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;baseline&quot;,
+    &quot;checkpoint&quot;: 101,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 128,
+      &quot;bm&quot;: 1,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 0
+    },
+    &quot;phase&quot;: &quot;final&quot;,
+    &quot;seed&quot;: 1301826803
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;f41ecec6361c50793c6b20c3d68ac452e1fa19cffd74a21c2208a6217eab1e87&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 128,
+      &quot;bm&quot;: 1,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 0
+    },
+    &quot;detail&quot;: &quot;FP64 oracle passed, CPU FP32 GEMM (80, 128, 96)&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.04306121497768205,
+    &quot;samples_us&quot;: [
+      526.402249989,
+      778.94900005,
+      492.133999956,
+      478.896250002,
+      493.896749958,
+      640.527000087,
+      620.529000003,
+      512.638499913,
+      514.279500067
+    ],
+    &quot;ticket&quot;: 102,
+    &quot;us&quot;: 514.279500067,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 35,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 7.238633643999947
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src25">查看</a></td></tr><tr id="e105" class="test"><td>36</td><td>#105</td><td>末次复核</td><td>复核候选</td><td><b>55.596</b></td><td><details><summary>bk=32　bm=16　bn=128　schedule=1</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;selected&quot;,
+    &quot;checkpoint&quot;: 101,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 32,
+      &quot;bm&quot;: 16,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 1
+    },
+    &quot;phase&quot;: &quot;final&quot;,
+    &quot;seed&quot;: 1301826803
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;1f5a74a729c1e1916c65907d86e47aef99f6b7d336031eb0a7c8857bdd12a593&quot;,
+    &quot;config&quot;: {
+      &quot;bk&quot;: 32,
+      &quot;bm&quot;: 16,
+      &quot;bn&quot;: 128,
+      &quot;schedule&quot;: 1
+    },
+    &quot;detail&quot;: &quot;FP64 oracle passed, CPU FP32 GEMM (80, 128, 96)&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.005598474800184577,
+    &quot;samples_us&quot;: [
+      55.196000062,
+      59.847499983,
+      55.843750033,
+      56.067999935,
+      55.944249993,
+      55.292750062,
+      55.284250038,
+      55.595500044,
+      55.568999983
+    ],
+    &quot;ticket&quot;: 104,
+    &quot;us&quot;: 55.595500044,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 36,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 7.4800096369999665
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src1">查看</a></td></tr></tbody></table></div></section><section id="code"><h2>代码与版本</h2><a href="#src1">查看最终导出产物 ↗</a><article class="src" id="src0"><p>SHA-256　<code>11fc61770f7777b54cfa011d866b34bc1d01ee5c5f604e763c308429c37c7b1e</code></p><pre>#define BM 8
+#define BN 128
+#define BK 32
+
+#include &lt;string.h&gt;
+static inline int cap(int a, int b) { return a &lt; b ? a : b; }
+
+// The benchmark calls this function repeatedly with identical pointers.
+__attribute__((noipa))
+void gemm(int m, int n, int k, const float *restrict a,
+          const float *restrict b, float *restrict c) {
+    memset(c, 0, (size_t)m * n * sizeof(float));
+    for (int row = 0; row &lt; m; row += BM)
+        for (int col = 0; col &lt; n; col += BN)
+            for (int p = 0; p &lt; k; p += BK)
+                for (int i = row; i &lt; cap(row+BM,m); ++i) {
+                    for (int u = p; u &lt; cap(p+BK,k); ++u) {
+                        float x = a[i*k+u];
+                        for (int j = col; j &lt; cap(col+BN,n); ++j)
+                            c[i*n+j] += x * b[u*n+j];
+                    }
+                }
+}
+</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src1"><p>SHA-256　<code>1f5a74a729c1e1916c65907d86e47aef99f6b7d336031eb0a7c8857bdd12a593</code></p><pre>#define BM 16
+#define BN 128
+#define BK 32
+
+#include &lt;string.h&gt;
+static inline int cap(int a, int b) { return a &lt; b ? a : b; }
+
+// The benchmark calls this function repeatedly with identical pointers.
+__attribute__((noipa))
+void gemm(int m, int n, int k, const float *restrict a,
+          const float *restrict b, float *restrict c) {
+    memset(c, 0, (size_t)m * n * sizeof(float));
+    for (int row = 0; row &lt; m; row += BM)
+        for (int col = 0; col &lt; n; col += BN)
+            for (int p = 0; p &lt; k; p += BK)
+                for (int i = row; i &lt; cap(row+BM,m); ++i) {
+                    for (int u = p; u &lt; cap(p+BK,k); ++u) {
+                        float x = a[i*k+u];
+                        for (int j = col; j &lt; cap(col+BN,n); ++j)
+                            c[i*n+j] += x * b[u*n+j];
+                    }
+                }
+}
+</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src2"><p>SHA-256　<code>342fcd187775f5e625446525422ee6b32985dc5e50121232f1d5ec4137e86967</code></p><pre>#define BM 4
+#define BN 128
+#define BK 128
+
+#include &lt;string.h&gt;
+static inline int cap(int a, int b) { return a &lt; b ? a : b; }
+
+// The benchmark calls this function repeatedly with identical pointers.
+__attribute__((noipa))
+void gemm(int m, int n, int k, const float *restrict a,
+          const float *restrict b, float *restrict c) {
+    memset(c, 0, (size_t)m * n * sizeof(float));
+    for (int row = 0; row &lt; m; row += BM)
+        for (int col = 0; col &lt; n; col += BN)
+            for (int p = 0; p &lt; k; p += BK)
+                for (int i = row; i &lt; cap(row+BM,m); ++i) {
+                    for (int j = col; j &lt; cap(col+BN,n); ++j) {
+                        float acc = c[i*n+j];
+                        for (int u = p; u &lt; cap(p+BK,k); ++u)
+                            acc += a[i*k+u] * b[u*n+j];
+                        c[i*n+j] = acc;
+                    }
+                }
+}
+</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src3"><p>SHA-256　<code>3bea60c02ee64394acc5b503ab6da276b532ff586e9bd440991bd2a7451cd3c0</code></p><pre>#define BM 16
+#define BN 8
+#define BK 32
+
+#include &lt;string.h&gt;
+static inline int cap(int a, int b) { return a &lt; b ? a : b; }
+
+// The benchmark calls this function repeatedly with identical pointers.
+__attribute__((noipa))
+void gemm(int m, int n, int k, const float *restrict a,
+          const float *restrict b, float *restrict c) {
+    memset(c, 0, (size_t)m * n * sizeof(float));
+    for (int row = 0; row &lt; m; row += BM)
+        for (int col = 0; col &lt; n; col += BN)
+            for (int p = 0; p &lt; k; p += BK)
+                for (int i = row; i &lt; cap(row+BM,m); ++i) {
+                    for (int u = p; u &lt; cap(p+BK,k); ++u) {
+                        float x = a[i*k+u];
+                        for (int j = col; j &lt; cap(col+BN,n); ++j)
+                            c[i*n+j] += x * b[u*n+j];
+                    }
+                }
+}
+</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src4"><p>SHA-256　<code>47f8ea32ec218ffc628b2e25c6ad5cb9bc309d56ee5f85b0eb4abaf7b131c362</code></p><pre>#define BM 1
+#define BN 16
+#define BK 8
+
+#include &lt;string.h&gt;
+static inline int cap(int a, int b) { return a &lt; b ? a : b; }
+
+// The benchmark calls this function repeatedly with identical pointers.
+__attribute__((noipa))
+void gemm(int m, int n, int k, const float *restrict a,
+          const float *restrict b, float *restrict c) {
+    memset(c, 0, (size_t)m * n * sizeof(float));
+    for (int row = 0; row &lt; m; row += BM)
+        for (int col = 0; col &lt; n; col += BN)
+            for (int p = 0; p &lt; k; p += BK)
+                for (int i = row; i &lt; cap(row+BM,m); ++i) {
+                    for (int j = col; j &lt; cap(col+BN,n); ++j) {
+                        float acc = c[i*n+j];
+                        for (int u = p; u &lt; cap(p+BK,k); ++u)
+                            acc += a[i*k+u] * b[u*n+j];
+                        c[i*n+j] = acc;
+                    }
+                }
+}
+</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src5"><p>SHA-256　<code>4b32dca8d02d73ef5af923e0078376c2693006d2bd4706711a17589fc11f81a2</code></p><pre>#define BM 4
+#define BN 128
+#define BK 32
+
+#include &lt;string.h&gt;
+static inline int cap(int a, int b) { return a &lt; b ? a : b; }
+
+// The benchmark calls this function repeatedly with identical pointers.
+__attribute__((noipa))
+void gemm(int m, int n, int k, const float *restrict a,
+          const float *restrict b, float *restrict c) {
+    memset(c, 0, (size_t)m * n * sizeof(float));
+    for (int row = 0; row &lt; m; row += BM)
+        for (int col = 0; col &lt; n; col += BN)
+            for (int p = 0; p &lt; k; p += BK)
+                for (int i = row; i &lt; cap(row+BM,m); ++i) {
+                    for (int u = p; u &lt; cap(p+BK,k); ++u) {
+                        float x = a[i*k+u];
+                        for (int j = col; j &lt; cap(col+BN,n); ++j)
+                            c[i*n+j] += x * b[u*n+j];
+                    }
+                }
+}
+</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src6"><p>SHA-256　<code>4d34663167e043bdb50922d5fac5f765368686694d4a32a1c783094dd3c8772c</code></p><pre>#define BM 8
+#define BN 128
+#define BK 64
+
+#include &lt;string.h&gt;
+static inline int cap(int a, int b) { return a &lt; b ? a : b; }
+
+// The benchmark calls this function repeatedly with identical pointers.
+__attribute__((noipa))
+void gemm(int m, int n, int k, const float *restrict a,
+          const float *restrict b, float *restrict c) {
+    memset(c, 0, (size_t)m * n * sizeof(float));
+    for (int row = 0; row &lt; m; row += BM)
+        for (int col = 0; col &lt; n; col += BN)
+            for (int p = 0; p &lt; k; p += BK)
+                for (int i = row; i &lt; cap(row+BM,m); ++i) {
+                    for (int j = col; j &lt; cap(col+BN,n); ++j) {
+                        float acc = c[i*n+j];
+                        for (int u = p; u &lt; cap(p+BK,k); ++u)
+                            acc += a[i*k+u] * b[u*n+j];
+                        c[i*n+j] = acc;
+                    }
+                }
+}
+</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src7"><p>SHA-256　<code>4d523e66b343bbdb54c2bd6b10ef4b68909536922486176b2fa727ee14fc72c2</code></p><pre>#define BM 4
+#define BN 64
+#define BK 64
+
+#include &lt;string.h&gt;
+static inline int cap(int a, int b) { return a &lt; b ? a : b; }
+
+// The benchmark calls this function repeatedly with identical pointers.
+__attribute__((noipa))
+void gemm(int m, int n, int k, const float *restrict a,
+          const float *restrict b, float *restrict c) {
+    memset(c, 0, (size_t)m * n * sizeof(float));
+    for (int row = 0; row &lt; m; row += BM)
+        for (int col = 0; col &lt; n; col += BN)
+            for (int p = 0; p &lt; k; p += BK)
+                for (int i = row; i &lt; cap(row+BM,m); ++i) {
+                    for (int j = col; j &lt; cap(col+BN,n); ++j) {
+                        float acc = c[i*n+j];
+                        for (int u = p; u &lt; cap(p+BK,k); ++u)
+                            acc += a[i*k+u] * b[u*n+j];
+                        c[i*n+j] = acc;
+                    }
+                }
+}
+</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src8"><p>SHA-256　<code>5fca769f2dca1747ae60ae636a40f37491f7ec520e0222e813f764de242a0eaf</code></p><pre>#define BM 16
+#define BN 16
+#define BK 32
+
+#include &lt;string.h&gt;
+static inline int cap(int a, int b) { return a &lt; b ? a : b; }
+
+// The benchmark calls this function repeatedly with identical pointers.
+__attribute__((noipa))
+void gemm(int m, int n, int k, const float *restrict a,
+          const float *restrict b, float *restrict c) {
+    memset(c, 0, (size_t)m * n * sizeof(float));
+    for (int row = 0; row &lt; m; row += BM)
+        for (int col = 0; col &lt; n; col += BN)
+            for (int p = 0; p &lt; k; p += BK)
+                for (int i = row; i &lt; cap(row+BM,m); ++i) {
+                    for (int u = p; u &lt; cap(p+BK,k); ++u) {
+                        float x = a[i*k+u];
+                        for (int j = col; j &lt; cap(col+BN,n); ++j)
+                            c[i*n+j] += x * b[u*n+j];
+                    }
+                }
+}
+</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src9"><p>SHA-256　<code>82c6c3499f860af960f0c52af3e047b4ef7f17e5c8f504f2aabc1cac7862f740</code></p><pre>#define BM 4
+#define BN 16
+#define BK 32
+
+#include &lt;string.h&gt;
+static inline int cap(int a, int b) { return a &lt; b ? a : b; }
+
+// The benchmark calls this function repeatedly with identical pointers.
+__attribute__((noipa))
+void gemm(int m, int n, int k, const float *restrict a,
+          const float *restrict b, float *restrict c) {
+    memset(c, 0, (size_t)m * n * sizeof(float));
+    for (int row = 0; row &lt; m; row += BM)
+        for (int col = 0; col &lt; n; col += BN)
+            for (int p = 0; p &lt; k; p += BK)
+                for (int i = row; i &lt; cap(row+BM,m); ++i) {
+                    for (int u = p; u &lt; cap(p+BK,k); ++u) {
+                        float x = a[i*k+u];
+                        for (int j = col; j &lt; cap(col+BN,n); ++j)
+                            c[i*n+j] += x * b[u*n+j];
+                    }
+                }
+}
+</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src10"><p>SHA-256　<code>8669591f26c3dae9b6a9025b9e32035a1af94058303312aea3ee1b834351ab0e</code></p><pre>#define BM 8
+#define BN 128
+#define BK 64
+
+#include &lt;string.h&gt;
+static inline int cap(int a, int b) { return a &lt; b ? a : b; }
+
+// The benchmark calls this function repeatedly with identical pointers.
+__attribute__((noipa))
+void gemm(int m, int n, int k, const float *restrict a,
+          const float *restrict b, float *restrict c) {
+    memset(c, 0, (size_t)m * n * sizeof(float));
+    for (int row = 0; row &lt; m; row += BM)
+        for (int col = 0; col &lt; n; col += BN)
+            for (int p = 0; p &lt; k; p += BK)
+                for (int i = row; i &lt; cap(row+BM,m); ++i) {
+                    for (int u = p; u &lt; cap(p+BK,k); ++u) {
+                        float x = a[i*k+u];
+                        for (int j = col; j &lt; cap(col+BN,n); ++j)
+                            c[i*n+j] += x * b[u*n+j];
+                    }
+                }
+}
+</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src11"><p>SHA-256　<code>8c8e0cdd4a342e32f807b614224286c359859476cdd6c75200a55cc01dc8c2dd</code></p><pre>#define BM 8
+#define BN 128
+#define BK 128
+
+#include &lt;string.h&gt;
+static inline int cap(int a, int b) { return a &lt; b ? a : b; }
+
+// The benchmark calls this function repeatedly with identical pointers.
+__attribute__((noipa))
+void gemm(int m, int n, int k, const float *restrict a,
+          const float *restrict b, float *restrict c) {
+    memset(c, 0, (size_t)m * n * sizeof(float));
+    for (int row = 0; row &lt; m; row += BM)
+        for (int col = 0; col &lt; n; col += BN)
+            for (int p = 0; p &lt; k; p += BK)
+                for (int i = row; i &lt; cap(row+BM,m); ++i) {
+                    for (int j = col; j &lt; cap(col+BN,n); ++j) {
+                        float acc = c[i*n+j];
+                        for (int u = p; u &lt; cap(p+BK,k); ++u)
+                            acc += a[i*k+u] * b[u*n+j];
+                        c[i*n+j] = acc;
+                    }
+                }
+}
+</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src12"><p>SHA-256　<code>8c964d3a97f56657c322dac10bc15c8dcf93b445f1e9983fdea382aba9ab67a2</code></p><pre>#define BM 16
+#define BN 64
+#define BK 32
+
+#include &lt;string.h&gt;
+static inline int cap(int a, int b) { return a &lt; b ? a : b; }
+
+// The benchmark calls this function repeatedly with identical pointers.
+__attribute__((noipa))
+void gemm(int m, int n, int k, const float *restrict a,
+          const float *restrict b, float *restrict c) {
+    memset(c, 0, (size_t)m * n * sizeof(float));
+    for (int row = 0; row &lt; m; row += BM)
+        for (int col = 0; col &lt; n; col += BN)
+            for (int p = 0; p &lt; k; p += BK)
+                for (int i = row; i &lt; cap(row+BM,m); ++i) {
+                    for (int u = p; u &lt; cap(p+BK,k); ++u) {
+                        float x = a[i*k+u];
+                        for (int j = col; j &lt; cap(col+BN,n); ++j)
+                            c[i*n+j] += x * b[u*n+j];
+                    }
+                }
+}
+</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src13"><p>SHA-256　<code>928f41f2af6637514fc867ac6b2264cb2ca1ee4a8719b6f94b14884691fa4dae</code></p><pre>#define BM 32
+#define BN 128
+#define BK 64
+
+#include &lt;string.h&gt;
+static inline int cap(int a, int b) { return a &lt; b ? a : b; }
+
+// The benchmark calls this function repeatedly with identical pointers.
+__attribute__((noipa))
+void gemm(int m, int n, int k, const float *restrict a,
+          const float *restrict b, float *restrict c) {
+    memset(c, 0, (size_t)m * n * sizeof(float));
+    for (int row = 0; row &lt; m; row += BM)
+        for (int col = 0; col &lt; n; col += BN)
+            for (int p = 0; p &lt; k; p += BK)
+                for (int i = row; i &lt; cap(row+BM,m); ++i) {
+                    for (int j = col; j &lt; cap(col+BN,n); ++j) {
+                        float acc = c[i*n+j];
+                        for (int u = p; u &lt; cap(p+BK,k); ++u)
+                            acc += a[i*k+u] * b[u*n+j];
+                        c[i*n+j] = acc;
+                    }
+                }
+}
+</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src14"><p>SHA-256　<code>9b1077e507a9088a47fcf81f57691b14efd1411c6f55b67fa50eb3ecb34b5374</code></p><pre>#define BM 16
+#define BN 128
+#define BK 8
+
+#include &lt;string.h&gt;
+static inline int cap(int a, int b) { return a &lt; b ? a : b; }
+
+// The benchmark calls this function repeatedly with identical pointers.
+__attribute__((noipa))
+void gemm(int m, int n, int k, const float *restrict a,
+          const float *restrict b, float *restrict c) {
+    memset(c, 0, (size_t)m * n * sizeof(float));
+    for (int row = 0; row &lt; m; row += BM)
+        for (int col = 0; col &lt; n; col += BN)
+            for (int p = 0; p &lt; k; p += BK)
+                for (int i = row; i &lt; cap(row+BM,m); ++i) {
+                    for (int u = p; u &lt; cap(p+BK,k); ++u) {
+                        float x = a[i*k+u];
+                        for (int j = col; j &lt; cap(col+BN,n); ++j)
+                            c[i*n+j] += x * b[u*n+j];
+                    }
+                }
+}
+</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src15"><p>SHA-256　<code>9d98ab30fd1e07883ac770fd1ab05d435d844347c937a2a039400630835e39da</code></p><pre>#define BM 8
+#define BN 16
+#define BK 16
+
+#include &lt;string.h&gt;
+static inline int cap(int a, int b) { return a &lt; b ? a : b; }
+
+// The benchmark calls this function repeatedly with identical pointers.
+__attribute__((noipa))
+void gemm(int m, int n, int k, const float *restrict a,
+          const float *restrict b, float *restrict c) {
+    memset(c, 0, (size_t)m * n * sizeof(float));
+    for (int row = 0; row &lt; m; row += BM)
+        for (int col = 0; col &lt; n; col += BN)
+            for (int p = 0; p &lt; k; p += BK)
+                for (int i = row; i &lt; cap(row+BM,m); ++i) {
+                    for (int u = p; u &lt; cap(p+BK,k); ++u) {
+                        float x = a[i*k+u];
+                        for (int j = col; j &lt; cap(col+BN,n); ++j)
+                            c[i*n+j] += x * b[u*n+j];
+                    }
+                }
+}
+</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src16"><p>SHA-256　<code>a00b87c06dd61fdf60ceb3291c24be56f6459bd91a469524e6d0621408cb0d07</code></p><pre>#define BM 16
+#define BN 32
+#define BK 32
+
+#include &lt;string.h&gt;
+static inline int cap(int a, int b) { return a &lt; b ? a : b; }
+
+// The benchmark calls this function repeatedly with identical pointers.
+__attribute__((noipa))
+void gemm(int m, int n, int k, const float *restrict a,
+          const float *restrict b, float *restrict c) {
+    memset(c, 0, (size_t)m * n * sizeof(float));
+    for (int row = 0; row &lt; m; row += BM)
+        for (int col = 0; col &lt; n; col += BN)
+            for (int p = 0; p &lt; k; p += BK)
+                for (int i = row; i &lt; cap(row+BM,m); ++i) {
+                    for (int u = p; u &lt; cap(p+BK,k); ++u) {
+                        float x = a[i*k+u];
+                        for (int j = col; j &lt; cap(col+BN,n); ++j)
+                            c[i*n+j] += x * b[u*n+j];
+                    }
+                }
+}
+</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src17"><p>SHA-256　<code>b012e31b0a361ec2b6f32944f8c16158f0a67a7f7ce99d87be5f28ca76bf33ab</code></p><pre>#define BM 4
+#define BN 32
+#define BK 16
+
+#include &lt;string.h&gt;
+static inline int cap(int a, int b) { return a &lt; b ? a : b; }
+
+// The benchmark calls this function repeatedly with identical pointers.
+__attribute__((noipa))
+void gemm(int m, int n, int k, const float *restrict a,
+          const float *restrict b, float *restrict c) {
+    memset(c, 0, (size_t)m * n * sizeof(float));
+    for (int row = 0; row &lt; m; row += BM)
+        for (int col = 0; col &lt; n; col += BN)
+            for (int p = 0; p &lt; k; p += BK)
+                for (int i = row; i &lt; cap(row+BM,m); ++i) {
+                    for (int u = p; u &lt; cap(p+BK,k); ++u) {
+                        float x = a[i*k+u];
+                        for (int j = col; j &lt; cap(col+BN,n); ++j)
+                            c[i*n+j] += x * b[u*n+j];
+                    }
+                }
+}
+</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src18"><p>SHA-256　<code>b141d5c1b66e189530d5473b8a1bde59dbf815af0b1bcd8683c16449a7da04e5</code></p><pre>#define BM 4
+#define BN 128
+#define BK 64
+
+#include &lt;string.h&gt;
+static inline int cap(int a, int b) { return a &lt; b ? a : b; }
+
+// The benchmark calls this function repeatedly with identical pointers.
+__attribute__((noipa))
+void gemm(int m, int n, int k, const float *restrict a,
+          const float *restrict b, float *restrict c) {
+    memset(c, 0, (size_t)m * n * sizeof(float));
+    for (int row = 0; row &lt; m; row += BM)
+        for (int col = 0; col &lt; n; col += BN)
+            for (int p = 0; p &lt; k; p += BK)
+                for (int i = row; i &lt; cap(row+BM,m); ++i) {
+                    for (int u = p; u &lt; cap(p+BK,k); ++u) {
+                        float x = a[i*k+u];
+                        for (int j = col; j &lt; cap(col+BN,n); ++j)
+                            c[i*n+j] += x * b[u*n+j];
+                    }
+                }
+}
+</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src19"><p>SHA-256　<code>c0b7555a63db8a370169b0c5533aa437ee34e432427c737419813b3d75550ecf</code></p><pre>#define BM 4
+#define BN 128
+#define BK 64
+
+#include &lt;string.h&gt;
+static inline int cap(int a, int b) { return a &lt; b ? a : b; }
+
+// The benchmark calls this function repeatedly with identical pointers.
+__attribute__((noipa))
+void gemm(int m, int n, int k, const float *restrict a,
+          const float *restrict b, float *restrict c) {
+    memset(c, 0, (size_t)m * n * sizeof(float));
+    for (int row = 0; row &lt; m; row += BM)
+        for (int col = 0; col &lt; n; col += BN)
+            for (int p = 0; p &lt; k; p += BK)
+                for (int i = row; i &lt; cap(row+BM,m); ++i) {
+                    for (int j = col; j &lt; cap(col+BN,n); ++j) {
+                        float acc = c[i*n+j];
+                        for (int u = p; u &lt; cap(p+BK,k); ++u)
+                            acc += a[i*k+u] * b[u*n+j];
+                        c[i*n+j] = acc;
+                    }
+                }
+}
+</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src20"><p>SHA-256　<code>d19cd793372b886d36f05d14b342356fb43515707d47655eccc3a847a5cedc47</code></p><pre>#define BM 32
+#define BN 128
+#define BK 32
+
+#include &lt;string.h&gt;
+static inline int cap(int a, int b) { return a &lt; b ? a : b; }
+
+// The benchmark calls this function repeatedly with identical pointers.
+__attribute__((noipa))
+void gemm(int m, int n, int k, const float *restrict a,
+          const float *restrict b, float *restrict c) {
+    memset(c, 0, (size_t)m * n * sizeof(float));
+    for (int row = 0; row &lt; m; row += BM)
+        for (int col = 0; col &lt; n; col += BN)
+            for (int p = 0; p &lt; k; p += BK)
+                for (int i = row; i &lt; cap(row+BM,m); ++i) {
+                    for (int u = p; u &lt; cap(p+BK,k); ++u) {
+                        float x = a[i*k+u];
+                        for (int j = col; j &lt; cap(col+BN,n); ++j)
+                            c[i*n+j] += x * b[u*n+j];
+                    }
+                }
+}
+</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src21"><p>SHA-256　<code>d453973da0ccec01e08ce61ffa387b030d9ff535952926f5dfc2d0374b75e623</code></p><pre>#define BM 4
+#define BN 128
+#define BK 128
+
+#include &lt;string.h&gt;
+static inline int cap(int a, int b) { return a &lt; b ? a : b; }
+
+// The benchmark calls this function repeatedly with identical pointers.
+__attribute__((noipa))
+void gemm(int m, int n, int k, const float *restrict a,
+          const float *restrict b, float *restrict c) {
+    memset(c, 0, (size_t)m * n * sizeof(float));
+    for (int row = 0; row &lt; m; row += BM)
+        for (int col = 0; col &lt; n; col += BN)
+            for (int p = 0; p &lt; k; p += BK)
+                for (int i = row; i &lt; cap(row+BM,m); ++i) {
+                    for (int u = p; u &lt; cap(p+BK,k); ++u) {
+                        float x = a[i*k+u];
+                        for (int j = col; j &lt; cap(col+BN,n); ++j)
+                            c[i*n+j] += x * b[u*n+j];
+                    }
+                }
+}
+</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src22"><p>SHA-256　<code>dd08d4c5badf663368ed34937172675a0e81514c6f72572d54a90709c77ab3a2</code></p><pre>#define BM 16
+#define BN 128
+#define BK 64
+
+#include &lt;string.h&gt;
+static inline int cap(int a, int b) { return a &lt; b ? a : b; }
+
+// The benchmark calls this function repeatedly with identical pointers.
+__attribute__((noipa))
+void gemm(int m, int n, int k, const float *restrict a,
+          const float *restrict b, float *restrict c) {
+    memset(c, 0, (size_t)m * n * sizeof(float));
+    for (int row = 0; row &lt; m; row += BM)
+        for (int col = 0; col &lt; n; col += BN)
+            for (int p = 0; p &lt; k; p += BK)
+                for (int i = row; i &lt; cap(row+BM,m); ++i) {
+                    for (int u = p; u &lt; cap(p+BK,k); ++u) {
+                        float x = a[i*k+u];
+                        for (int j = col; j &lt; cap(col+BN,n); ++j)
+                            c[i*n+j] += x * b[u*n+j];
+                    }
+                }
+}
+</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src23"><p>SHA-256　<code>e11d7b9ddd47b187a6e9fe829e483f79574d9b2178d1761c0652111991147be9</code></p><pre>#define BM 1
+#define BN 128
+#define BK 32
+
+#include &lt;string.h&gt;
+static inline int cap(int a, int b) { return a &lt; b ? a : b; }
+
+// The benchmark calls this function repeatedly with identical pointers.
+__attribute__((noipa))
+void gemm(int m, int n, int k, const float *restrict a,
+          const float *restrict b, float *restrict c) {
+    memset(c, 0, (size_t)m * n * sizeof(float));
+    for (int row = 0; row &lt; m; row += BM)
+        for (int col = 0; col &lt; n; col += BN)
+            for (int p = 0; p &lt; k; p += BK)
+                for (int i = row; i &lt; cap(row+BM,m); ++i) {
+                    for (int u = p; u &lt; cap(p+BK,k); ++u) {
+                        float x = a[i*k+u];
+                        for (int j = col; j &lt; cap(col+BN,n); ++j)
+                            c[i*n+j] += x * b[u*n+j];
+                    }
+                }
+}
+</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src24"><p>SHA-256　<code>e69135b03990aa758b82ddb5d0524e15508af589d6bdea1b189d59e176f31863</code></p><pre>#define BM 16
+#define BN 128
+#define BK 32
+
+#include &lt;string.h&gt;
+static inline int cap(int a, int b) { return a &lt; b ? a : b; }
+
+// The benchmark calls this function repeatedly with identical pointers.
+__attribute__((noipa))
+void gemm(int m, int n, int k, const float *restrict a,
+          const float *restrict b, float *restrict c) {
+    memset(c, 0, (size_t)m * n * sizeof(float));
+    for (int row = 0; row &lt; m; row += BM)
+        for (int col = 0; col &lt; n; col += BN)
+            for (int p = 0; p &lt; k; p += BK)
+                for (int i = row; i &lt; cap(row+BM,m); ++i) {
+                    for (int j = col; j &lt; cap(col+BN,n); ++j) {
+                        float acc = c[i*n+j];
+                        for (int u = p; u &lt; cap(p+BK,k); ++u)
+                            acc += a[i*k+u] * b[u*n+j];
+                        c[i*n+j] = acc;
+                    }
+                }
+}
+</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src25"><p>SHA-256　<code>f41ecec6361c50793c6b20c3d68ac452e1fa19cffd74a21c2208a6217eab1e87</code></p><pre>#define BM 1
+#define BN 128
+#define BK 128
+
+#include &lt;string.h&gt;
+static inline int cap(int a, int b) { return a &lt; b ? a : b; }
+
+// The benchmark calls this function repeatedly with identical pointers.
+__attribute__((noipa))
+void gemm(int m, int n, int k, const float *restrict a,
+          const float *restrict b, float *restrict c) {
+    memset(c, 0, (size_t)m * n * sizeof(float));
+    for (int row = 0; row &lt; m; row += BM)
+        for (int col = 0; col &lt; n; col += BN)
+            for (int p = 0; p &lt; k; p += BK)
+                for (int i = row; i &lt; cap(row+BM,m); ++i) {
+                    for (int j = col; j &lt; cap(col+BN,n); ++j) {
+                        float acc = c[i*n+j];
+                        for (int u = p; u &lt; cap(p+BK,k); ++u)
+                            acc += a[i*k+u] * b[u*n+j];
+                        c[i*n+j] = acc;
+                    }
+                }
+}
+</pre><a href="#ledger">返回测量账本</a></article><details><summary>当前工作机制与历史版本</summary><pre>{
+  &quot;versions&quot;: [
+    &quot;9a9fe3134c928cd37446&quot;
+  ],
+  &quot;program&quot;: {
+    &quot;nodes&quot;: [
+      {
+        &quot;count&quot;: 1,
+        &quot;op&quot;: &quot;mutate&quot;,
+        &quot;parent&quot;: -1
+      }
+    ],
+    &quot;prompt&quot;: &quot;&quot;,
+    &quot;score&quot;: 0,
+    &quot;window&quot;: 64
+  },
+  &quot;pending&quot;: null
+}</pre></details><details><summary>累计经验</summary><pre>[
+  {
+    &quot;from_version&quot;: &quot;9a9fe3134c928cd37446&quot;,
+    &quot;hypothesis&quot;: &quot;An untried layout or a shared dispatch is more valuable than another neighborhood search.&quot;,
+    &quot;id&quot;: &quot;knowledge&quot;,
+    &quot;local&quot;: {
+      &quot;residual&quot;: [
+        0.06726923149998765,
+        -0.11251995930530745,
+        0.0
+      ],
+      &quot;total&quot;: [
+        2.128423698740531,
+        -0.09699582663194484,
+        2.1324505283186315
+      ],
+      &quot;trial&quot;: 15,
+      &quot;winner&quot;: &quot;transfer&quot;
+    },
+    &quot;panel&quot;: &quot;council&quot;,
+    &quot;patch&quot;: {
+      &quot;base&quot;: &quot;9a9fe3134c928cd37446&quot;,
+      &quot;changes&quot;: [
+        {
+          &quot;after&quot;: &quot;expert&quot;,
+          &quot;before&quot;: &quot;mutate&quot;,
+          &quot;path&quot;: &quot;nodes.0.op&quot;,
+          &quot;scope&quot;: &quot;search&quot;
+        }
+      ],
+      &quot;mode&quot;: &quot;swap&quot;,
+      &quot;request&quot;: null,
+      &quot;rollback&quot;: &quot;9a9fe3134c928cd37446&quot;,
+      &quot;target&quot;: &quot;bdde81783bdec9f12af6&quot;
+    },
+    &quot;problem&quot;: &quot;coverage&quot;,
+    &quot;program&quot;: {
+      &quot;nodes&quot;: [
+        {
+          &quot;count&quot;: 1,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1
+        }
+      ],
+      &quot;prompt&quot;: &quot;&quot;,
+      &quot;score&quot;: 0,
+      &quot;window&quot;: 64
+    },
+    &quot;result&quot;: &quot;graft&quot;,
+    &quot;review&quot;: 14,
+    &quot;sources&quot;: [
+      &quot;forgekernel&quot;,
+      &quot;simple&quot;
+    ]
+  }
+]</pre></details><details><summary>环境与运行选项</summary><pre>{
+  &quot;assets&quot;: &quot;dd7866e2f8862e2b4bbc&quot;,
+  &quot;engine&quot;: &quot;63b00e460e1941e24237&quot;,
+  &quot;fingerprint&quot;: &quot;e0166bc59735fd01e90fee9217bb1bdf8d22376a6a22b289d5bb7bb3875eb74e&quot;,
+  &quot;options&quot;: {
+    &quot;agenda&quot;: null,
+    &quot;allow_tpe&quot;: false,
+    &quot;calls&quot;: 36,
+    &quot;critic_model&quot;: null,
+    &quot;designer_model&quot;: null,
+    &quot;dollars&quot;: null,
+    &quot;edits&quot;: &quot;both&quot;,
+    &quot;gpu_s&quot;: null,
+    &quot;grants&quot;: null,
+    &quot;mode&quot;: &quot;adaptive&quot;,
+    &quot;model&quot;: null,
+    &quot;panel&quot;: &quot;auto&quot;,
+    &quot;program&quot;: null,
+    &quot;recipes&quot;: null,
+    &quot;seed&quot;: 7,
+    &quot;start&quot;: &quot;local&quot;,
+    &quot;tokens&quot;: 0,
+    &quot;wall_s&quot;: null
+  },
+  &quot;optuna&quot;: null,
+  &quot;plugins&quot;: {},
+  &quot;python&quot;: &quot;3.12.3&quot;,
+  &quot;task&quot;: &quot;cpu&quot;
+}</pre></details></section><footer>本地生成 · 包含实验数据和源码，请保留在私有环境中。　<a href="#top">回到顶部 ↑</a></footer></main></body></html>

@@ -1,0 +1,17 @@
+[
+  {
+    "at": 2,
+    "hypothesis": "Large novelty bonus breaks ties around the incumbent.",
+    "sources": [
+      "gepa",
+      "simple"
+    ],
+    "edit": {
+      "mode": "point",
+      "base": "455f1c7e9bf54b16caf6",
+      "line": 2,
+      "before": "    return f[\"fit\"] + 0.3 * f[\"rarity\"]",
+      "after": "    return f[\"fit\"] + 2 * f[\"rarity\"] - f[\"risk\"]"
+    }
+  }
+]

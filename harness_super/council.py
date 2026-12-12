@@ -120,3 +120,103 @@ def audit(history, diagnostic, credit, candidates, remaining):
         remaining=remaining,
         revisit=mean([float(e["result"] == "rollback") for e in credit[-8:]] or [0]),
     )
+
+
+def route(mode, credit, remaining, seed):
+    """Choose the research organization. Outcomes are descriptive bandit feedback."""
+    from random import Random
+
+    ledger = {}
+    for team in ("solo", "council"):
+        rows = [e for e in credit[-60:] if e.get("panel") == team]
+        reward = sum({"graft": 0.35, "retain": 1}.get(r["result"], 0) for r in rows)
+        a, b = 1 + reward, 1 + len(rows) - reward
+        ledger[team] = dict(
+            success=a,
+            failure=b,
+            score=Random(f"{seed}/{team}").betavariate(a, b)
+            - (0.1 if team == "council" and remaining < 30 else 0),
+        )
+    if mode == "auto":
+        mode = max(ledger, key=lambda t: ledger[t]["score"]) if credit else "council"
+    return mode, ledger
+
+
+def refine(current, request, history):
+    """Emit point mutations requiring preimages. No access to arbitrary project text."""
+    from .working import digest
+
+    def point(action, owner, cause, prior, source, **kwargs):
+        return dict(
+            id=action,
+            owner=owner,
+            hypothesis=cause,
+            prior=prior,
+            sources=[source],
+            change={"edit": dict(mode="point", base=digest(current), **kwargs)},
+        )
+
+    score = current["score"]
+    if isinstance(score, dict):
+        lines = score["python"].splitlines()
+        if len(lines) == 2 and lines[1].startswith("    return "):
+            alpha = round(min(1.8, 0.1 + request["stall"] * 0.12), 3)
+            penalty = sum(not h["valid"] for h in history[-10:])
+            yield point(
+                "change-line",
+                "scientist",
+                "Change exploration pressure after a stall.",
+                0.72,
+                "gepa",
+                line=2,
+                before=lines[1],
+                after=f'    return f["fit"] + {alpha} * f["rarity"] - {penalty} * f["risk"]',
+            )
+    if request["noise"] > 0.04:
+        yield point(
+            "noise",
+            "critic",
+            "Prefer stable incumbents during exploration.",
+            0.79,
+            "simple",
+            path="estimate",
+            before=current.get("estimate", "median"),
+            after="conservative",
+        )
+    if request["problem"] == "invalid":
+        yield point(
+            "repair",
+            "critic",
+            "Back out a single coordinate from a failed draft.",
+            0.66,
+            "autosaddler",
+            path="feedback",
+            before=current.get("feedback", "restart"),
+            after="repair",
+        )
+    for i, w in enumerate(current["nodes"]):
+        if w["op"] == "model" and request["problem"] == "worker":
+            yield point(
+                "reflect",
+                "domain",
+                "Turn a worker request into a concrete instruction.",
+                0.67,
+                "gepa",
+                path="prompt",
+                before=current["prompt"],
+                after=f"Check legality and vary one of these underexplored axes: {request['fixed_axes']}"[
+                    :500
+                ],
+            )
+        if w["count"] < 8 and w["op"] not in ("tpe", "model") and score != 0:
+            yield point(
+                "widen",
+                "designer",
+                "Compare more drafts at unchanged oracle budget.",
+                0.47,
+                "mass",
+                path=f"nodes.{i}.count",
+                before=w["count"],
+                after=w["count"] * 2,
+            )
+            break

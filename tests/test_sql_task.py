@@ -1,9 +1,9 @@
-from contextlib import closing
 import math
 import sqlite3
+import unittest
+from contextlib import closing
 from itertools import product
 from statistics import median
-import unittest
 from unittest.mock import patch
 
 from harness_super import sql_task
@@ -50,8 +50,14 @@ class TestSQLiteTask(unittest.TestCase):
     def test_caller_cannot_inject_sql_or_extend_space(self):
         self.task.space["rewrite"].append(4)
         with patch.object(sql_task.sqlite3, "connect") as connect:
-            for update in ({"rewrite": 4}, {"orders_index": -1}, {"customers_index": False},
-                           {"rewrite": 1.0}, {"rewrite": "SELECT 0"}, {"sql": "SELECT 0"}):
+            for update in (
+                {"rewrite": 4},
+                {"orders_index": -1},
+                {"customers_index": False},
+                {"rewrite": 1.0},
+                {"rewrite": "SELECT 0"},
+                {"sql": "SELECT 0"},
+            ):
                 obs = self.task.evaluate(self.task.initial | update, 17)
                 self.assertFalse(obs.valid)
                 self.assertIsNone(obs.latency_us)
@@ -60,8 +66,12 @@ class TestSQLiteTask(unittest.TestCase):
 
     def test_duplicated_rows_wrong_cutoff_and_invalid_queries_are_rejected(self):
         sql = sql_task._source(self.task.initial | {"rewrite": 2})
-        for damaged in (sql.replace("DISTINCT", ""), sql.replace(">= 90", "> 90"),
-                        "SELECT * FROM missing", "DELETE FROM orders"):
+        for damaged in (
+            sql.replace("DISTINCT", ""),
+            sql.replace(">= 90", "> 90"),
+            "SELECT * FROM missing",
+            "DELETE FROM orders",
+        ):
             with patch.object(sql_task, "_source", return_value=damaged):
                 obs = self.task.evaluate(self.task.initial, 18)
             self.assertFalse(obs.valid)

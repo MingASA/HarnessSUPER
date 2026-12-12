@@ -7,6 +7,7 @@ from contextlib import closing
 from pathlib import Path
 
 from .archive import make_archive
+from .edits import SCOPES
 from .journal import events, manifest, read, snapshot
 from .kernels import make_task
 from .meta import STUDIES
@@ -62,7 +63,7 @@ def main():
                 q.add_argument(
                     "--start",
                     default="local",
-                    help="local, expert, portfolio, random, tpe or model",
+                    help="local, expert, portfolio, lab, random, greedy, anneal, mcts, tpe or model",
                 )
                 q.add_argument("--program", type=Path, help="JSON working policy")
                 q.add_argument("--recipes", type=Path, help="additional JSON research recipes")
@@ -73,6 +74,20 @@ def main():
                 q.add_argument("--tokens", type=int, default=0)
                 q.add_argument("--dollars", type=float)
                 q.add_argument("--model", type=Path, help="loopback model JSON")
+                q.add_argument(
+                    "--designer-model",
+                    type=Path,
+                    help="optional distinct loopback model for meta design",
+                )
+                q.add_argument("--panel", choices=["council", "solo", "auto"], default="council")
+                q.add_argument(
+                    "--agenda", type=Path, help="test explicit edits at ordinary-step boundaries"
+                )
+                q.add_argument(
+                    "--grants", nargs="*", choices=sorted(SCOPES), help="writable mechanism scopes"
+                )
+                q.add_argument("--critic-model", type=Path, help="independent loopback reviewer")
+                q.add_argument("--edits", choices=["point", "swap", "both"], default="both")
                 q.add_argument("--allow-tpe", action="store_true")
                 g = q.add_mutually_exclusive_group()
                 g.add_argument("--learn", type=Path, help="transfer only prior meta experience")
@@ -132,6 +147,12 @@ def main():
                 model=load(a.model),
                 program=load(a.program),
                 recipes=load(a.recipes),
+                grants=a.grants,
+                panel=a.panel,
+                edits=a.edits,
+                agenda=load(a.agenda),
+                designer_model=load(a.designer_model),
+                critic_model=load(a.critic_model),
             )
             result = run(
                 task, a.directory, options, learn=a.learn, fork=a.fork, checkpoint=a.checkpoint

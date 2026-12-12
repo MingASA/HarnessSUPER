@@ -1,0 +1,2989 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>HarnessSUPER · 运行报告</title><style>
+*{box-sizing:border-box}body{margin:0;color:#153036;background:#f1f5f3;font:15px/1.65 system-ui,sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+main,nav{max-width:1136px;margin:auto;padding:0 22px}main{padding-block:28px 68px}
+header{background:#153036;color:white}nav,.key,.bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px}
+nav{padding-block:14px}nav a{color:#c7e8df;font-size:14px}nav b{font-size:19px;margin-right:auto}nav i{color:#75e6c9;font-style:normal}
+a{color:#00695a;text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3,p{margin:.5em 0}h1{font-size:clamp(24px,4vw,36px);line-height:1.3}h2{font-size:20px}h3{font-size:16px}
+small,.note,footer,.key{color:#50656b;font-size:13px}
+.tag{padding:3px 10px;border-radius:6px;background:#e7f4ef;color:#007863;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px}
+section,.card,.case{background:white;border:1px solid #d8e3e0;border-radius:14px;padding:18px 22px}
+section,.grid,footer{margin-top:18px}.card strong{display:block;font-size:28px}
+.card:first-child{background:#153036;color:#9cebd4}.card:first-child small{color:#cde2dd}
+.warn{border-left:4px solid #ce7250;background:#fff5ee;padding:9px 14px}
+.bar{height:10px;border-radius:5px;overflow:hidden;margin:14px 0 8px;gap:0;align-items:stretch}
+.main{--c:#007863}.fork{--c:#ce7250}.test{--c:#5753b6}.miss{--c:#908b86}
+.bar span,.key b{background:var(--c)}.key b{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+svg{display:block;min-width:600px;width:100%}svg text{font-size:13px;fill:#50656b}
+circle{fill:var(--c);stroke:white;stroke-width:1.3}svg a:hover circle,svg a:focus circle{stroke:#112728;stroke-width:3}
+details{margin:.4em 0}summary{cursor:pointer;color:#15574c;font-weight:600;padding:6px 0}
+.case{padding:10px 16px;margin:12px 0;background:#fcfefd}.case[open]>summary{border-bottom:1px solid #d8e3e0}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{text-align:left;padding:9px 10px;white-space:nowrap;border-bottom:1px solid #d8e3e0;vertical-align:top}
+th{font-size:12px;color:#50656b;background:#f0f6f4}td a{font-weight:600}
+td details,td summary{margin:0;padding:0}td details{max-width:370px;white-space:normal}tr:hover{background:#f6faf8}tr:target{background:#fff0be}
+tr:target,.src:target{scroll-margin-top:24px}.src{display:none}.src:target{display:block}
+code,pre{font:13px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+pre{background:#102b32;color:#daefe8;border-radius:9px;padding:16px;white-space:pre-wrap;overflow:auto;max-height:480px}
+input{accent-color:#007863}label{cursor:pointer;margin-right:14px;white-space:nowrap}
+#kept:checked~div tbody tr:not(.main):not(:target),#other:checked~div tbody tr:not(.fork):not(:target),
+#failed:checked~div tbody tr:not(.bad):not(:target){display:none}
+@media(max-width:660px){section,main,nav,.card{padding-inline:12px}.grid{grid-template-columns:1fr 1fr}.card strong{font-size:22px}}
+</style><body><header><nav><b>Harness<i>SUPER</i></b><a href="#trend">搜索轨迹</a><a href="#reviews">干预与学习</a><a href="#ledger">测量账本</a><a href="#code">代码与版本</a></nav></header><main id="top"><small>运行报告　/　已完成　/　检查点 #74</small><h1>SQL　/　adaptive · lab　/　种子 7</h1><div class="grid"><div class="card"><small>候选相对初始方案</small><strong>125.933×</strong><small>末次复核</small></div><div class="card"><small>评测调用</small><strong>28 / 28</strong><small>包含分支与复核</small></div><div class="card"><small>研究层评议</small><strong>1</strong><small>1 次分支实验</small></div><div class="card"><small>运行耗时</small><strong>0.67 s</strong><small>GPU 占用 0.000 s</small></div></div><p class="note">模型调用 0 次　·　0 tokens　·　计费 0.000000 USD</p><p>复核初始 <a href="#e76">#76</a>　1492.814 µs　→　复核候选 <a href="#e78">#78</a>　11.854 µs　·　最终导出 <a href="#e78">#78</a>。该比值衡量代码或分派方案的变化，无法单独归因于研究层。</p><section id="trend"><h2>每次调用带来了什么</h2><div class="bar"><span class="main" style="flex:18"></span><span class="fork" style="flex:8"></span><span class="test" style="flex:2"></span><span class="miss" style="flex:0"></span></div><div class="key"><span><b class="main"></b>进入主线 18</span><span><b class="fork"></b>未进入主线 8</span><span><b class="test"></b>末次复核 2</span></div><div class="scroll"><svg viewBox="0 0 990 260" role="group" aria-label="时延与测量次数"><path d="M80 222.0H962" stroke="#dde8e4"/><text x="70" y="226.0" text-anchor="end">7.897</text><path d="M80 172.0H962" stroke="#dde8e4"/><text x="70" y="176.0" text-anchor="end">32.27</text><path d="M80 122.0H962" stroke="#dde8e4"/><text x="70" y="126.0" text-anchor="end">131.8</text><path d="M80 72.0H962" stroke="#dde8e4"/><text x="70" y="76.0" text-anchor="end">538.7</text><path d="M80 22.0H962" stroke="#dde8e4"/><text x="70" y="26.0" text-anchor="end">2201</text><text x="80.0" y="249" text-anchor="middle">1</text><text x="178.0" y="249" text-anchor="middle">4</text><text x="308.7" y="249" text-anchor="middle">8</text><text x="439.3" y="249" text-anchor="middle">12</text><text x="570.0" y="249" text-anchor="middle">16</text><text x="700.7" y="249" text-anchor="middle">20</text><text x="831.3" y="249" text-anchor="middle">24</text><text x="962.0" y="249" text-anchor="middle">28</text><path d="M80.0 44.8H112.7V208.2H962.0" fill="none" stroke="#007863" stroke-width="2.5"/><a href="#e3"><title>第 1 次 · 进入主线 · 1159.2720 µs · #3</title><circle class="main" cx="80.0" cy="44.8" r="5"/></a><a href="#e6"><title>第 2 次 · 进入主线 · 11.6540 µs · #6</title><circle class="main" cx="112.7" cy="208.2" r="5"/></a><a href="#e9"><title>第 3 次 · 进入主线 · 53.5770 µs · #9</title><circle class="main" cx="145.3" cy="154.0" r="5"/></a><a href="#e14"><title>第 4 次 · 未进入主线 · 15.4970 µs · #14</title><circle class="fork" cx="178.0" cy="198.1" r="5"/></a><a href="#e16"><title>第 5 次 · 进入主线 · 14.7910 µs · #16</title><circle class="main" cx="210.7" cy="199.7" r="5"/></a><a href="#e18"><title>第 6 次 · 未进入主线 · 48.7250 µs · #18</title><circle class="fork" cx="243.3" cy="157.4" r="5"/></a><a href="#e20"><title>第 7 次 · 未进入主线 · 127.9700 µs · #20</title><circle class="fork" cx="276.0" cy="123.1" r="5"/></a><a href="#e22"><title>第 8 次 · 进入主线 · 124.1140 µs · #22</title><circle class="main" cx="308.7" cy="124.1" r="5"/></a><a href="#e25"><title>第 9 次 · 未进入主线 · 59.5230 µs · #25</title><circle class="fork" cx="341.3" cy="150.2" r="5"/></a><a href="#e27"><title>第 10 次 · 未进入主线 · 56.8370 µs · #27</title><circle class="fork" cx="374.0" cy="151.9" r="5"/></a><a href="#e29"><title>第 11 次 · 未进入主线 · 135.1430 µs · #29</title><circle class="fork" cx="406.7" cy="121.1" r="5"/></a><a href="#e31"><title>第 12 次 · 未进入主线 · 11.8870 µs · #31</title><circle class="fork" cx="439.3" cy="207.5" r="5"/></a><a href="#e33"><title>第 13 次 · 未进入主线 · 11.6440 µs · #33</title><circle class="fork" cx="472.0" cy="208.2" r="5"/></a><a href="#e37"><title>第 14 次 · 进入主线 · 54.6090 µs · #37</title><circle class="main" cx="504.7" cy="153.3" r="5"/></a><a href="#e40"><title>第 15 次 · 进入主线 · 12.6680 µs · #40</title><circle class="main" cx="537.3" cy="205.2" r="5"/></a><a href="#e43"><title>第 16 次 · 进入主线 · 22.4810 µs · #43</title><circle class="main" cx="570.0" cy="184.8" r="5"/></a><a href="#e46"><title>第 17 次 · 进入主线 · 12.5570 µs · #46</title><circle class="main" cx="602.7" cy="205.5" r="5"/></a><a href="#e49"><title>第 18 次 · 进入主线 · 227.0570 µs · #49</title><circle class="main" cx="635.3" cy="102.7" r="5"/></a><a href="#e52"><title>第 19 次 · 进入主线 · 54.7660 µs · #52</title><circle class="main" cx="668.0" cy="153.2" r="5"/></a><a href="#e55"><title>第 20 次 · 进入主线 · 51.6630 µs · #55</title><circle class="main" cx="700.7" cy="155.3" r="5"/></a><a href="#e58"><title>第 21 次 · 进入主线 · 50.1530 µs · #58</title><circle class="main" cx="733.3" cy="156.3" r="5"/></a><a href="#e61"><title>第 22 次 · 进入主线 · 213.2000 µs · #61</title><circle class="main" cx="766.0" cy="104.9" r="5"/></a><a href="#e64"><title>第 23 次 · 进入主线 · 104.2300 µs · #64</title><circle class="main" cx="798.7" cy="130.3" r="5"/></a><a href="#e67"><title>第 24 次 · 进入主线 · 12.2630 µs · #67</title><circle class="main" cx="831.3" cy="206.4" r="5"/></a><a href="#e70"><title>第 25 次 · 进入主线 · 16.3060 µs · #70</title><circle class="main" cx="864.0" cy="196.2" r="5"/></a><a href="#e73"><title>第 26 次 · 进入主线 · 55.7970 µs · #73</title><circle class="main" cx="896.7" cy="152.5" r="5"/></a><a href="#e76"><title>第 27 次 · 末次复核 · 1492.8140 µs · #76</title><circle class="test" cx="929.3" cy="35.8" r="5"/></a><a href="#e78"><title>第 28 次 · 末次复核 · 11.8540 µs · #78</title><circle class="test" cx="962.0" cy="207.6" r="5"/></a></svg></div><p class="note">横轴为本次运行的调用次序，纵轴为时延（µs，对数刻度），越低越好。阶梯线按最终检查点回看主线最低时延，分支取舍发生在实验结束后。点击计时点查看证据。无效和缺测调用仍占预算。</p></section><section id="reviews"><h2>干预与学习</h2><details class="case" open><summary>#11　progress　<span class="tag">保留旧机制</span></summary><p>工作层证据　<a href="#e3">#3</a>　<a href="#e6">#6</a>　<a href="#e9">#9</a></p><p><b>agenda-29eacb15042aeb881dac</b>　Large novelty bonus breaks ties around the incumbent.</p><p class="note">参考机制　gepa / simple</p><p>单点修改　·　evolution　·　agenda</p><details><summary>查看变更前后与回滚版本</summary><pre>{
+  &quot;base&quot;: &quot;455f1c7e9bf54b16caf6&quot;,
+  &quot;changes&quot;: [
+    {
+      &quot;after&quot;: {
+        &quot;python&quot;: &quot;def score(f, x):\n    return f[\&quot;fit\&quot;] + 2 * f[\&quot;rarity\&quot;] - f[\&quot;risk\&quot;]\n&quot;
+      },
+      &quot;before&quot;: {
+        &quot;python&quot;: &quot;def score(f, x):\n    return f[\&quot;fit\&quot;] + 0.3 * f[\&quot;rarity\&quot;]\n&quot;
+      },
+      &quot;path&quot;: &quot;score&quot;,
+      &quot;scope&quot;: &quot;evolution&quot;
+    }
+  ],
+  &quot;mode&quot;: &quot;point&quot;,
+  &quot;request&quot;: {
+    &quot;after&quot;: &quot;    return f[\&quot;fit\&quot;] + 2 * f[\&quot;rarity\&quot;] - f[\&quot;risk\&quot;]&quot;,
+    &quot;base&quot;: &quot;455f1c7e9bf54b16caf6&quot;,
+    &quot;before&quot;: &quot;    return f[\&quot;fit\&quot;] + 0.3 * f[\&quot;rarity\&quot;]&quot;,
+    &quot;line&quot;: 2,
+    &quot;mode&quot;: &quot;point&quot;
+  },
+  &quot;rollback&quot;: &quot;455f1c7e9bf54b16caf6&quot;,
+  &quot;target&quot;: &quot;7f957ec839ad8c2d6a47&quot;
+}</pre></details><h3>实验 #12 · 平均对数改进 · 每臂 2 步</h3><p class="note">预设门槛 0.0379　处理结果为旧机制。正数偏向新机制，对数差不等于整次任务的加速比。</p><p>总差 = 首步项 + 剩余项。移交臂共享新机制的第一次测量，之后由旧机制继续。首步项比较移交与旧机制，剩余项比较新机制与移交。</p><div class="scroll"><table><thead><tr><th>重复</th><th>旧机制</th><th>新机制</th><th>移交臂</th><th>总差</th><th>首步项</th><th>剩余项</th></tr></thead><tbody><tr><td>1</td><td>+0.0000<br><a href="#e16">#16</a> <a href="#e22">#22</a></td><td>+0.0000<br><a href="#e14">#14</a> <a href="#e18">#18</a></td><td>+0.0000<br><a href="#e14">#14</a> <a href="#e20">#20</a></td><td><b>+0.0000</b></td><td><b>+0.0000</b></td><td><b>+0.0000</b></td></tr><tr><td>2</td><td>+0.0000<br><a href="#e25">#25</a> <a href="#e31">#31</a></td><td>+0.0000<br><a href="#e27">#27</a> <a href="#e29">#29</a></td><td>+0.0004<br><a href="#e27">#27</a> <a href="#e33">#33</a></td><td><b>+0.0000</b></td><td><b>+0.0004</b></td><td><b>-0.0004</b></td></tr></tbody></table></div><details><summary>逐步时延曲线、随机种子与执行次序</summary><pre>[
+  {
+    &quot;curves&quot;: {
+      &quot;new&quot;: [
+        11.654,
+        11.654
+      ],
+      &quot;old&quot;: [
+        11.654,
+        11.654
+      ],
+      &quot;transfer&quot;: [
+        11.654,
+        11.654
+      ]
+    },
+    &quot;first&quot;: 0.0,
+    &quot;ids&quot;: {
+      &quot;new&quot;: [
+        14,
+        18
+      ],
+      &quot;old&quot;: [
+        16,
+        22
+      ],
+      &quot;transfer&quot;: [
+        14,
+        20
+      ]
+    },
+    &quot;invalid&quot;: {
+      &quot;new&quot;: 0,
+      &quot;old&quot;: 0,
+      &quot;transfer&quot;: 0
+    },
+    &quot;order&quot;: [
+      [
+        &quot;new&quot;,
+        &quot;old&quot;
+      ],
+      [
+        &quot;new&quot;,
+        &quot;transfer&quot;,
+        &quot;old&quot;
+      ]
+    ],
+    &quot;paths&quot;: {
+      &quot;new&quot;: [
+        {
+          &quot;customers_index&quot;: 1,
+          &quot;orders_index&quot;: 2,
+          &quot;rewrite&quot;: 2
+        },
+        {
+          &quot;customers_index&quot;: 1,
+          &quot;orders_index&quot;: 1,
+          &quot;rewrite&quot;: 0
+        }
+      ],
+      &quot;old&quot;: [
+        {
+          &quot;customers_index&quot;: 1,
+          &quot;orders_index&quot;: 2,
+          &quot;rewrite&quot;: 2
+        },
+        {
+          &quot;customers_index&quot;: 1,
+          &quot;orders_index&quot;: 2,
+          &quot;rewrite&quot;: 0
+        }
+      ],
+      &quot;transfer&quot;: [
+        {
+          &quot;customers_index&quot;: 1,
+          &quot;orders_index&quot;: 2,
+          &quot;rewrite&quot;: 2
+        },
+        {
+          &quot;customers_index&quot;: 1,
+          &quot;orders_index&quot;: 2,
+          &quot;rewrite&quot;: 0
+        }
+      ]
+    },
+    &quot;repeat&quot;: 0,
+    &quot;residual&quot;: 0.0,
+    &quot;scores&quot;: {
+      &quot;new&quot;: 0.0,
+      &quot;old&quot;: 0.0,
+      &quot;transfer&quot;: 0.0
+    },
+    &quot;seed&quot;: 513638176,
+    &quot;total&quot;: 0.0,
+    &quot;trial&quot;: 12
+  },
+  {
+    &quot;curves&quot;: {
+      &quot;new&quot;: [
+        11.654,
+        11.654
+      ],
+      &quot;old&quot;: [
+        11.654,
+        11.654
+      ],
+      &quot;transfer&quot;: [
+        11.654,
+        11.644
+      ]
+    },
+    &quot;first&quot;: 0.00042922141875281235,
+    &quot;ids&quot;: {
+      &quot;new&quot;: [
+        27,
+        29
+      ],
+      &quot;old&quot;: [
+        25,
+        31
+      ],
+      &quot;transfer&quot;: [
+        27,
+        33
+      ]
+    },
+    &quot;invalid&quot;: {
+      &quot;new&quot;: 0,
+      &quot;old&quot;: 0,
+      &quot;transfer&quot;: 0
+    },
+    &quot;order&quot;: [
+      [
+        &quot;old&quot;,
+        &quot;new&quot;
+      ],
+      [
+        &quot;new&quot;,
+        &quot;old&quot;,
+        &quot;transfer&quot;
+      ]
+    ],
+    &quot;paths&quot;: {
+      &quot;new&quot;: [
+        {
+          &quot;customers_index&quot;: 1,
+          &quot;orders_index&quot;: 3,
+          &quot;rewrite&quot;: 3
+        },
+        {
+          &quot;customers_index&quot;: 1,
+          &quot;orders_index&quot;: 2,
+          &quot;rewrite&quot;: 0
+        }
+      ],
+      &quot;old&quot;: [
+        {
+          &quot;customers_index&quot;: 1,
+          &quot;orders_index&quot;: 3,
+          &quot;rewrite&quot;: 3
+        },
+        {
+          &quot;customers_index&quot;: 1,
+          &quot;orders_index&quot;: 3,
+          &quot;rewrite&quot;: 0
+        }
+      ],
+      &quot;transfer&quot;: [
+        {
+          &quot;customers_index&quot;: 1,
+          &quot;orders_index&quot;: 3,
+          &quot;rewrite&quot;: 3
+        },
+        {
+          &quot;customers_index&quot;: 1,
+          &quot;orders_index&quot;: 3,
+          &quot;rewrite&quot;: 0
+        }
+      ]
+    },
+    &quot;repeat&quot;: 1,
+    &quot;residual&quot;: -0.00042922141875281235,
+    &quot;scores&quot;: {
+      &quot;new&quot;: 0.0,
+      &quot;old&quot;: 0.0,
+      &quot;transfer&quot;: 0.00042922141875281235
+    },
+    &quot;seed&quot;: 3167816238,
+    &quot;total&quot;: 0.0,
+    &quot;trial&quot;: 12
+  }
+]</pre></details><details><summary>原机制与候选机制</summary><pre>{
+  &quot;old&quot;: {
+    &quot;estimate&quot;: &quot;conservative&quot;,
+    &quot;feedback&quot;: &quot;repair&quot;,
+    &quot;nodes&quot;: [
+      {
+        &quot;count&quot;: 1,
+        &quot;op&quot;: &quot;expert&quot;,
+        &quot;parent&quot;: -1
+      },
+      {
+        &quot;count&quot;: 6,
+        &quot;op&quot;: &quot;mutate&quot;,
+        &quot;parent&quot;: 0
+      },
+      {
+        &quot;count&quot;: 4,
+        &quot;op&quot;: &quot;random&quot;,
+        &quot;parent&quot;: -1
+      }
+    ],
+    &quot;prompt&quot;: &quot;&quot;,
+    &quot;score&quot;: {
+      &quot;python&quot;: &quot;def score(f, x):\n    return f[\&quot;fit\&quot;] + 0.3 * f[\&quot;rarity\&quot;]\n&quot;
+    },
+    &quot;window&quot;: 32
+  },
+  &quot;new&quot;: {
+    &quot;estimate&quot;: &quot;conservative&quot;,
+    &quot;feedback&quot;: &quot;repair&quot;,
+    &quot;nodes&quot;: [
+      {
+        &quot;count&quot;: 1,
+        &quot;op&quot;: &quot;expert&quot;,
+        &quot;parent&quot;: -1
+      },
+      {
+        &quot;count&quot;: 6,
+        &quot;op&quot;: &quot;mutate&quot;,
+        &quot;parent&quot;: 0
+      },
+      {
+        &quot;count&quot;: 4,
+        &quot;op&quot;: &quot;random&quot;,
+        &quot;parent&quot;: -1
+      }
+    ],
+    &quot;prompt&quot;: &quot;&quot;,
+    &quot;score&quot;: {
+      &quot;python&quot;: &quot;def score(f, x):\n    return f[\&quot;fit\&quot;] + 2 * f[\&quot;rarity\&quot;] - f[\&quot;risk\&quot;]\n&quot;
+    },
+    &quot;window&quot;: 32
+  }
+}</pre></details><details><summary>诊断、候选报价与审查意见</summary><pre>{
+  &quot;bids&quot;: [],
+  &quot;checkpoint&quot;: 10,
+  &quot;decision&quot;: &quot;challenge&quot;,
+  &quot;diagnosis&quot;: {
+    &quot;alternative&quot;: &quot;transient noise&quot;,
+    &quot;coverage&quot;: {
+      &quot;customers_index&quot;: 1.0,
+      &quot;orders_index&quot;: 0.5,
+      &quot;rewrite&quot;: 0.75
+    },
+    &quot;evidence&quot;: [
+      3,
+      6,
+      9
+    ],
+    &quot;hypothesis&quot;: &quot;ordinary improvement&quot;,
+    &quot;invalid&quot;: 0,
+    &quot;primary&quot;: &quot;progress&quot;,
+    &quot;request&quot;: [
+      &quot;continue&quot;
+    ],
+    &quot;sources&quot;: [
+      &quot;boxbox&quot;,
+      &quot;autosaddler&quot;,
+      &quot;cig&quot;
+    ]
+  },
+  &quot;meta&quot;: &quot;4f53cda18c2baa0c0354&quot;,
+  &quot;panel&quot;: &quot;agenda&quot;,
+  &quot;plan&quot;: {
+    &quot;bridge&quot;: true,
+    &quot;calls&quot;: 10,
+    &quot;evidence&quot;: [
+      &quot;simple&quot;,
+      &quot;chill&quot;
+    ],
+    &quot;follow&quot;: 3,
+    &quot;horizon&quot;: 2,
+    &quot;margin&quot;: 0.037926892054230325,
+    &quot;metric&quot;: &quot;area&quot;,
+    &quot;repeats&quot;: 2
+  },
+  &quot;research&quot;: [
+    {
+      &quot;caveat&quot;: &quot;仅有一次总分时无法恢复互补能力。保留逐例得分并复验反思建议。&quot;,
+      &quot;finding&quot;: &quot;让轨迹和工具反馈指导局部提示变异，保留在不同实例上各有优势的候选。&quot;,
+      &quot;id&quot;: &quot;gepa&quot;
+    },
+    {
+      &quot;caveat&quot;: &quot;结论有任务边界。比较算法时固定知识、候选空间和预算，另测选择偏差。&quot;,
+      &quot;finding&quot;: &quot;在论文考察的任务中，简单搜索具竞争力。领域知识和空间会影响结果，高方差下可逐级扩充验证。&quot;,
+      &quot;id&quot;: &quot;simple&quot;
+    }
+  ],
+  &quot;selected&quot;: {
+    &quot;hypothesis&quot;: &quot;Large novelty bonus breaks ties around the incumbent.&quot;,
+    &quot;id&quot;: &quot;agenda-29eacb15042aeb881dac&quot;,
+    &quot;owner&quot;: &quot;experiment&quot;,
+    &quot;patch&quot;: {
+      &quot;base&quot;: &quot;455f1c7e9bf54b16caf6&quot;,
+      &quot;changes&quot;: [
+        {
+          &quot;after&quot;: {
+            &quot;python&quot;: &quot;def score(f, x):\n    return f[\&quot;fit\&quot;] + 2 * f[\&quot;rarity\&quot;] - f[\&quot;risk\&quot;]\n&quot;
+          },
+          &quot;before&quot;: {
+            &quot;python&quot;: &quot;def score(f, x):\n    return f[\&quot;fit\&quot;] + 0.3 * f[\&quot;rarity\&quot;]\n&quot;
+          },
+          &quot;path&quot;: &quot;score&quot;,
+          &quot;scope&quot;: &quot;evolution&quot;
+        }
+      ],
+      &quot;mode&quot;: &quot;point&quot;,
+      &quot;request&quot;: {
+        &quot;after&quot;: &quot;    return f[\&quot;fit\&quot;] + 2 * f[\&quot;rarity\&quot;] - f[\&quot;risk\&quot;]&quot;,
+        &quot;base&quot;: &quot;455f1c7e9bf54b16caf6&quot;,
+        &quot;before&quot;: &quot;    return f[\&quot;fit\&quot;] + 0.3 * f[\&quot;rarity\&quot;]&quot;,
+        &quot;line&quot;: 2,
+        &quot;mode&quot;: &quot;point&quot;
+      },
+      &quot;rollback&quot;: &quot;455f1c7e9bf54b16caf6&quot;,
+      &quot;target&quot;: &quot;7f957ec839ad8c2d6a47&quot;
+    },
+    &quot;program&quot;: {
+      &quot;estimate&quot;: &quot;conservative&quot;,
+      &quot;feedback&quot;: &quot;repair&quot;,
+      &quot;nodes&quot;: [
+        {
+          &quot;count&quot;: 1,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1
+        },
+        {
+          &quot;count&quot;: 6,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: 0
+        },
+        {
+          &quot;count&quot;: 4,
+          &quot;op&quot;: &quot;random&quot;,
+          &quot;parent&quot;: -1
+        }
+      ],
+      &quot;prompt&quot;: &quot;&quot;,
+      &quot;score&quot;: {
+        &quot;python&quot;: &quot;def score(f, x):\n    return f[\&quot;fit\&quot;] + 2 * f[\&quot;rarity\&quot;] - f[\&quot;risk\&quot;]\n&quot;
+      },
+      &quot;window&quot;: 32
+    },
+    &quot;sources&quot;: [
+      &quot;gepa&quot;,
+      &quot;simple&quot;
+    ],
+    &quot;version&quot;: &quot;7f957ec839ad8c2d6a47&quot;
+  },
+  &quot;sources&quot;: [
+    &quot;meta2&quot;,
+    &quot;hyperagents&quot;
+  ],
+  &quot;teams&quot;: {
+    &quot;council&quot;: {
+      &quot;failure&quot;: 1,
+      &quot;score&quot;: 0.7793747066248194,
+      &quot;success&quot;: 1
+    },
+    &quot;solo&quot;: {
+      &quot;failure&quot;: 1,
+      &quot;score&quot;: 0.5413481981654343,
+      &quot;success&quot;: 1
+    }
+  }
+}</pre></details></details></section><section id="ledger"><h2>测量账本</h2><p class="note">展开配置查看实际样本、分支、输入种子与提议记录。锚点指向的记录会保留显示。</p><input type="radio" name="filter" id="all" checked><label for="all">全部</label><input type="radio" name="filter" id="kept" ><label for="kept">主线</label><input type="radio" name="filter" id="other" ><label for="other">未进入主线</label><input type="radio" name="filter" id="failed" ><label for="failed">无效或缺测</label><div class="scroll"><table><thead><tr><th>调用</th><th>事件</th><th>去向</th><th>来源</th><th>时延/µs</th><th>配置与证据</th><th>产物</th></tr></thead><tbody><tr id="e3" class="main"><td>1</td><td>#3</td><td>进入主线</td><td>初始测量</td><td><b>1159.272</b></td><td><details><summary>customers_index=0　orders_index=0　rewrite=0</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 0,
+      &quot;orders_index&quot;: 0,
+      &quot;rewrite&quot;: 0
+    },
+    &quot;phase&quot;: &quot;initial&quot;,
+    &quot;seed&quot;: 8880295
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;60c808c353a4a0124088ce3a0f34f5b935e9e205a33c5564950dde8d83e4c59f&quot;,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 0,
+      &quot;orders_index&quot;: 0,
+      &quot;rewrite&quot;: 0
+    },
+    &quot;detail&quot;: &quot;11 IDs verified. SCAN c | CORRELATED SCALAR SUBQUERY 1 | SCAN o&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.04018470212340162,
+    &quot;samples_us&quot;: [
+      1141.272,
+      1111.305,
+      1159.272,
+      1112.687,
+      1154.553,
+      1789.819,
+      2073.744,
+      1452.658,
+      1202.591
+    ],
+    &quot;ticket&quot;: 2,
+    &quot;us&quot;: 1159.272,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 1,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.030024981999758893
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src4">查看</a></td></tr><tr id="e6" class="main"><td>2</td><td>#6</td><td>进入主线</td><td>常规搜索</td><td><b>11.654</b></td><td><details><summary>customers_index=1　orders_index=3　rewrite=2</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;active&quot;,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 1,
+      &quot;orders_index&quot;: 3,
+      &quot;rewrite&quot;: 2
+    },
+    &quot;phase&quot;: &quot;ordinary&quot;,
+    &quot;search_seed&quot;: 101652986,
+    &quot;seed&quot;: 2654769931,
+    &quot;t&quot;: 0,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 3,
+            &quot;rewrite&quot;: 0
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        },
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 3,
+            &quot;rewrite&quot;: 2
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 6,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: 0,
+          &quot;request&quot;: &quot;&quot;
+        },
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 2,
+            &quot;rewrite&quot;: 3
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 4,
+          &quot;op&quot;: &quot;random&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0.3,
+      &quot;winner&quot;: 1
+    },
+    &quot;version&quot;: &quot;455f1c7e9bf54b16caf6&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;e37a064112cdebc20ee599d67451731109b1028bc1fdc942664d6f8e56f1e0ed&quot;,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 1,
+      &quot;orders_index&quot;: 3,
+      &quot;rewrite&quot;: 2
+    },
+    &quot;detail&quot;: &quot;14 IDs verified. SEARCH c USING COVERING INDEX by_region (region=?) | SEARCH o USING COVERING INDEX by_customer_payment (customer=? AND paid=? AND day&gt;?)&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.018963446027115163,
+    &quot;samples_us&quot;: [
+      14.447,
+      12.908,
+      11.983,
+      11.654,
+      11.641,
+      11.427,
+      11.636,
+      11.433,
+      11.693
+    ],
+    &quot;ticket&quot;: 5,
+    &quot;us&quot;: 11.654,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 2,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.05398818999992727
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src17">查看</a></td></tr><tr id="e9" class="main"><td>3</td><td>#9</td><td>进入主线</td><td>常规搜索</td><td><b>53.577</b></td><td><details><summary>customers_index=1　orders_index=3　rewrite=1</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;active&quot;,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 1,
+      &quot;orders_index&quot;: 3,
+      &quot;rewrite&quot;: 1
+    },
+    &quot;phase&quot;: &quot;ordinary&quot;,
+    &quot;search_seed&quot;: 1077056977,
+    &quot;seed&quot;: 1815527570,
+    &quot;t&quot;: 1,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 3,
+            &quot;rewrite&quot;: 0
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        },
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 3,
+            &quot;rewrite&quot;: 1
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 6,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: 0,
+          &quot;request&quot;: &quot;&quot;
+        },
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 3,
+            &quot;rewrite&quot;: 3
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 4,
+          &quot;op&quot;: &quot;random&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 1.5188133723550266,
+      &quot;winner&quot;: 1
+    },
+    &quot;version&quot;: &quot;455f1c7e9bf54b16caf6&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;ffd049c3f31d54f9af67cbb2d9213e3944645e0b22ec2d6d593c3a4d17137ba4&quot;,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 1,
+      &quot;orders_index&quot;: 3,
+      &quot;rewrite&quot;: 1
+    },
+    &quot;detail&quot;: &quot;13 IDs verified. SEARCH c USING COVERING INDEX by_region (region=? AND rowid=?) | LIST SUBQUERY 1 | SCAN o USING COVERING INDEX by_customer_payment&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.004591522481661816,
+    &quot;samples_us&quot;: [
+      56.775,
+      54.863,
+      53.781,
+      53.331,
+      53.577,
+      53.196,
+      53.389,
+      53.719,
+      53.255
+    ],
+    &quot;ticket&quot;: 8,
+    &quot;us&quot;: 53.577,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 3,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.08134336399962194
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src18">查看</a></td></tr><tr id="e14" class="fork"><td>4</td><td>#14</td><td>未进入主线</td><td>新机制 · 实验 #12</td><td><b>15.497</b></td><td><details><summary>customers_index=1　orders_index=2　rewrite=2</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;new&quot;,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 1,
+      &quot;orders_index&quot;: 2,
+      &quot;rewrite&quot;: 2
+    },
+    &quot;phase&quot;: 12,
+    &quot;search_seed&quot;: 1499895858,
+    &quot;seed&quot;: 4293715485,
+    &quot;t&quot;: 0,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 3,
+            &quot;rewrite&quot;: 0
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        },
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 2,
+            &quot;rewrite&quot;: 0
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 4,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: 0,
+          &quot;request&quot;: &quot;&quot;
+        },
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 2,
+            &quot;rewrite&quot;: 2
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 4,
+          &quot;op&quot;: &quot;random&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 1.6381628303448892,
+      &quot;winner&quot;: 2
+    },
+    &quot;version&quot;: &quot;7f957ec839ad8c2d6a47&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;24e9f89c95123f6afbdbc0b543f7cf199f0205b44bcecb17795fb42e58a306ee&quot;,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 1,
+      &quot;orders_index&quot;: 2,
+      &quot;rewrite&quot;: 2
+    },
+    &quot;detail&quot;: &quot;9 IDs verified. SEARCH o USING COVERING INDEX by_payment (paid=? AND day&gt;?) | SEARCH c USING COVERING INDEX by_region (region=? AND rowid=?) | USE TEMP B-TREE FOR DISTINCT&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.029554107246563863,
+    &quot;samples_us&quot;: [
+      18.356,
+      16.068,
+      23.945,
+      16.073,
+      15.478,
+      15.497,
+      15.272,
+      15.346,
+      15.039
+    ],
+    &quot;ticket&quot;: 13,
+    &quot;us&quot;: 15.497,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 4,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.12086625599977197
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src2">查看</a></td></tr><tr id="e16" class="main"><td>5</td><td>#16</td><td>进入主线</td><td>旧机制 · 实验 #12</td><td><b>14.791</b></td><td><details><summary>customers_index=1　orders_index=2　rewrite=2</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;old&quot;,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 1,
+      &quot;orders_index&quot;: 2,
+      &quot;rewrite&quot;: 2
+    },
+    &quot;phase&quot;: 12,
+    &quot;search_seed&quot;: 1499895858,
+    &quot;seed&quot;: 4293715485,
+    &quot;t&quot;: 0,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 3,
+            &quot;rewrite&quot;: 0
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        },
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 2,
+            &quot;rewrite&quot;: 0
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 4,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: 0,
+          &quot;request&quot;: &quot;&quot;
+        },
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 2,
+            &quot;rewrite&quot;: 2
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 4,
+          &quot;op&quot;: &quot;random&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0.5992739414560001,
+      &quot;winner&quot;: 2
+    },
+    &quot;version&quot;: &quot;455f1c7e9bf54b16caf6&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;24e9f89c95123f6afbdbc0b543f7cf199f0205b44bcecb17795fb42e58a306ee&quot;,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 1,
+      &quot;orders_index&quot;: 2,
+      &quot;rewrite&quot;: 2
+    },
+    &quot;detail&quot;: &quot;9 IDs verified. SEARCH o USING COVERING INDEX by_payment (paid=? AND day&gt;?) | SEARCH c USING COVERING INDEX by_region (region=? AND rowid=?) | USE TEMP B-TREE FOR DISTINCT&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.014738692448110335,
+    &quot;samples_us&quot;: [
+      17.467,
+      15.679,
+      14.791,
+      14.781,
+      14.919,
+      17.011,
+      14.72,
+      14.573,
+      14.563
+    ],
+    &quot;ticket&quot;: 15,
+    &quot;us&quot;: 14.791,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 5,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.14128138799969747
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src2">查看</a></td></tr><tr id="e18" class="fork"><td>6</td><td>#18</td><td>未进入主线</td><td>新机制 · 实验 #12</td><td><b>48.725</b></td><td><details><summary>customers_index=1　orders_index=1　rewrite=0</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;new&quot;,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 1,
+      &quot;orders_index&quot;: 1,
+      &quot;rewrite&quot;: 0
+    },
+    &quot;phase&quot;: 12,
+    &quot;search_seed&quot;: 1268508609,
+    &quot;seed&quot;: 2629159251,
+    &quot;t&quot;: 1,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 3,
+            &quot;rewrite&quot;: 0
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        },
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 1,
+            &quot;rewrite&quot;: 0
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 6,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: 0,
+          &quot;request&quot;: &quot;&quot;
+        },
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 0,
+            &quot;orders_index&quot;: 2,
+            &quot;rewrite&quot;: 1
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 3,
+          &quot;op&quot;: &quot;random&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0.6886783588900333,
+      &quot;winner&quot;: 1
+    },
+    &quot;version&quot;: &quot;7f957ec839ad8c2d6a47&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;8d739f9b67a15a85db52f6f1734d4846f15174351be34dcc39b7507c6ea939d9&quot;,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 1,
+      &quot;orders_index&quot;: 1,
+      &quot;rewrite&quot;: 0
+    },
+    &quot;detail&quot;: &quot;8 IDs verified. SEARCH c USING COVERING INDEX by_region (region=?) | CORRELATED SCALAR SUBQUERY 1 | SEARCH o USING INDEX by_customer (customer=?)&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.027952796305797882,
+    &quot;samples_us&quot;: [
+      57.87,
+      51.634,
+      50.685,
+      48.725,
+      48.884,
+      48.17,
+      47.454,
+      47.363,
+      47.118
+    ],
+    &quot;ticket&quot;: 17,
+    &quot;us&quot;: 48.725,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 6,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.16276968700003636
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src9">查看</a></td></tr><tr id="e20" class="fork"><td>7</td><td>#20</td><td>未进入主线</td><td>移交首步 · 实验 #12</td><td><b>127.970</b></td><td><details><summary>customers_index=1　orders_index=2　rewrite=0</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;transfer&quot;,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 1,
+      &quot;orders_index&quot;: 2,
+      &quot;rewrite&quot;: 0
+    },
+    &quot;phase&quot;: 12,
+    &quot;search_seed&quot;: 1268508609,
+    &quot;seed&quot;: 2629159251,
+    &quot;t&quot;: 1,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 3,
+            &quot;rewrite&quot;: 0
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        },
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 2,
+            &quot;rewrite&quot;: 0
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 6,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: 0,
+          &quot;request&quot;: &quot;&quot;
+        },
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 0,
+            &quot;orders_index&quot;: 2,
+            &quot;rewrite&quot;: 1
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 3,
+          &quot;op&quot;: &quot;random&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: -0.22563222881662348,
+      &quot;winner&quot;: 1
+    },
+    &quot;version&quot;: &quot;455f1c7e9bf54b16caf6&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;b73b399f8a69961ad2ecfc6597af0012a9e9d4333bf56f4a95a84360f3794e50&quot;,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 1,
+      &quot;orders_index&quot;: 2,
+      &quot;rewrite&quot;: 0
+    },
+    &quot;detail&quot;: &quot;8 IDs verified. SEARCH c USING COVERING INDEX by_region (region=?) | CORRELATED SCALAR SUBQUERY 1 | SEARCH o USING COVERING INDEX by_payment (paid=? AND day&gt;?)&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.033187465812299755,
+    &quot;samples_us&quot;: [
+      125.225,
+      123.807,
+      751.046,
+      127.97,
+      122.954,
+      123.723,
+      164.54,
+      131.509,
+      132.407
+    ],
+    &quot;ticket&quot;: 19,
+    &quot;us&quot;: 127.97,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 7,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.18184616199960146
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src13">查看</a></td></tr><tr id="e22" class="main"><td>8</td><td>#22</td><td>进入主线</td><td>旧机制 · 实验 #12</td><td><b>124.114</b></td><td><details><summary>customers_index=1　orders_index=2　rewrite=0</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;old&quot;,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 1,
+      &quot;orders_index&quot;: 2,
+      &quot;rewrite&quot;: 0
+    },
+    &quot;phase&quot;: 12,
+    &quot;search_seed&quot;: 1268508609,
+    &quot;seed&quot;: 2629159251,
+    &quot;t&quot;: 1,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 3,
+            &quot;rewrite&quot;: 0
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        },
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 2,
+            &quot;rewrite&quot;: 0
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 6,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: 0,
+          &quot;request&quot;: &quot;&quot;
+        },
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 0,
+            &quot;orders_index&quot;: 2,
+            &quot;rewrite&quot;: 1
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 3,
+          &quot;op&quot;: &quot;random&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: -0.21678061277571692,
+      &quot;winner&quot;: 1
+    },
+    &quot;version&quot;: &quot;455f1c7e9bf54b16caf6&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;b73b399f8a69961ad2ecfc6597af0012a9e9d4333bf56f4a95a84360f3794e50&quot;,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 1,
+      &quot;orders_index&quot;: 2,
+      &quot;rewrite&quot;: 0
+    },
+    &quot;detail&quot;: &quot;8 IDs verified. SEARCH c USING COVERING INDEX by_region (region=?) | CORRELATED SCALAR SUBQUERY 1 | SEARCH o USING COVERING INDEX by_payment (paid=? AND day&gt;?)&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.013793770243485853,
+    &quot;samples_us&quot;: [
+      123.541,
+      123.216,
+      122.402,
+      137.934,
+      129.527,
+      124.114,
+      285.229,
+      125.382,
+      121.24
+    ],
+    &quot;ticket&quot;: 21,
+    &quot;us&quot;: 124.114,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 8,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.20888289799995619
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src13">查看</a></td></tr><tr id="e25" class="fork"><td>9</td><td>#25</td><td>未进入主线</td><td>旧机制 · 实验 #12</td><td><b>59.523</b></td><td><details><summary>customers_index=1　orders_index=3　rewrite=3</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;old&quot;,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 1,
+      &quot;orders_index&quot;: 3,
+      &quot;rewrite&quot;: 3
+    },
+    &quot;phase&quot;: 12,
+    &quot;search_seed&quot;: 1473852345,
+    &quot;seed&quot;: 2446868887,
+    &quot;t&quot;: 0,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 3,
+            &quot;rewrite&quot;: 0
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        },
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 3,
+            &quot;rewrite&quot;: 3
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 3,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: 0,
+          &quot;request&quot;: &quot;&quot;
+        },
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 0,
+            &quot;orders_index&quot;: 2,
+            &quot;rewrite&quot;: 2
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 4,
+          &quot;op&quot;: &quot;random&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0.4994191531648,
+      &quot;winner&quot;: 1
+    },
+    &quot;version&quot;: &quot;455f1c7e9bf54b16caf6&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;a751e800a7d4f2a6042b4babfd44fca2c0ca23d987720a4f536332380ed1d4de&quot;,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 1,
+      &quot;orders_index&quot;: 3,
+      &quot;rewrite&quot;: 3
+    },
+    &quot;detail&quot;: &quot;8 IDs verified. CO-ROUTINE buyers | SCAN o USING COVERING INDEX by_customer_payment | SEARCH c USING COVERING INDEX by_region (region=?) | BLOOM FILTER ON buyers (customer=?) | SEARCH buyers USING AUTOMATIC COVERING INDEX (customer=?)&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.024578734270786096,
+    &quot;samples_us&quot;: [
+      62.242,
+      75.566,
+      90.234,
+      63.51,
+      59.523,
+      59.237,
+      58.799,
+      58.06,
+      58.333
+    ],
+    &quot;ticket&quot;: 24,
+    &quot;us&quot;: 59.523,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 9,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.23758545600003345
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src10">查看</a></td></tr><tr id="e27" class="fork"><td>10</td><td>#27</td><td>未进入主线</td><td>新机制 · 实验 #12</td><td><b>56.837</b></td><td><details><summary>customers_index=1　orders_index=3　rewrite=3</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;new&quot;,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 1,
+      &quot;orders_index&quot;: 3,
+      &quot;rewrite&quot;: 3
+    },
+    &quot;phase&quot;: 12,
+    &quot;search_seed&quot;: 1473852345,
+    &quot;seed&quot;: 2446868887,
+    &quot;t&quot;: 0,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 3,
+            &quot;rewrite&quot;: 0
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        },
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 3,
+            &quot;rewrite&quot;: 3
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 3,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: 0,
+          &quot;request&quot;: &quot;&quot;
+        },
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 0,
+            &quot;orders_index&quot;: 2,
+            &quot;rewrite&quot;: 2
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 4,
+          &quot;op&quot;: &quot;random&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 1.4438635976092447,
+      &quot;winner&quot;: 1
+    },
+    &quot;version&quot;: &quot;7f957ec839ad8c2d6a47&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;a751e800a7d4f2a6042b4babfd44fca2c0ca23d987720a4f536332380ed1d4de&quot;,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 1,
+      &quot;orders_index&quot;: 3,
+      &quot;rewrite&quot;: 3
+    },
+    &quot;detail&quot;: &quot;8 IDs verified. CO-ROUTINE buyers | SCAN o USING COVERING INDEX by_customer_payment | SEARCH c USING COVERING INDEX by_region (region=?) | BLOOM FILTER ON buyers (customer=?) | SEARCH buyers USING AUTOMATIC COVERING INDEX (customer=?)&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.008146102011013968,
+    &quot;samples_us&quot;: [
+      59.626,
+      57.33,
+      57.116,
+      56.748,
+      56.837,
+      56.502,
+      56.374,
+      56.314,
+      73.963
+    ],
+    &quot;ticket&quot;: 26,
+    &quot;us&quot;: 56.837,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 10,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.2571143289997053
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src10">查看</a></td></tr><tr id="e29" class="fork"><td>11</td><td>#29</td><td>未进入主线</td><td>新机制 · 实验 #12</td><td><b>135.143</b></td><td><details><summary>customers_index=1　orders_index=2　rewrite=0</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;new&quot;,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 1,
+      &quot;orders_index&quot;: 2,
+      &quot;rewrite&quot;: 0
+    },
+    &quot;phase&quot;: 12,
+    &quot;search_seed&quot;: 389279902,
+    &quot;seed&quot;: 1715203682,
+    &quot;t&quot;: 1,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 3,
+            &quot;rewrite&quot;: 0
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        },
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 0,
+            &quot;orders_index&quot;: 3,
+            &quot;rewrite&quot;: 0
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 5,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: 0,
+          &quot;request&quot;: &quot;&quot;
+        },
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 2,
+            &quot;rewrite&quot;: 0
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 4,
+          &quot;op&quot;: &quot;random&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0.7761722928026134,
+      &quot;winner&quot;: 2
+    },
+    &quot;version&quot;: &quot;7f957ec839ad8c2d6a47&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;b73b399f8a69961ad2ecfc6597af0012a9e9d4333bf56f4a95a84360f3794e50&quot;,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 1,
+      &quot;orders_index&quot;: 2,
+      &quot;rewrite&quot;: 0
+    },
+    &quot;detail&quot;: &quot;12 IDs verified. SEARCH c USING COVERING INDEX by_region (region=?) | CORRELATED SCALAR SUBQUERY 1 | SEARCH o USING COVERING INDEX by_payment (paid=? AND day&gt;?)&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.004099361417165536,
+    &quot;samples_us&quot;: [
+      140.839,
+      137.1,
+      134.066,
+      135.686,
+      135.573,
+      134.722,
+      135.143,
+      134.589,
+      134.306
+    ],
+    &quot;ticket&quot;: 28,
+    &quot;us&quot;: 135.143,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 11,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.27525815199987846
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src13">查看</a></td></tr><tr id="e31" class="fork"><td>12</td><td>#31</td><td>未进入主线</td><td>旧机制 · 实验 #12</td><td><b>11.887</b></td><td><details><summary>customers_index=1　orders_index=3　rewrite=0</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;old&quot;,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 1,
+      &quot;orders_index&quot;: 3,
+      &quot;rewrite&quot;: 0
+    },
+    &quot;phase&quot;: 12,
+    &quot;search_seed&quot;: 389279902,
+    &quot;seed&quot;: 1715203682,
+    &quot;t&quot;: 1,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 3,
+            &quot;rewrite&quot;: 0
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        },
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 0,
+            &quot;orders_index&quot;: 3,
+            &quot;rewrite&quot;: 0
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 5,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: 0,
+          &quot;request&quot;: &quot;&quot;
+        },
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 2,
+            &quot;rewrite&quot;: 0
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 4,
+          &quot;op&quot;: &quot;random&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: -0.14845703807598432,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;455f1c7e9bf54b16caf6&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;ad34e380a601b72715e10c890f8a7645a100c3707a73ede30fbb27f260e59d90&quot;,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 1,
+      &quot;orders_index&quot;: 3,
+      &quot;rewrite&quot;: 0
+    },
+    &quot;detail&quot;: &quot;12 IDs verified. SEARCH c USING COVERING INDEX by_region (region=?) | CORRELATED SCALAR SUBQUERY 1 | SEARCH o USING COVERING INDEX by_customer_payment (customer=? AND paid=? AND day&gt;?)&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.013123580381929888,
+    &quot;samples_us&quot;: [
+      13.635,
+      12.903,
+      12.172,
+      11.887,
+      11.861,
+      19.358,
+      11.775,
+      11.731,
+      11.755
+    ],
+    &quot;ticket&quot;: 30,
+    &quot;us&quot;: 11.887,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 12,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.2902219989996411
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src11">查看</a></td></tr><tr id="e33" class="fork"><td>13</td><td>#33</td><td>未进入主线</td><td>移交首步 · 实验 #12</td><td><b>11.644</b></td><td><details><summary>customers_index=1　orders_index=3　rewrite=0</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;transfer&quot;,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 1,
+      &quot;orders_index&quot;: 3,
+      &quot;rewrite&quot;: 0
+    },
+    &quot;phase&quot;: 12,
+    &quot;search_seed&quot;: 389279902,
+    &quot;seed&quot;: 1715203682,
+    &quot;t&quot;: 1,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 3,
+            &quot;rewrite&quot;: 0
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        },
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 0,
+            &quot;orders_index&quot;: 3,
+            &quot;rewrite&quot;: 0
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 5,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: 0,
+          &quot;request&quot;: &quot;&quot;
+        },
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 2,
+            &quot;rewrite&quot;: 0
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 4,
+          &quot;op&quot;: &quot;random&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: -0.16282208774599222,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;455f1c7e9bf54b16caf6&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;ad34e380a601b72715e10c890f8a7645a100c3707a73ede30fbb27f260e59d90&quot;,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 1,
+      &quot;orders_index&quot;: 3,
+      &quot;rewrite&quot;: 0
+    },
+    &quot;detail&quot;: &quot;12 IDs verified. SEARCH c USING COVERING INDEX by_region (region=?) | CORRELATED SCALAR SUBQUERY 1 | SEARCH o USING COVERING INDEX by_customer_payment (customer=? AND paid=? AND day&gt;?)&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.019237375472346288,
+    &quot;samples_us&quot;: [
+      13.608,
+      12.862,
+      11.915,
+      11.859,
+      11.42,
+      11.504,
+      11.34,
+      11.644,
+      11.474
+    ],
+    &quot;ticket&quot;: 32,
+    &quot;us&quot;: 11.644,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 13,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.3046607500000391
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src11">查看</a></td></tr><tr id="e37" class="main"><td>14</td><td>#37</td><td>进入主线</td><td>常规搜索</td><td><b>54.609</b></td><td><details><summary>customers_index=1　orders_index=3　rewrite=3</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;active&quot;,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 1,
+      &quot;orders_index&quot;: 3,
+      &quot;rewrite&quot;: 3
+    },
+    &quot;phase&quot;: &quot;ordinary&quot;,
+    &quot;search_seed&quot;: 2821543506,
+    &quot;seed&quot;: 70485706,
+    &quot;t&quot;: 2,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 3,
+            &quot;rewrite&quot;: 0
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        },
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 3,
+            &quot;rewrite&quot;: 3
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 5,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: 0,
+          &quot;request&quot;: &quot;&quot;
+        },
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 0,
+            &quot;orders_index&quot;: 2,
+            &quot;rewrite&quot;: 2
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 4,
+          &quot;op&quot;: &quot;random&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0.4468044885378172,
+      &quot;winner&quot;: 1
+    },
+    &quot;version&quot;: &quot;455f1c7e9bf54b16caf6&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;a751e800a7d4f2a6042b4babfd44fca2c0ca23d987720a4f536332380ed1d4de&quot;,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 1,
+      &quot;orders_index&quot;: 3,
+      &quot;rewrite&quot;: 3
+    },
+    &quot;detail&quot;: &quot;7 IDs verified. CO-ROUTINE buyers | SCAN o USING COVERING INDEX by_customer_payment | SEARCH c USING COVERING INDEX by_region (region=?) | BLOOM FILTER ON buyers (customer=?) | SEARCH buyers USING AUTOMATIC COVERING INDEX (customer=?)&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.0031130399750957114,
+    &quot;samples_us&quot;: [
+      57.235,
+      56.333,
+      54.779,
+      54.693,
+      54.541,
+      54.284,
+      54.609,
+      53.773,
+      54.563
+    ],
+    &quot;ticket&quot;: 36,
+    &quot;us&quot;: 54.609,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 14,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.3251464529998884
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src10">查看</a></td></tr><tr id="e40" class="main"><td>15</td><td>#40</td><td>进入主线</td><td>常规搜索</td><td><b>12.668</b></td><td><details><summary>customers_index=1　orders_index=3　rewrite=0</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;active&quot;,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 1,
+      &quot;orders_index&quot;: 3,
+      &quot;rewrite&quot;: 0
+    },
+    &quot;phase&quot;: &quot;ordinary&quot;,
+    &quot;search_seed&quot;: 3844293473,
+    &quot;seed&quot;: 3355770423,
+    &quot;t&quot;: 3,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 3,
+            &quot;rewrite&quot;: 0
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        },
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 1,
+            &quot;rewrite&quot;: 0
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 3,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: 0,
+          &quot;request&quot;: &quot;&quot;
+        },
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 1,
+            &quot;rewrite&quot;: 0
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 4,
+          &quot;op&quot;: &quot;random&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: -0.1349960513837259,
+      &quot;winner&quot;: 0
+    },
+    &quot;version&quot;: &quot;455f1c7e9bf54b16caf6&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;ad34e380a601b72715e10c890f8a7645a100c3707a73ede30fbb27f260e59d90&quot;,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 1,
+      &quot;orders_index&quot;: 3,
+      &quot;rewrite&quot;: 0
+    },
+    &quot;detail&quot;: &quot;12 IDs verified. SEARCH c USING COVERING INDEX by_region (region=?) | CORRELATED SCALAR SUBQUERY 1 | SEARCH o USING COVERING INDEX by_customer_payment (customer=? AND paid=? AND day&gt;?)&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.010183138616987792,
+    &quot;samples_us&quot;: [
+      14.773,
+      13.62,
+      12.797,
+      12.724,
+      12.656,
+      12.658,
+      12.519,
+      12.668,
+      12.491
+    ],
+    &quot;ticket&quot;: 39,
+    &quot;us&quot;: 12.668,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 15,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.3512457629999517
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src11">查看</a></td></tr><tr id="e43" class="main"><td>16</td><td>#43</td><td>进入主线</td><td>常规搜索</td><td><b>22.481</b></td><td><details><summary>customers_index=1　orders_index=2　rewrite=1</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;active&quot;,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 1,
+      &quot;orders_index&quot;: 2,
+      &quot;rewrite&quot;: 1
+    },
+    &quot;phase&quot;: &quot;ordinary&quot;,
+    &quot;search_seed&quot;: 1031704751,
+    &quot;seed&quot;: 3850546767,
+    &quot;t&quot;: 4,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 3,
+            &quot;rewrite&quot;: 2
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 0,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        },
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 0,
+            &quot;orders_index&quot;: 3,
+            &quot;rewrite&quot;: 2
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 3,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: 0,
+          &quot;request&quot;: &quot;&quot;
+        },
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 2,
+            &quot;rewrite&quot;: 1
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 3,
+          &quot;op&quot;: &quot;random&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0.30122477322549607,
+      &quot;winner&quot;: 2
+    },
+    &quot;version&quot;: &quot;455f1c7e9bf54b16caf6&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;1e3c07286476edbc33478eaf30801e1d356e0ed3527992ff3187425bddc19e8a&quot;,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 1,
+      &quot;orders_index&quot;: 2,
+      &quot;rewrite&quot;: 1
+    },
+    &quot;detail&quot;: &quot;15 IDs verified. SEARCH c USING COVERING INDEX by_region (region=? AND rowid=?) | LIST SUBQUERY 1 | SEARCH o USING COVERING INDEX by_payment (paid=? AND day&gt;?)&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.10426582447400032,
+    &quot;samples_us&quot;: [
+      24.553,
+      22.481,
+      20.988,
+      20.087,
+      25.424,
+      57.785,
+      24.944,
+      20.984,
+      20.137
+    ],
+    &quot;ticket&quot;: 42,
+    &quot;us&quot;: 22.481,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 16,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.3724357109999801
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src1">查看</a></td></tr><tr id="e46" class="main"><td>17</td><td>#46</td><td>进入主线</td><td>常规搜索</td><td><b>12.557</b></td><td><details><summary>customers_index=0　orders_index=3　rewrite=2</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;active&quot;,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 0,
+      &quot;orders_index&quot;: 3,
+      &quot;rewrite&quot;: 2
+    },
+    &quot;phase&quot;: &quot;ordinary&quot;,
+    &quot;search_seed&quot;: 3354177071,
+    &quot;seed&quot;: 1319490482,
+    &quot;t&quot;: 5,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 3,
+            &quot;rewrite&quot;: 2
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 0,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        },
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 0,
+            &quot;orders_index&quot;: 3,
+            &quot;rewrite&quot;: 2
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 3,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: 0,
+          &quot;request&quot;: &quot;&quot;
+        },
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 0,
+            &quot;orders_index&quot;: 1,
+            &quot;rewrite&quot;: 2
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 3,
+          &quot;op&quot;: &quot;random&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: -0.10661088906121799,
+      &quot;winner&quot;: 1
+    },
+    &quot;version&quot;: &quot;455f1c7e9bf54b16caf6&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;01595dbc376c9c5f3d2716d3a2ca66eab1f4f26cb4d404a6f1c0032d0ae8f74a&quot;,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 0,
+      &quot;orders_index&quot;: 3,
+      &quot;rewrite&quot;: 2
+    },
+    &quot;detail&quot;: &quot;9 IDs verified. SCAN c | SEARCH o USING COVERING INDEX by_customer_payment (customer=? AND paid=? AND day&gt;?)&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.010113880703989718,
+    &quot;samples_us&quot;: [
+      14.6,
+      14.59,
+      12.684,
+      12.628,
+      12.335,
+      12.553,
+      12.557,
+      12.28,
+      12.487
+    ],
+    &quot;ticket&quot;: 45,
+    &quot;us&quot;: 12.557,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 17,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.3916340739997395
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src0">查看</a></td></tr><tr id="e49" class="main"><td>18</td><td>#49</td><td>进入主线</td><td>常规搜索</td><td><b>227.057</b></td><td><details><summary>customers_index=1　orders_index=1　rewrite=3</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;active&quot;,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 1,
+      &quot;orders_index&quot;: 1,
+      &quot;rewrite&quot;: 3
+    },
+    &quot;phase&quot;: &quot;ordinary&quot;,
+    &quot;search_seed&quot;: 964924423,
+    &quot;seed&quot;: 2936851908,
+    &quot;t&quot;: 6,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 3,
+            &quot;rewrite&quot;: 2
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 0,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        },
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 0,
+            &quot;rewrite&quot;: 2
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 2,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: 0,
+          &quot;request&quot;: &quot;&quot;
+        },
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 1,
+            &quot;rewrite&quot;: 3
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 4,
+          &quot;op&quot;: &quot;random&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0.01145323419898353,
+      &quot;winner&quot;: 2
+    },
+    &quot;version&quot;: &quot;455f1c7e9bf54b16caf6&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;2eaf69f531e6daabcb5fc7c1c581c7861be8ae22b829c3e68b4ebf1bd344b8a2&quot;,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 1,
+      &quot;orders_index&quot;: 1,
+      &quot;rewrite&quot;: 3
+    },
+    &quot;detail&quot;: &quot;12 IDs verified. CO-ROUTINE buyers | SCAN o USING INDEX by_customer | SEARCH c USING COVERING INDEX by_region (region=?) | BLOOM FILTER ON buyers (customer=?) | SEARCH buyers USING AUTOMATIC COVERING INDEX (customer=?)&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.03726377077121597,
+    &quot;samples_us&quot;: [
+      220.261,
+      218.596,
+      235.985,
+      271.975,
+      245.447,
+      240.061,
+      227.057,
+      223.777,
+      222.087
+    ],
+    &quot;ticket&quot;: 48,
+    &quot;us&quot;: 227.057,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 18,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.42564999499973055
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src3">查看</a></td></tr><tr id="e52" class="main"><td>19</td><td>#52</td><td>进入主线</td><td>常规搜索</td><td><b>54.766</b></td><td><details><summary>customers_index=0　orders_index=3　rewrite=1</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;active&quot;,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 0,
+      &quot;orders_index&quot;: 3,
+      &quot;rewrite&quot;: 1
+    },
+    &quot;phase&quot;: &quot;ordinary&quot;,
+    &quot;search_seed&quot;: 3738815931,
+    &quot;seed&quot;: 1857212655,
+    &quot;t&quot;: 7,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 3,
+            &quot;rewrite&quot;: 2
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 0,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        },
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 3,
+            &quot;rewrite&quot;: 2
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 0,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: 0,
+          &quot;request&quot;: &quot;&quot;
+        },
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 0,
+            &quot;orders_index&quot;: 3,
+            &quot;rewrite&quot;: 1
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 3,
+          &quot;op&quot;: &quot;random&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0.005833125414782467,
+      &quot;winner&quot;: 2
+    },
+    &quot;version&quot;: &quot;455f1c7e9bf54b16caf6&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;d89f005863d9fc0b0eed3e3558cca1b745599f7d4e44c3f0d0423c5326e17b13&quot;,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 0,
+      &quot;orders_index&quot;: 3,
+      &quot;rewrite&quot;: 1
+    },
+    &quot;detail&quot;: &quot;9 IDs verified. SEARCH c USING INTEGER PRIMARY KEY (rowid=?) | LIST SUBQUERY 1 | SCAN o USING COVERING INDEX by_customer_payment&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.011010480955337281,
+    &quot;samples_us&quot;: [
+      57.448,
+      55.911,
+      54.581,
+      54.163,
+      54.766,
+      54.78,
+      54.579,
+      53.884,
+      72.657
+    ],
+    &quot;ticket&quot;: 51,
+    &quot;us&quot;: 54.766,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 19,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.4469681999999011
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src16">查看</a></td></tr><tr id="e55" class="main"><td>20</td><td>#55</td><td>进入主线</td><td>常规搜索</td><td><b>51.663</b></td><td><details><summary>customers_index=1　orders_index=1　rewrite=2</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;active&quot;,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 1,
+      &quot;orders_index&quot;: 1,
+      &quot;rewrite&quot;: 2
+    },
+    &quot;phase&quot;: &quot;ordinary&quot;,
+    &quot;search_seed&quot;: 1335846670,
+    &quot;seed&quot;: 1529016376,
+    &quot;t&quot;: 8,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 3,
+            &quot;rewrite&quot;: 2
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 0,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        },
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 0,
+            &quot;rewrite&quot;: 2
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: 0,
+          &quot;request&quot;: &quot;&quot;
+        },
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 1,
+            &quot;rewrite&quot;: 2
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 4,
+          &quot;op&quot;: &quot;random&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0.2780432850959529,
+      &quot;winner&quot;: 2
+    },
+    &quot;version&quot;: &quot;455f1c7e9bf54b16caf6&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;c8a07ee99808bafa7860529576b0355e9491fc430c3cc0661ad7da09add93dbe&quot;,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 1,
+      &quot;orders_index&quot;: 1,
+      &quot;rewrite&quot;: 2
+    },
+    &quot;detail&quot;: &quot;12 IDs verified. SEARCH c USING COVERING INDEX by_region (region=?) | SEARCH o USING INDEX by_customer (customer=?)&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.029634361148210497,
+    &quot;samples_us&quot;: [
+      61.166,
+      56.17,
+      53.572,
+      52.124,
+      51.663,
+      50.912,
+      50.132,
+      50.225,
+      50.124
+    ],
+    &quot;ticket&quot;: 54,
+    &quot;us&quot;: 51.663,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 20,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.46744833999991897
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src15">查看</a></td></tr><tr id="e58" class="main"><td>21</td><td>#58</td><td>进入主线</td><td>常规搜索</td><td><b>50.153</b></td><td><details><summary>customers_index=0　orders_index=3　rewrite=3</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;active&quot;,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 0,
+      &quot;orders_index&quot;: 3,
+      &quot;rewrite&quot;: 3
+    },
+    &quot;phase&quot;: &quot;ordinary&quot;,
+    &quot;search_seed&quot;: 250166555,
+    &quot;seed&quot;: 1910186885,
+    &quot;t&quot;: 9,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 3,
+            &quot;rewrite&quot;: 2
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 0,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        },
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 3,
+            &quot;rewrite&quot;: 2
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 0,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: 0,
+          &quot;request&quot;: &quot;&quot;
+        },
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 0,
+            &quot;orders_index&quot;: 3,
+            &quot;rewrite&quot;: 3
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 2,
+          &quot;op&quot;: &quot;random&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: -0.031182617266345206,
+      &quot;winner&quot;: 2
+    },
+    &quot;version&quot;: &quot;455f1c7e9bf54b16caf6&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;66fffab3610d1972f45a8af2b09e6d8396cf578b98e15bfef498f55127ff99e9&quot;,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 0,
+      &quot;orders_index&quot;: 3,
+      &quot;rewrite&quot;: 3
+    },
+    &quot;detail&quot;: &quot;11 IDs verified. CO-ROUTINE buyers | SCAN o USING COVERING INDEX by_customer_payment | SCAN buyers | SEARCH c USING INTEGER PRIMARY KEY (rowid=?) | USE TEMP B-TREE FOR ORDER BY&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.005443343369289895,
+    &quot;samples_us&quot;: [
+      53.006,
+      51.635,
+      50.153,
+      50.743,
+      50.346,
+      49.745,
+      49.88,
+      50.132,
+      50.102
+    ],
+    &quot;ticket&quot;: 57,
+    &quot;us&quot;: 50.153,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 21,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.4891961639996225
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src6">查看</a></td></tr><tr id="e61" class="main"><td>22</td><td>#61</td><td>进入主线</td><td>常规搜索</td><td><b>213.200</b></td><td><details><summary>customers_index=0　orders_index=1　rewrite=1</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;active&quot;,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 0,
+      &quot;orders_index&quot;: 1,
+      &quot;rewrite&quot;: 1
+    },
+    &quot;phase&quot;: &quot;ordinary&quot;,
+    &quot;search_seed&quot;: 3663469516,
+    &quot;seed&quot;: 2054909407,
+    &quot;t&quot;: 10,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 3,
+            &quot;rewrite&quot;: 2
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 0,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        },
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 3,
+            &quot;rewrite&quot;: 2
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 0,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: 0,
+          &quot;request&quot;: &quot;&quot;
+        },
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 0,
+            &quot;orders_index&quot;: 1,
+            &quot;rewrite&quot;: 1
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 1,
+          &quot;op&quot;: &quot;random&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: -0.14748960641657582,
+      &quot;winner&quot;: 2
+    },
+    &quot;version&quot;: &quot;455f1c7e9bf54b16caf6&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;89870b46c848a37c7b587bea060f4c3851a744e62d6317c872fd7e05c0ca8fef&quot;,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 0,
+      &quot;orders_index&quot;: 1,
+      &quot;rewrite&quot;: 1
+    },
+    &quot;detail&quot;: &quot;7 IDs verified. SEARCH c USING INTEGER PRIMARY KEY (rowid=?) | LIST SUBQUERY 1 | SCAN o USING INDEX by_customer&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.033531894934333964,
+    &quot;samples_us&quot;: [
+      237.671,
+      213.2,
+      227.971,
+      212.532,
+      206.752,
+      220.349,
+      213.993,
+      202.878,
+      201.856
+    ],
+    &quot;ticket&quot;: 60,
+    &quot;us&quot;: 213.2,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 22,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.5102613829999427
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src8">查看</a></td></tr><tr id="e64" class="main"><td>23</td><td>#64</td><td>进入主线</td><td>常规搜索</td><td><b>104.230</b></td><td><details><summary>customers_index=0　orders_index=2　rewrite=0</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;active&quot;,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 0,
+      &quot;orders_index&quot;: 2,
+      &quot;rewrite&quot;: 0
+    },
+    &quot;phase&quot;: &quot;ordinary&quot;,
+    &quot;search_seed&quot;: 2289527591,
+    &quot;seed&quot;: 3672385717,
+    &quot;t&quot;: 11,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 3,
+            &quot;rewrite&quot;: 2
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 0,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        },
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 3,
+            &quot;rewrite&quot;: 2
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 0,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: 0,
+          &quot;request&quot;: &quot;&quot;
+        },
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 0,
+            &quot;orders_index&quot;: 2,
+            &quot;rewrite&quot;: 0
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 2,
+          &quot;op&quot;: &quot;random&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: -0.22410155833424694,
+      &quot;winner&quot;: 2
+    },
+    &quot;version&quot;: &quot;455f1c7e9bf54b16caf6&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;647bcf7ebf09fb361ab8a64e92a8cf8ad3e04eeeeb4c7dc82d158e2410a8a98a&quot;,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 0,
+      &quot;orders_index&quot;: 2,
+      &quot;rewrite&quot;: 0
+    },
+    &quot;detail&quot;: &quot;9 IDs verified. SCAN c | CORRELATED SCALAR SUBQUERY 1 | SEARCH o USING COVERING INDEX by_payment (paid=? AND day&gt;?)&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.00892257507435472,
+    &quot;samples_us&quot;: [
+      105.16,
+      105.414,
+      117.461,
+      106.493,
+      104.23,
+      104.02,
+      103.544,
+      104.23,
+      102.952
+    ],
+    &quot;ticket&quot;: 63,
+    &quot;us&quot;: 104.23,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 23,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.5343531799999255
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src5">查看</a></td></tr><tr id="e67" class="main"><td>24</td><td>#67</td><td>进入主线</td><td>常规搜索</td><td><b>12.263</b></td><td><details><summary>customers_index=0　orders_index=2　rewrite=2</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;active&quot;,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 0,
+      &quot;orders_index&quot;: 2,
+      &quot;rewrite&quot;: 2
+    },
+    &quot;phase&quot;: &quot;ordinary&quot;,
+    &quot;search_seed&quot;: 3344865753,
+    &quot;seed&quot;: 250791975,
+    &quot;t&quot;: 12,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 3,
+            &quot;rewrite&quot;: 2
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 0,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        },
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 3,
+            &quot;rewrite&quot;: 2
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 0,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: 0,
+          &quot;request&quot;: &quot;&quot;
+        },
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 0,
+            &quot;orders_index&quot;: 2,
+            &quot;rewrite&quot;: 2
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 3,
+          &quot;op&quot;: &quot;random&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0.19169462550105043,
+      &quot;winner&quot;: 2
+    },
+    &quot;version&quot;: &quot;455f1c7e9bf54b16caf6&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;7e91a10796a861a5209897301bd9975b79307f90e9f7996cbe5bdaac153f5fb0&quot;,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 0,
+      &quot;orders_index&quot;: 2,
+      &quot;rewrite&quot;: 2
+    },
+    &quot;detail&quot;: &quot;9 IDs verified. SEARCH o USING COVERING INDEX by_payment (paid=? AND day&gt;?) | SEARCH c USING INTEGER PRIMARY KEY (rowid=?) | USE TEMP B-TREE FOR DISTINCT&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.025197749327244497,
+    &quot;samples_us&quot;: [
+      15.921,
+      13.169,
+      12.263,
+      12.268,
+      11.905,
+      12.081,
+      11.954,
+      12.071,
+      79.075
+    ],
+    &quot;ticket&quot;: 66,
+    &quot;us&quot;: 12.263,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 24,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.5550873139995929
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src7">查看</a></td></tr><tr id="e70" class="main"><td>25</td><td>#70</td><td>进入主线</td><td>常规搜索</td><td><b>16.306</b></td><td><details><summary>customers_index=0　orders_index=2　rewrite=1</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;active&quot;,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 0,
+      &quot;orders_index&quot;: 2,
+      &quot;rewrite&quot;: 1
+    },
+    &quot;phase&quot;: &quot;ordinary&quot;,
+    &quot;search_seed&quot;: 2435256919,
+    &quot;seed&quot;: 929109954,
+    &quot;t&quot;: 13,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 3,
+            &quot;rewrite&quot;: 2
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 0,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        },
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 3,
+            &quot;rewrite&quot;: 2
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 0,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: 0,
+          &quot;request&quot;: &quot;&quot;
+        },
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 0,
+            &quot;orders_index&quot;: 2,
+            &quot;rewrite&quot;: 1
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 2,
+          &quot;op&quot;: &quot;random&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: 0.007323899091010548,
+      &quot;winner&quot;: 2
+    },
+    &quot;version&quot;: &quot;455f1c7e9bf54b16caf6&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;b5bab01d3b015e0d6c3f48d55f6c6c821b0dbb47c72e3577804b317b66a03f15&quot;,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 0,
+      &quot;orders_index&quot;: 2,
+      &quot;rewrite&quot;: 1
+    },
+    &quot;detail&quot;: &quot;13 IDs verified. SEARCH c USING INTEGER PRIMARY KEY (rowid=?) | LIST SUBQUERY 1 | SEARCH o USING COVERING INDEX by_payment (paid=? AND day&gt;?)&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.012694713602355006,
+    &quot;samples_us&quot;: [
+      20.984,
+      19.242,
+      17.099,
+      16.534,
+      16.16,
+      16.306,
+      16.131,
+      16.099,
+      16.202
+    ],
+    &quot;ticket&quot;: 69,
+    &quot;us&quot;: 16.306,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 25,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.5878349699996761
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src12">查看</a></td></tr><tr id="e73" class="main"><td>26</td><td>#73</td><td>进入主线</td><td>常规搜索</td><td><b>55.797</b></td><td><details><summary>customers_index=0　orders_index=0　rewrite=2</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;active&quot;,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 0,
+      &quot;orders_index&quot;: 0,
+      &quot;rewrite&quot;: 2
+    },
+    &quot;phase&quot;: &quot;ordinary&quot;,
+    &quot;search_seed&quot;: 3549622499,
+    &quot;seed&quot;: 1407920548,
+    &quot;t&quot;: 14,
+    &quot;trace&quot;: {
+      &quot;messages&quot;: [
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 3,
+            &quot;rewrite&quot;: 2
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 0,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        },
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 1,
+            &quot;orders_index&quot;: 3,
+            &quot;rewrite&quot;: 2
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 0,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: 0,
+          &quot;request&quot;: &quot;&quot;
+        },
+        {
+          &quot;draft&quot;: {
+            &quot;customers_index&quot;: 0,
+            &quot;orders_index&quot;: 0,
+            &quot;rewrite&quot;: 2
+          },
+          &quot;failed&quot;: false,
+          &quot;fresh&quot;: 3,
+          &quot;op&quot;: &quot;random&quot;,
+          &quot;parent&quot;: -1,
+          &quot;request&quot;: &quot;&quot;
+        }
+      ],
+      &quot;score&quot;: -0.17691824409119505,
+      &quot;winner&quot;: 2
+    },
+    &quot;version&quot;: &quot;455f1c7e9bf54b16caf6&quot;
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;b8c1e718e4baf78aebfe9cb76019a25e06118076c31cd6fde4f636479b7bdf32&quot;,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 0,
+      &quot;orders_index&quot;: 0,
+      &quot;rewrite&quot;: 2
+    },
+    &quot;detail&quot;: &quot;12 IDs verified. SCAN o | SEARCH c USING INTEGER PRIMARY KEY (rowid=?) | USE TEMP B-TREE FOR DISTINCT&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.006039751241106085,
+    &quot;samples_us&quot;: [
+      59.422,
+      57.676,
+      56.094,
+      55.46,
+      55.797,
+      55.671,
+      55.841,
+      54.979,
+      55.355
+    ],
+    &quot;ticket&quot;: 72,
+    &quot;us&quot;: 55.797,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 26,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.6113468659996215
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src14">查看</a></td></tr><tr id="e76" class="test"><td>27</td><td>#76</td><td>末次复核</td><td>复核初始</td><td><b>1492.814</b></td><td><details><summary>customers_index=0　orders_index=0　rewrite=0</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;baseline&quot;,
+    &quot;checkpoint&quot;: 74,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 0,
+      &quot;orders_index&quot;: 0,
+      &quot;rewrite&quot;: 0
+    },
+    &quot;phase&quot;: &quot;final&quot;,
+    &quot;seed&quot;: 1301826803
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;60c808c353a4a0124088ce3a0f34f5b935e9e205a33c5564950dde8d83e4c59f&quot;,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 0,
+      &quot;orders_index&quot;: 0,
+      &quot;rewrite&quot;: 0
+    },
+    &quot;detail&quot;: &quot;10 IDs verified. SCAN c | CORRELATED SCALAR SUBQUERY 1 | SCAN o&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.03966401708451288,
+    &quot;samples_us&quot;: [
+      1283.493,
+      1268.76,
+      1278.023,
+      1433.603,
+      1553.772,
+      1548.715,
+      1499.007,
+      1492.814,
+      1538.128
+    ],
+    &quot;ticket&quot;: 75,
+    &quot;us&quot;: 1492.814,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 27,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.6457013669996741
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src4">查看</a></td></tr><tr id="e78" class="test"><td>28</td><td>#78</td><td>末次复核</td><td>复核候选</td><td><b>11.854</b></td><td><details><summary>customers_index=1　orders_index=3　rewrite=2</summary><pre>{
+  &quot;admission&quot;: {
+    &quot;arm&quot;: &quot;selected&quot;,
+    &quot;checkpoint&quot;: 74,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 1,
+      &quot;orders_index&quot;: 3,
+      &quot;rewrite&quot;: 2
+    },
+    &quot;phase&quot;: &quot;final&quot;,
+    &quot;seed&quot;: 1301826803
+  },
+  &quot;measurement&quot;: {
+    &quot;artifact&quot;: &quot;e37a064112cdebc20ee599d67451731109b1028bc1fdc942664d6f8e56f1e0ed&quot;,
+    &quot;config&quot;: {
+      &quot;customers_index&quot;: 1,
+      &quot;orders_index&quot;: 3,
+      &quot;rewrite&quot;: 2
+    },
+    &quot;detail&quot;: &quot;10 IDs verified. SEARCH c USING COVERING INDEX by_region (region=?) | SEARCH o USING COVERING INDEX by_customer_payment (customer=? AND paid=? AND day&gt;?)&quot;,
+    &quot;gpu_s&quot;: 0.0,
+    &quot;noise&quot;: 0.02952589843090937,
+    &quot;samples_us&quot;: [
+      20.382,
+      26.594,
+      13.412,
+      12.243,
+      11.854,
+      11.648,
+      11.579,
+      11.531,
+      11.504
+    ],
+    &quot;ticket&quot;: 77,
+    &quot;us&quot;: 11.854,
+    &quot;usage&quot;: {
+      &quot;calls&quot;: 28,
+      &quot;dollars&quot;: 0.0,
+      &quot;gpu_s&quot;: 0.0,
+      &quot;models&quot;: 0,
+      &quot;tokens&quot;: 0,
+      &quot;wall_s&quot;: 0.6604405629996108
+    },
+    &quot;valid&quot;: true
+  }
+}</pre></details></td><td><a href="#src17">查看</a></td></tr></tbody></table></div></section><section id="code"><h2>代码与版本</h2><a href="#src17">查看最终导出产物 ↗</a><article class="src" id="src0"><p>SHA-256　<code>01595dbc376c9c5f3d2716d3a2ca66eab1f4f26cb4d404a6f1c0032d0ae8f74a</code></p><pre>SELECT DISTINCT c.id FROM customers AS c NOT INDEXED JOIN orders AS o INDEXED BY by_customer_payment ON o.customer = c.id
+WHERE c.region = 2 AND o.paid = 1 AND o.day &gt;= 90
+ORDER BY c.id;</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src1"><p>SHA-256　<code>1e3c07286476edbc33478eaf30801e1d356e0ed3527992ff3187425bddc19e8a</code></p><pre>SELECT c.id FROM customers AS c INDEXED BY by_region WHERE c.region = 2 AND c.id IN
+  (SELECT o.customer FROM orders AS o INDEXED BY by_payment WHERE o.paid = 1 AND o.day &gt;= 90)
+ORDER BY c.id;</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src2"><p>SHA-256　<code>24e9f89c95123f6afbdbc0b543f7cf199f0205b44bcecb17795fb42e58a306ee</code></p><pre>SELECT DISTINCT c.id FROM customers AS c INDEXED BY by_region JOIN orders AS o INDEXED BY by_payment ON o.customer = c.id
+WHERE c.region = 2 AND o.paid = 1 AND o.day &gt;= 90
+ORDER BY c.id;</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src3"><p>SHA-256　<code>2eaf69f531e6daabcb5fc7c1c581c7861be8ae22b829c3e68b4ebf1bd344b8a2</code></p><pre>SELECT c.id FROM customers AS c INDEXED BY by_region JOIN
+  (SELECT o.customer FROM orders AS o INDEXED BY by_customer WHERE o.paid = 1 AND o.day &gt;= 90 GROUP BY o.customer) AS buyers
+ON buyers.customer = c.id WHERE c.region = 2
+ORDER BY c.id;</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src4"><p>SHA-256　<code>60c808c353a4a0124088ce3a0f34f5b935e9e205a33c5564950dde8d83e4c59f</code></p><pre>SELECT c.id FROM customers AS c NOT INDEXED WHERE c.region = 2 AND EXISTS
+  (SELECT 1 FROM orders AS o NOT INDEXED WHERE o.customer = c.id AND o.paid = 1 AND o.day &gt;= 90)
+ORDER BY c.id;</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src5"><p>SHA-256　<code>647bcf7ebf09fb361ab8a64e92a8cf8ad3e04eeeeb4c7dc82d158e2410a8a98a</code></p><pre>SELECT c.id FROM customers AS c NOT INDEXED WHERE c.region = 2 AND EXISTS
+  (SELECT 1 FROM orders AS o INDEXED BY by_payment WHERE o.customer = c.id AND o.paid = 1 AND o.day &gt;= 90)
+ORDER BY c.id;</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src6"><p>SHA-256　<code>66fffab3610d1972f45a8af2b09e6d8396cf578b98e15bfef498f55127ff99e9</code></p><pre>SELECT c.id FROM customers AS c NOT INDEXED JOIN
+  (SELECT o.customer FROM orders AS o INDEXED BY by_customer_payment WHERE o.paid = 1 AND o.day &gt;= 90 GROUP BY o.customer) AS buyers
+ON buyers.customer = c.id WHERE c.region = 2
+ORDER BY c.id;</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src7"><p>SHA-256　<code>7e91a10796a861a5209897301bd9975b79307f90e9f7996cbe5bdaac153f5fb0</code></p><pre>SELECT DISTINCT c.id FROM customers AS c NOT INDEXED JOIN orders AS o INDEXED BY by_payment ON o.customer = c.id
+WHERE c.region = 2 AND o.paid = 1 AND o.day &gt;= 90
+ORDER BY c.id;</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src8"><p>SHA-256　<code>89870b46c848a37c7b587bea060f4c3851a744e62d6317c872fd7e05c0ca8fef</code></p><pre>SELECT c.id FROM customers AS c NOT INDEXED WHERE c.region = 2 AND c.id IN
+  (SELECT o.customer FROM orders AS o INDEXED BY by_customer WHERE o.paid = 1 AND o.day &gt;= 90)
+ORDER BY c.id;</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src9"><p>SHA-256　<code>8d739f9b67a15a85db52f6f1734d4846f15174351be34dcc39b7507c6ea939d9</code></p><pre>SELECT c.id FROM customers AS c INDEXED BY by_region WHERE c.region = 2 AND EXISTS
+  (SELECT 1 FROM orders AS o INDEXED BY by_customer WHERE o.customer = c.id AND o.paid = 1 AND o.day &gt;= 90)
+ORDER BY c.id;</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src10"><p>SHA-256　<code>a751e800a7d4f2a6042b4babfd44fca2c0ca23d987720a4f536332380ed1d4de</code></p><pre>SELECT c.id FROM customers AS c INDEXED BY by_region JOIN
+  (SELECT o.customer FROM orders AS o INDEXED BY by_customer_payment WHERE o.paid = 1 AND o.day &gt;= 90 GROUP BY o.customer) AS buyers
+ON buyers.customer = c.id WHERE c.region = 2
+ORDER BY c.id;</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src11"><p>SHA-256　<code>ad34e380a601b72715e10c890f8a7645a100c3707a73ede30fbb27f260e59d90</code></p><pre>SELECT c.id FROM customers AS c INDEXED BY by_region WHERE c.region = 2 AND EXISTS
+  (SELECT 1 FROM orders AS o INDEXED BY by_customer_payment WHERE o.customer = c.id AND o.paid = 1 AND o.day &gt;= 90)
+ORDER BY c.id;</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src12"><p>SHA-256　<code>b5bab01d3b015e0d6c3f48d55f6c6c821b0dbb47c72e3577804b317b66a03f15</code></p><pre>SELECT c.id FROM customers AS c NOT INDEXED WHERE c.region = 2 AND c.id IN
+  (SELECT o.customer FROM orders AS o INDEXED BY by_payment WHERE o.paid = 1 AND o.day &gt;= 90)
+ORDER BY c.id;</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src13"><p>SHA-256　<code>b73b399f8a69961ad2ecfc6597af0012a9e9d4333bf56f4a95a84360f3794e50</code></p><pre>SELECT c.id FROM customers AS c INDEXED BY by_region WHERE c.region = 2 AND EXISTS
+  (SELECT 1 FROM orders AS o INDEXED BY by_payment WHERE o.customer = c.id AND o.paid = 1 AND o.day &gt;= 90)
+ORDER BY c.id;</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src14"><p>SHA-256　<code>b8c1e718e4baf78aebfe9cb76019a25e06118076c31cd6fde4f636479b7bdf32</code></p><pre>SELECT DISTINCT c.id FROM customers AS c NOT INDEXED JOIN orders AS o NOT INDEXED ON o.customer = c.id
+WHERE c.region = 2 AND o.paid = 1 AND o.day &gt;= 90
+ORDER BY c.id;</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src15"><p>SHA-256　<code>c8a07ee99808bafa7860529576b0355e9491fc430c3cc0661ad7da09add93dbe</code></p><pre>SELECT DISTINCT c.id FROM customers AS c INDEXED BY by_region JOIN orders AS o INDEXED BY by_customer ON o.customer = c.id
+WHERE c.region = 2 AND o.paid = 1 AND o.day &gt;= 90
+ORDER BY c.id;</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src16"><p>SHA-256　<code>d89f005863d9fc0b0eed3e3558cca1b745599f7d4e44c3f0d0423c5326e17b13</code></p><pre>SELECT c.id FROM customers AS c NOT INDEXED WHERE c.region = 2 AND c.id IN
+  (SELECT o.customer FROM orders AS o INDEXED BY by_customer_payment WHERE o.paid = 1 AND o.day &gt;= 90)
+ORDER BY c.id;</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src17"><p>SHA-256　<code>e37a064112cdebc20ee599d67451731109b1028bc1fdc942664d6f8e56f1e0ed</code></p><pre>SELECT DISTINCT c.id FROM customers AS c INDEXED BY by_region JOIN orders AS o INDEXED BY by_customer_payment ON o.customer = c.id
+WHERE c.region = 2 AND o.paid = 1 AND o.day &gt;= 90
+ORDER BY c.id;</pre><a href="#ledger">返回测量账本</a></article><article class="src" id="src18"><p>SHA-256　<code>ffd049c3f31d54f9af67cbb2d9213e3944645e0b22ec2d6d593c3a4d17137ba4</code></p><pre>SELECT c.id FROM customers AS c INDEXED BY by_region WHERE c.region = 2 AND c.id IN
+  (SELECT o.customer FROM orders AS o INDEXED BY by_customer_payment WHERE o.paid = 1 AND o.day &gt;= 90)
+ORDER BY c.id;</pre><a href="#ledger">返回测量账本</a></article><details><summary>当前工作机制与历史版本</summary><pre>{
+  &quot;versions&quot;: [
+    &quot;455f1c7e9bf54b16caf6&quot;
+  ],
+  &quot;program&quot;: {
+    &quot;estimate&quot;: &quot;conservative&quot;,
+    &quot;feedback&quot;: &quot;repair&quot;,
+    &quot;nodes&quot;: [
+      {
+        &quot;count&quot;: 1,
+        &quot;op&quot;: &quot;expert&quot;,
+        &quot;parent&quot;: -1
+      },
+      {
+        &quot;count&quot;: 6,
+        &quot;op&quot;: &quot;mutate&quot;,
+        &quot;parent&quot;: 0
+      },
+      {
+        &quot;count&quot;: 4,
+        &quot;op&quot;: &quot;random&quot;,
+        &quot;parent&quot;: -1
+      }
+    ],
+    &quot;prompt&quot;: &quot;&quot;,
+    &quot;score&quot;: {
+      &quot;python&quot;: &quot;def score(f, x):\n    return f[\&quot;fit\&quot;] + 0.3 * f[\&quot;rarity\&quot;]\n&quot;
+    },
+    &quot;window&quot;: 32
+  },
+  &quot;pending&quot;: null
+}</pre></details><details><summary>累计经验</summary><pre>[
+  {
+    &quot;from_version&quot;: &quot;455f1c7e9bf54b16caf6&quot;,
+    &quot;hypothesis&quot;: &quot;Large novelty bonus breaks ties around the incumbent.&quot;,
+    &quot;id&quot;: &quot;agenda-29eacb15042aeb881dac&quot;,
+    &quot;local&quot;: {
+      &quot;residual&quot;: [
+        0.0,
+        -0.00042922141875281235
+      ],
+      &quot;total&quot;: [
+        0.0,
+        0.0
+      ],
+      &quot;trial&quot;: 12,
+      &quot;winner&quot;: &quot;old&quot;
+    },
+    &quot;panel&quot;: &quot;agenda&quot;,
+    &quot;patch&quot;: {
+      &quot;base&quot;: &quot;455f1c7e9bf54b16caf6&quot;,
+      &quot;changes&quot;: [
+        {
+          &quot;after&quot;: {
+            &quot;python&quot;: &quot;def score(f, x):\n    return f[\&quot;fit\&quot;] + 2 * f[\&quot;rarity\&quot;] - f[\&quot;risk\&quot;]\n&quot;
+          },
+          &quot;before&quot;: {
+            &quot;python&quot;: &quot;def score(f, x):\n    return f[\&quot;fit\&quot;] + 0.3 * f[\&quot;rarity\&quot;]\n&quot;
+          },
+          &quot;path&quot;: &quot;score&quot;,
+          &quot;scope&quot;: &quot;evolution&quot;
+        }
+      ],
+      &quot;mode&quot;: &quot;point&quot;,
+      &quot;request&quot;: {
+        &quot;after&quot;: &quot;    return f[\&quot;fit\&quot;] + 2 * f[\&quot;rarity\&quot;] - f[\&quot;risk\&quot;]&quot;,
+        &quot;base&quot;: &quot;455f1c7e9bf54b16caf6&quot;,
+        &quot;before&quot;: &quot;    return f[\&quot;fit\&quot;] + 0.3 * f[\&quot;rarity\&quot;]&quot;,
+        &quot;line&quot;: 2,
+        &quot;mode&quot;: &quot;point&quot;
+      },
+      &quot;rollback&quot;: &quot;455f1c7e9bf54b16caf6&quot;,
+      &quot;target&quot;: &quot;7f957ec839ad8c2d6a47&quot;
+    },
+    &quot;problem&quot;: &quot;progress&quot;,
+    &quot;program&quot;: {
+      &quot;estimate&quot;: &quot;conservative&quot;,
+      &quot;feedback&quot;: &quot;repair&quot;,
+      &quot;nodes&quot;: [
+        {
+          &quot;count&quot;: 1,
+          &quot;op&quot;: &quot;expert&quot;,
+          &quot;parent&quot;: -1
+        },
+        {
+          &quot;count&quot;: 6,
+          &quot;op&quot;: &quot;mutate&quot;,
+          &quot;parent&quot;: 0
+        },
+        {
+          &quot;count&quot;: 4,
+          &quot;op&quot;: &quot;random&quot;,
+          &quot;parent&quot;: -1
+        }
+      ],
+      &quot;prompt&quot;: &quot;&quot;,
+      &quot;score&quot;: {
+        &quot;python&quot;: &quot;def score(f, x):\n    return f[\&quot;fit\&quot;] + 2 * f[\&quot;rarity\&quot;] - f[\&quot;risk\&quot;]\n&quot;
+      },
+      &quot;window&quot;: 32
+    },
+    &quot;result&quot;: &quot;reject&quot;,
+    &quot;review&quot;: 11,
+    &quot;sources&quot;: [
+      &quot;gepa&quot;,
+      &quot;simple&quot;
+    ]
+  }
+]</pre></details><details><summary>环境与运行选项</summary><pre>{
+  &quot;assets&quot;: &quot;dd7866e2f8862e2b4bbc&quot;,
+  &quot;engine&quot;: &quot;63b00e460e1941e24237&quot;,
+  &quot;fingerprint&quot;: &quot;98f0db7ec4bd2c3035560d80dd327006f36bf275942997bfa6727574cde1e8b9&quot;,
+  &quot;options&quot;: {
+    &quot;agenda&quot;: [
+      {
+        &quot;at&quot;: 2,
+        &quot;edit&quot;: {
+          &quot;after&quot;: &quot;    return f[\&quot;fit\&quot;] + 2 * f[\&quot;rarity\&quot;] - f[\&quot;risk\&quot;]&quot;,
+          &quot;base&quot;: &quot;455f1c7e9bf54b16caf6&quot;,
+          &quot;before&quot;: &quot;    return f[\&quot;fit\&quot;] + 0.3 * f[\&quot;rarity\&quot;]&quot;,
+          &quot;line&quot;: 2,
+          &quot;mode&quot;: &quot;point&quot;
+        },
+        &quot;hypothesis&quot;: &quot;Large novelty bonus breaks ties around the incumbent.&quot;,
+        &quot;sources&quot;: [
+          &quot;gepa&quot;,
+          &quot;simple&quot;
+        ]
+      }
+    ],
+    &quot;allow_tpe&quot;: false,
+    &quot;calls&quot;: 28,
+    &quot;critic_model&quot;: null,
+    &quot;designer_model&quot;: null,
+    &quot;dollars&quot;: null,
+    &quot;edits&quot;: &quot;point&quot;,
+    &quot;gpu_s&quot;: null,
+    &quot;grants&quot;: [
+      &quot;evolution&quot;
+    ],
+    &quot;mode&quot;: &quot;adaptive&quot;,
+    &quot;model&quot;: null,
+    &quot;panel&quot;: &quot;council&quot;,
+    &quot;program&quot;: null,
+    &quot;recipes&quot;: null,
+    &quot;seed&quot;: 7,
+    &quot;start&quot;: &quot;lab&quot;,
+    &quot;tokens&quot;: 0,
+    &quot;wall_s&quot;: null
+  },
+  &quot;optuna&quot;: null,
+  &quot;plugins&quot;: {},
+  &quot;python&quot;: &quot;3.12.3&quot;,
+  &quot;task&quot;: &quot;sql&quot;
+}</pre></details></section><footer>本地生成 · 包含实验数据和源码，请保留在私有环境中。　<a href="#top">回到顶部 ↑</a></footer></main></body></html>

@@ -5,18 +5,17 @@ Only the SELECT changes. Timing includes fetching all rows, excluding schema set
 index construction and the initial prepare. No SQL text comes from the caller.
 """
 
+import platform
+import sqlite3
 from contextlib import closing
 from hashlib import sha256
 from pathlib import Path
-import platform
 from random import Random
-import sqlite3
 from statistics import median
 from time import perf_counter_ns
 
 from .contracts import Config, Observation
 from .working import valid_config
-
 
 _SCHEMA = """
 PRAGMA temp_store = MEMORY;

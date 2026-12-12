@@ -1,0 +1,26 @@
+[
+  {
+    "at": 2,
+    "hypothesis": "Allow occasional uphill moves after UCT exploration.",
+    "sources": [
+      "simple"
+    ],
+    "edit": {
+      "mode": "swap",
+      "node": 0,
+      "search": "anneal"
+    }
+  },
+  {
+    "at": 5,
+    "hypothesis": "Replace the current search with a linked proposal team.",
+    "sources": [
+      "teams",
+      "gdesigner"
+    ],
+    "edit": {
+      "mode": "swap",
+      "preset": "lab"
+    }
+  }
+]

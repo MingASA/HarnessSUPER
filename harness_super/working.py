@@ -15,7 +15,10 @@ from collections.abc import Callable
 from random import Random
 from statistics import mean, median
 
+from . import plugins
 from .contracts import Task
+from .policy_code import DEFAULT_SOURCE, compile_score
+from .search import SEARCH_OPS, choose
 
 Program = dict
 Ask = Callable[[str, str, dict, int], dict | None]
@@ -60,7 +63,17 @@ def node(op, parent=-1, count=1):
 
 
 def preset(name):
+    if name == "lab":
+        return {
+            "nodes": [node("expert"), node("mutate", 0, 6), node("random", count=4)],
+            "score": {"python": DEFAULT_SOURCE},
+            "window": 32,
+            "prompt": "",
+            "feedback": "repair",
+            "estimate": "conservative",
+        }
     menus = {
+        **{op: ([node(op)], 0) for op in SEARCH_OPS},
         "local": ([node("mutate")], 0),
         "random": ([node("random")], 0),
         "expert": ([node("expert")], 0),
@@ -77,15 +90,24 @@ def preset(name):
     return {"nodes": nodes, "score": score, "window": 64, "prompt": ""}
 
 
-OPS = {"mutate", "random", "expert", "cross", "tpe", "model"}
+OPS = {"mutate", "random", "expert", "cross", "tpe", "model"} | SEARCH_OPS
 FEATURES = {"fit", "distance", "rarity", "prior", "risk", "edge", "bias"}
 
 
 def validate(program, space):
-    if not isinstance(program, dict) or set(program) != {"nodes", "score", "window", "prompt"}:
+    if not isinstance(program, dict) or set(program) - {"feedback", "estimate"} != {
+        "nodes",
+        "score",
+        "window",
+        "prompt",
+    }:
         raise ValueError("unknown program fields")
     if type(program["window"]) is not int or not 2 <= program["window"] <= 512:
         raise ValueError("memory window outside [2,512]")
+    if program.get("feedback", "restart") not in ("restart", "repair", "recheck"):
+        raise ValueError("unknown failure policy")
+    if program.get("estimate", "median") not in ("median", "conservative"):
+        raise ValueError("unknown search estimate")
     nodes = program["nodes"]
     if not isinstance(nodes, list) or not 1 <= len(nodes) <= 6:
         raise ValueError("expected 1-6 workers")
@@ -94,7 +116,7 @@ def validate(program, space):
             not isinstance(worker, dict)
             or set(worker) != {"op", "parent", "count"}
             or not isinstance(worker["op"], str)
-            or worker["op"] not in OPS
+            or worker["op"] not in OPS | plugins.names()
             or type(worker["parent"]) is not int
             or not -1 <= worker["parent"] < i
             or type(worker["count"]) is not int
@@ -120,7 +142,9 @@ def validate(program, space):
                 return 1 + check(a, depth + 1) + check(b, depth + 1)
         raise ValueError("invalid rank expression")
 
-    if check(program["score"], 0) > 127:
+    if isinstance(program["score"], dict) and set(program["score"]) == {"python"}:
+        compile_score(program["score"]["python"], FEATURES, space)
+    elif check(program["score"], 0) > 127:
         raise ValueError("ranker too large")
     return program
 
@@ -182,6 +206,15 @@ def tpe(history, space, seed):
 def propose(task: Task, history: list, program: Program, seed: int, ask: Ask | None = None):
     space = task.space
     validate(program, space)
+    score_code = program["score"]
+    scorer = (
+        compile_score(score_code["python"], FEATURES, space)
+        if isinstance(score_code, dict)
+        else lambda f, x: rank(score_code, f, x)
+    )
+    # Change the internal search estimate only. Never modify a journal observation.
+    if program.get("estimate") == "conservative":
+        history = [dict(h, us=h["us"] * (1 + 2 * h["noise"])) if h["valid"] else h for h in history]
     anchor = best(history)
     recent = history[-program["window"] :]
     if anchor not in recent:
@@ -218,9 +251,19 @@ def propose(task: Task, history: list, program: Program, seed: int, ask: Ask | N
         base = outputs[parent] if parent >= 0 else anchor["config"]
         offers = []
         note = ""
+        failed = False
         for j in range(worker["count"]):
             x = dict(base)
-            if op == "random":
+            if op in plugins.names():
+                try:
+                    x = plugins.call(op, task, recent, base, subseed(seed, i, j, op))
+                except Exception as exc:
+                    note = f"{op} failed: {type(exc).__name__}"
+                    failed = True
+                    break
+            elif op in SEARCH_OPS:
+                x = choose(op, space, recent, base, subseed(seed, i, j, op))
+            elif op == "random":
                 x = {k: rng.choice(space[k]) for k in keys}
             elif op == "expert" and knowledge and encode(knowledge) not in seen:
                 x = knowledge.copy()
@@ -249,7 +292,11 @@ def propose(task: Task, history: list, program: Program, seed: int, ask: Ask | N
                         "base": base,
                         "prior": knowledge,
                         "recent": [
-                            {k: h[k] for k in ("config", "valid", "us", "noise")}
+                            {
+                                k: h[k]
+                                for k in ("config", "valid", "us", "noise", "artifact")
+                                if k in h
+                            }
                             for h in recent[-5:]
                         ],
                     },
@@ -257,6 +304,7 @@ def propose(task: Task, history: list, program: Program, seed: int, ask: Ask | N
                 )
                 if not result or not valid_config(result.get("config"), space):
                     note = "model returned no legal proposal"
+                    failed = True
                     break
                 x = result["config"]
                 note = str(result.get("request", ""))[:300]
@@ -266,13 +314,30 @@ def propose(task: Task, history: list, program: Program, seed: int, ask: Ask | N
                     k = rng.choice(movable)
                     x[k] = rng.choice([v for v in space[k] if v != x[k]])
             if encode(x) not in seen:
-                offers.append((rank(program["score"], features(x, parent >= 0), x), x))
+                offers.append((scorer(features(x, parent >= 0), x), x))
         winner = max(offers, key=lambda t: t[0])[1] if offers else base
         outputs.append(winner)
         bids.extend((score, x, i) for score, x in offers)
-        log.append(dict(op=op, parent=parent, draft=winner, fresh=len(offers), request=note))
+        log.append(
+            dict(op=op, parent=parent, draft=winner, fresh=len(offers), request=note, failed=failed)
+        )
 
-    if bids:
+    feedback = program.get("feedback", "restart")
+    if (
+        feedback == "recheck"
+        and not history[-1]["valid"]
+        and (len(history) < 2 or history[-2]["valid"])
+    ):
+        x, winner, score = history[-1]["config"], -2, None
+    elif feedback == "repair" and not history[-1]["valid"]:
+        # Back out one change from a failing draft while keeping its other innovations.
+        x = history[-1]["config"].copy()
+        changed = [k for k in keys if x[k] != anchor["config"][k]]
+        if changed:
+            key = Random(seed).choice(changed)
+            x[key] = anchor["config"][key]
+        winner, score = -2, None
+    elif bids:
         score, x, winner = max(bids, key=lambda t: t[0])
     else:
         # Exhausted or duplicate generators cannot block the session.
